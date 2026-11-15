@@ -348,7 +348,7 @@ export const agillexContent: AgillexContent = {
           "Cortes, barba e combos com duração personalizada",
           "Confirmação instantânea com dados do agendamento",
         ],
-        url: "https://agenda.alllogiconline.com.br/barbearia",
+        url: "https://agenda.agillex.com.br/barbearia",
         ctaLabel: "Visitar modelo Barbearia",
       },
       {
@@ -364,7 +364,7 @@ export const agillexContent: AgillexContent = {
           "Escolha de especialistas e serviços combinados",
           "Interface intuitiva com fotos e avaliações",
         ],
-        url: "https://agenda.alllogiconline.com.br/salao-premium",
+        url: "https://agenda.agillex.com.br/salao-premium",
         ctaLabel: "Visitar modelo Salão & Estética",
       },
       {
@@ -380,7 +380,7 @@ export const agillexContent: AgillexContent = {
           "Intervalos automáticos e horários protegidos",
           "Instruções pré-atendimento e preparo",
         ],
-        url: "https://agenda.alllogiconline.com.br/clinica-odonto",
+        url: "https://agenda.agillex.com.br/clinica-odonto",
         ctaLabel: "Visitar modelo Clínica Odonto",
       },
       {
@@ -396,7 +396,7 @@ export const agillexContent: AgillexContent = {
           "Organização por profissional ou equipe de banho",
           "Comunicação direta para tranquilidade dos tutores",
         ],
-        url: "https://agenda.alllogiconline.com.br/petshop",
+        url: "https://agenda.agillex.com.br/petshop",
         ctaLabel: "Visitar modelo Pet Shop",
       },
     ],
@@ -477,7 +477,7 @@ export const agillexContent: AgillexContent = {
     loginLink: {
       text: "Já possui uma conta cadastrada?",
       ctaLabel: "Acesse o painel administrativo →",
-      href: "https://agenda.alllogiconline.com.br/admin/login",
+      href: "https://agenda.agillex.com.br/admin/login",
     },
   },
   faq: {
@@ -514,7 +514,7 @@ export const agillexContent: AgillexContent = {
       {
         question: "Como meus clientes acessam minha agenda?",
         answer:
-          "Você recebe um link exclusivo do seu negócio (como agenda.alllogiconline.com.br/seunegocio) para colocar na bio do Instagram, no botão do WhatsApp ou enviar diretamente aos seus clientes.",
+          "Você recebe um link exclusivo do seu negócio (como agenda.agillex.com.br/seunegocio) para colocar na bio do Instagram, no botão do WhatsApp ou enviar diretamente aos seus clientes.",
       },
     ],
   },

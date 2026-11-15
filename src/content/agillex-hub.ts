@@ -223,7 +223,7 @@ export const agillexHubContent: AgillexHubContent = {
         description:
           "Evita choques de horário e esquecimentos. Permite múltiplos profissionais com escalas individuais, bloqueios de intervalos e sincronização bidirecional em tempo real com o Google Calendar.",
         highlights: [
-          "Página pública exclusiva e responsiva (agenda.alllogiconline.com.br/sua-empresa)",
+          "Página pública exclusiva e responsiva (agenda.agillex.com.br/sua-empresa)",
           "Lembretes e confirmações automáticas disparadas no WhatsApp",
           "Sincronização instantânea com Google Calendar",
           "Redução comprovada de até 85% nas faltas de clientes (no-shows)",
