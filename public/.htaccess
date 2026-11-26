@@ -1,0 +1,26 @@
+# ==============================================================================
+# AllLogic Online — Configuração Apache / cPanel (.htaccess)
+# ==============================================================================
+
+RewriteEngine On
+
+# 1. Redirecionamento Canônico: Forçar Apex (não-www) com HTTPS
+RewriteCond %{HTTP_HOST} ^www\.alllogiconline\.com\.br$ [NC]
+RewriteRule ^(.*)$ https://alllogiconline.com.br/$1 [R=301,L]
+
+# 2. Forçar HTTPS quando não estiver ativo
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://alllogiconline.com.br/$1 [R=301,L]
+
+# 3. Redirecionamentos 301 Canônicos no Servidor para Rotas Legadas / Aliases
+RewriteRule ^agilex-atende/?$ https://alllogiconline.com.br/agillex-atende/ [R=301,L]
+RewriteRule ^agillex-atendimento/?$ https://alllogiconline.com.br/agillex-atende/ [R=301,L]
+
+# 4. Tratamento Amigável de Erro 404
+ErrorDocument 404 /404.html
+
+# 5. Segurança: Proibir acesso direto a arquivos e diretórios ocultos (.git, .env, etc.)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

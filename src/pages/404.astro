@@ -1,0 +1,109 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Section from "../components/layout/Section.astro";
+import Container from "../components/layout/Container.astro";
+---
+
+<MainLayout
+  title="Página não encontrada — AllLogic Online"
+  description="O endereço solicitado não foi encontrado. Retorne à página inicial ou conheça as soluções da AllLogic Online."
+  noindex={true}
+>
+  <Section spacing="lg">
+    <Container size="md">
+      <div class="not-found">
+        <span class="not-found__eyebrow">Erro 404</span>
+        <h1 class="not-found__title">Página não encontrada</h1>
+        <p class="not-found__description">
+          O link que você seguiu pode estar desatualizado, ter sido alterado ou o endereço digitado está incorreto.
+        </p>
+        <div class="not-found__actions">
+          <a href="/" class="not-found__button not-found__button--primary">
+            Ir para a Página Inicial
+          </a>
+          <a href="/contato/" class="not-found__button not-found__button--secondary">
+            Falar com a AllLogic
+          </a>
+        </div>
+      </div>
+    </Container>
+  </Section>
+</MainLayout>
+
+<style>
+  .not-found {
+    text-align: center;
+    padding: var(--space-2xl, 3rem) 0;
+    max-width: 40rem;
+    margin: 0 auto;
+  }
+
+  .not-found__eyebrow {
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-primary, #0a1f44);
+    background: rgba(10, 31, 68, 0.06);
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    margin-bottom: var(--space-md, 1rem);
+  }
+
+  .not-found__title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    color: var(--color-text, #1e293b);
+    line-height: 1.15;
+    margin: 0 0 var(--space-md, 1rem);
+  }
+
+  .not-found__description {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--color-text-muted, #64748b);
+    margin: 0 0 var(--space-xl, 2rem);
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .not-found__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .not-found__button--primary {
+    background: var(--color-primary, #0a1f44);
+    color: #ffffff;
+  }
+
+  .not-found__button--primary:hover {
+    background: var(--color-primary-dark, #06142c);
+    transform: translateY(-2px);
+  }
+
+  .not-found__button--secondary {
+    background: #ffffff;
+    color: var(--color-text, #1e293b);
+    border: 1px solid var(--color-border, #e2e8f0);
+  }
+
+  .not-found__button--secondary:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    transform: translateY(-2px);
+  }
+</style>

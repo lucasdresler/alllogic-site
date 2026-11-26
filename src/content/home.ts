@@ -152,7 +152,7 @@ export const homeContent: HomeContent = {
     description:
       "Conte-nos sobre sua empresa, o desafio que está enfrentando ou o que gostaria de melhorar. A partir disso, podemos entender o cenário e identificar caminhos possíveis.",
     actions: [
-      { label: "Enviar Informações", href: "/contato" },
+      { label: "Enviar Informações", href: "/contato/" },
     ],
   },
   solutions: {
@@ -163,55 +163,55 @@ export const homeContent: HomeContent = {
       {
         title: "Presença Digital",
         description: "Registro de Domínios, Desenvolvimento, Hospedagem e Manutenção de Sites e Lojas Online, e soluções para fortalecer a presença da empresa na internet.",
-        href: "/dominios-e-hospedagem",
+        href: "/dominios-e-hospedagem/",
         linkText: "Ver domínios e hospedagem",
       },
       {
         title: "Atendimento com IA",
         description: "Soluções inteligentes como o Agillex Atende para atendimento humanizado no WhatsApp 24/7 e redução de tarefas repetitivas.",
-        href: "/agillex-atende",
+        href: "/agillex-atende/",
         linkText: "Conhecer Agillex Atende",
       },
       {
         title: "Sistemas de Agendamento Online",
         description: "Plataformas como o Agillex Agenda para centralizar atendimentos, sincronizar calendários e facilitar o agendamento de clientes.",
-        href: "/agillex-agenda",
+        href: "/agillex-agenda/",
         linkText: "Conhecer Agillex Agenda",
       },
       {
         title: "Plataforma SaaS Integrada",
         description: "O Agillex Hub reúne atendimento com IA, funil CRM Kanban, agendamento sincronizado e pagamentos em uma operação única.",
-        href: "/agillex-hub",
+        href: "/agillex-hub/",
         linkText: "Conhecer Agillex Hub",
       },
       {
         title: "Agillex Cobrança Inteligente",
         description: "Régua inteligente de cobrança e notificação ativa no WhatsApp integrada ao Asaas, com Pix Copia e Cola, aviso preventivo e recuperação amigável de inadimplência.",
-        href: "/agillex-cobranca",
+        href: "/agillex-cobranca/",
         linkText: "Conhecer Agillex Cobrança",
       },
       {
         title: "Agillex Reputação 5 Estrelas",
         description: "Acelerador de avaliações no Google Meu Negócio pós-atendimento com filtro protetor de marca (NPS 4-5 vai pro Google Maps e 1-3 é tratado internamente) e respostas com IA para SEO local.",
-        href: "/agillex-reputacao",
+        href: "/agillex-reputacao/",
         linkText: "Conhecer Agillex Reputação",
       },
       {
         title: "Agillex GED (Documentos com IA)",
         description: "Gestão Eletrônica de Documentos com OCR inteligente, leitura automática de contratos e certidões, alertas de vencimento no WhatsApp e assinatura digital em 1 clique.",
-        href: "/agillex-ged",
+        href: "/agillex-ged/",
         linkText: "Conhecer Agillex GED",
       },
       {
         title: "IA & Automações",
         description: "Aplicações práticas de IA para apoiar atendimento, otimizar fluxos de trabalho e simplificar rotinas empresariais.",
-        href: "/contato",
+        href: "/contato/",
         linkText: "Solicitar diagnóstico",
       },
       {
         title: "Infraestrutura Digital de Alta Disponibilidade",
         description: "Ambientes isolados em nuvem, cPanel com CloudLinux, segurança e tecnologia de ponta para sustentar suas soluções.",
-        href: "/sobre",
+        href: "/sobre/",
         linkText: "Conhecer nossa engenharia",
       },
     ],
