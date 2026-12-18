@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(partners-common\.php|partners-leads\.php|partners-payout\.php|partners-finance\.php|partners-security-notifications\.php|partners-event-v2\.php|error_log|.*\.log|\.htaccess)$">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,140 @@
+<?php
+declare(strict_types=1);
+
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
+
+$commonFile = __DIR__ . '/../public/api/partners-common.php';
+if (!is_file($commonFile)) {
+    $commonFile = dirname(dirname(__DIR__)) . '/public_html/api/partners-common.php';
+}
+if (!is_file($commonFile)) {
+    $commonFile = dirname(__DIR__) . '/public_html/api/partners-common.php';
+}
+if (!is_file($commonFile)) {
+    $commonFile = __DIR__ . '/public_html/api/partners-common.php';
+}
+if (!is_file($commonFile)) {
+    fwrite(STDERR, "Arquivo partners-common.php não encontrado. Execute este script na pasta pessoal do cPanel.\n");
+    exit(1);
+}
+require_once $commonFile;
+
+function usage(): void {
+    fwrite(STDERR, "Uso:\n  php settle-commissions.php report AAAA-MM [DATA_FECHAMENTO]\n  php settle-commissions.php show CODIGO_AFILIADO\n  php settle-commissions.php pay AAAA-MM CODIGO_AFILIADO REFERENCIA_PIX [DATA_FECHAMENTO]\n\nInforme a data real do último dia útil bancário quando houver feriado; sem ela, usa-se o último dia de segunda a sexta. A baixa só deve ser executada depois que a transferência Pix estiver concluída.\n");
+    exit(2);
+}
+
+function periodEnd(string $period, ?string $explicitDate = null): string {
+    $month = DateTimeImmutable::createFromFormat('!Y-m-d', $period . '-01');
+    if (!$month || $month->format('Y-m') !== $period) usage();
+    if ($explicitDate !== null) {
+        $date = DateTimeImmutable::createFromFormat('!Y-m-d', $explicitDate);
+        if (!$date || $date->format('Y-m-d') !== $explicitDate || $date->format('Y-m') !== $period || (int)$date->format('N') > 5) usage();
+    } else {
+        $date = $month->modify('last day of this month');
+        while ((int)$date->format('N') > 5) $date = $date->modify('-1 day');
+    }
+    return $date->format('Y-m-d') . 'T23:59:59';
+}
+
+if ($argc < 3) usage();
+$action = $argv[1];
+$period = $argv[2];
+
+try {
+    $pdo = ap_bootstrap(false);
+    if ($action === 'report' && ($argc === 3 || $argc === 4)) {
+        if (!preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $period)) usage();
+        $cutoff = periodEnd($period, $argv[3] ?? null);
+        $stmt = $pdo->prepare("SELECT a.code, a.name, a.pix_type, COUNT(c.id) AS commission_count,
+                ROUND(SUM(c.commission_amount), 2) AS amount
+            FROM affiliates a
+            JOIN affiliate_commissions c ON c.affiliate_id = a.id
+            WHERE c.status = 'pending' AND c.paid_at <= :cutoff
+            GROUP BY a.id, a.code, a.name, a.pix_type
+            HAVING SUM(c.commission_amount) >= 100
+            ORDER BY a.name COLLATE NOCASE");
+        $stmt->execute([':cutoff' => $cutoff]);
+        $rows = $stmt->fetchAll();
+        if (!$rows) {
+            fwrite(STDOUT, "Nenhum afiliado atingiu o saldo mínimo de R$ 100,00 até o fechamento {$period}.\n");
+            exit(0);
+        }
+        fwrite(STDOUT, "Fechamento {$period} — saldos pendentes elegíveis (Pix manual):\n\n");
+        foreach ($rows as $row) {
+            fwrite(STDOUT, sprintf("%-14s | %-28s | %3d comissões | R$ %s | chave Pix: %s\n",
+                $row['code'], substr($row['name'], 0, 28), (int)$row['commission_count'],
+                number_format((float)$row['amount'], 2, ',', '.'), $row['pix_type']));
+        }
+        exit(0);
+    }
+
+    if ($action === 'show' && $argc === 3) {
+        $code = strtoupper(trim($period));
+        if (!preg_match('/^AL-(?:[A-F0-9]{8}|[0-9]{5})$/', $code)) usage();
+        $stmt = $pdo->prepare('SELECT code, name, email, pix_type, pix_key, status FROM affiliates WHERE code = :code LIMIT 1');
+        $stmt->execute([':code' => $code]);
+        $affiliate = $stmt->fetch();
+        if (!$affiliate) throw new RuntimeException('Afiliado não encontrado.');
+        fwrite(STDOUT, "Dados para conferência manual do Pix (uso restrito ao operador):\n");
+        fwrite(STDOUT, "Código: {$affiliate['code']}\nNome: {$affiliate['name']}\nE-mail: {$affiliate['email']}\nTipo da chave: {$affiliate['pix_type']}\nChave Pix: {$affiliate['pix_key']}\nStatus: {$affiliate['status']}\n");
+        exit(0);
+    }
+
+    if (!preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $period)) usage();
+    if ($action !== 'pay' || !in_array($argc, [5, 6], true)) usage();
+    $cutoff = periodEnd($period, $argv[5] ?? null);
+    $code = strtoupper(trim($argv[3]));
+    $pixReference = trim($argv[4]);
+    if (!preg_match('/^AL-(?:[A-F0-9]{8}|[0-9]{5})$/', $code) || $pixReference === '' || strlen($pixReference) > 180) usage();
+
+    $affiliateQuery = $pdo->prepare('SELECT id, name FROM affiliates WHERE code = :code LIMIT 1');
+    $affiliateQuery->execute([':code' => $code]);
+    $affiliate = $affiliateQuery->fetch();
+    if (!$affiliate) throw new RuntimeException('Afiliado não encontrado.');
+
+    $pdo->exec('BEGIN IMMEDIATE');
+    try {
+        $pending = $pdo->prepare("SELECT id, commission_amount FROM affiliate_commissions
+            WHERE affiliate_id = :affiliate_id AND status = 'pending' AND paid_at <= :cutoff
+            ORDER BY paid_at, id");
+        $pending->execute([':affiliate_id' => $affiliate['id'], ':cutoff' => $cutoff]);
+        $commissions = $pending->fetchAll();
+        $count = count($commissions);
+        $amount = round(array_sum(array_map(static fn(array $row): float => (float)$row['commission_amount'], $commissions)), 2);
+        if ($count === 0 || $amount < 100) throw new RuntimeException('Saldo pendente inferior a R$ 100,00 ou sem comissões elegíveis.');
+
+        fwrite(STDOUT, sprintf("Afiliado: %s (%s)\nPeríodo de fechamento: %s (até %s)\nComissões: %d\nValor: R$ %s\nReferência Pix: %s\n\nConfirme que o Pix já foi transferido. Digite PAGO para registrar a baixa: ",
+            $affiliate['name'], $code, $period, substr($cutoff, 0, 10), $count, number_format($amount, 2, ',', '.'), $pixReference));
+        $confirmation = trim((string)fgets(STDIN));
+        if ($confirmation !== 'PAGO') throw new RuntimeException('Operação cancelada; nenhuma comissão foi alterada.');
+
+        $now = date('c');
+        $insert = $pdo->prepare("INSERT INTO affiliate_payouts
+            (affiliate_id, period, closing_date, amount, commission_count, pix_reference, paid_at, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+        $insert->execute([
+            $affiliate['id'], $period, substr($cutoff, 0, 10), $amount, $count,
+            $pixReference, $now, $now,
+        ]);
+        $payoutId = (int)$pdo->lastInsertId();
+        $ids = array_map(static fn(array $row): int => (int)$row['id'], $commissions);
+        $placeholders = implode(',', array_fill(0, count($ids), '?'));
+        $update = $pdo->prepare("UPDATE affiliate_commissions
+            SET status = 'paid', payout_id = ?
+            WHERE status = 'pending' AND id IN ({$placeholders})");
+        $update->execute(array_merge([$payoutId], $ids));
+        if ($update->rowCount() !== $count) throw new RuntimeException('A quantidade de comissões mudou durante a baixa; operação revertida.');
+        $pdo->commit();
+        fwrite(STDOUT, "Baixa registrada com sucesso. Lote #{$payoutId}; {$count} comissões; R$ " . number_format($amount, 2, ',', '.') . ".\n");
+    } catch (Throwable $error) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        throw $error;
+    }
+} catch (Throwable $error) {
+    fwrite(STDERR, 'Falha: ' . $error->getMessage() . "\n");
+    exit(1);
+}

@@ -1,0 +1,103 @@
+/* Layout editorial exclusivo da página de Termos do Programa de Afiliados. */
+main:has(> h1#termos-e-regras-operacionais) {
+  width: min(100% - 40px, 1080px);
+  margin: clamp(32px, 5vw, 64px) auto 88px;
+  padding: clamp(24px, 4.5vw, 64px);
+  color: #243247;
+  background: #fff;
+  border: 1px solid #e7ebf1;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgb(15 35 65 / 7%);
+  line-height: 1.75;
+}
+
+main:has(> h1#termos-e-regras-operacionais) > h1 {
+  margin: 0 0 12px;
+  color: #102b50;
+  font-size: clamp(1.8rem, 3.5vw, 2.45rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+main:has(> h1#termos-e-regras-operacionais) > h2:first-of-type {
+  margin: 0 0 24px;
+  color: #315783;
+  font-size: clamp(1.15rem, 2.3vw, 1.55rem);
+  line-height: 1.3;
+  font-weight: 650;
+}
+
+main:has(> h1#termos-e-regras-operacionais) > p {
+  margin: 5px 0;
+  font-size: 0.96rem;
+}
+
+main:has(> h1#termos-e-regras-operacionais) > p:nth-of-type(1) {
+  margin-top: 22px;
+}
+
+main:has(> h1#termos-e-regras-operacionais) > h3 {
+  margin: 38px 0 12px;
+  padding: 0 0 10px;
+  color: #12365f;
+  border-bottom: 1px solid #e5ebf3;
+  font-size: clamp(1.12rem, 2vw, 1.32rem);
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+}
+
+main:has(> h1#termos-e-regras-operacionais) > h3:first-of-type {
+  margin-top: 34px;
+}
+
+main:has(> h1#termos-e-regras-operacionais) > p,
+main:has(> h1#termos-e-regras-operacionais) > ul,
+main:has(> h1#termos-e-regras-operacionais) > ol {
+  max-width: 920px;
+}
+
+main:has(> h1#termos-e-regras-operacionais) > ul,
+main:has(> h1#termos-e-regras-operacionais) > ol {
+  margin: 12px 0 18px;
+  padding-left: 1.5rem;
+}
+
+main:has(> h1#termos-e-regras-operacionais) li {
+  margin: 6px 0;
+  padding-left: 4px;
+}
+
+main:has(> h1#termos-e-regras-operacionais) strong {
+  color: #172f50;
+  font-weight: 650;
+}
+
+main:has(> h1#termos-e-regras-operacionais) a {
+  color: #1768b2;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+main:has(> h1#termos-e-regras-operacionais) hr {
+  margin: 32px 0 20px;
+  border: 0;
+  border-top: 1px solid #e5ebf3;
+}
+
+main:has(> h1#termos-e-regras-operacionais) > p:last-child {
+  color: #617086;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  main:has(> h1#termos-e-regras-operacionais) {
+    width: min(100% - 24px, 1080px);
+    margin: 24px auto 56px;
+    padding: 24px 18px;
+    border-radius: 14px;
+  }
+
+  main:has(> h1#termos-e-regras-operacionais) > h3 {
+    margin-top: 30px;
+  }
+}

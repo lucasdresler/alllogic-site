@@ -1,0 +1,348 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+---
+
+<MainLayout title="Administração de Afiliados | AllLogic Partners" description="Área administrativa restrita do programa de afiliados." noindex={true}>
+  <main class="admin-page">
+    <div class="admin-shell">
+      <a href="/afiliados/" class="admin-back">← AllLogic Partners</a>
+      <header class="admin-header">
+        <span>ALLLOGIC PARTNERS · ADMINISTRAÇÃO</span>
+        <h1>Gestão de afiliados</h1>
+        <p>Aprove cadastros e gerencie a situação das contas. Todas as alterações ficam registradas em auditoria.</p>
+      </header>
+      <div id="admin-message" class="admin-message" role="status" hidden></div>
+      <form id="admin-login" class="admin-card admin-login" hidden>
+        <h2>Acesso administrativo</h2>
+        <label for="admin-password">Senha administrativa</label>
+        <input id="admin-password" type="password" autocomplete="current-password" required minlength="12" />
+        <button type="submit">Entrar</button>
+        <p>O acesso depende de senha configurada no arquivo privado do servidor, fora de public_html.</p>
+      </form>
+      <section id="admin-dashboard" class="admin-card" hidden>
+        <div class="admin-toolbar">
+          <label for="admin-status-filter">Filtrar situação</label>
+          <select id="admin-status-filter">
+            <option value="">Todos</option>
+            <option value="pending_approval">Aguardando aprovação</option>
+            <option value="active">Ativos</option>
+            <option value="suspended">Suspensos</option>
+            <option value="rejected">Rejeitados</option>
+            <option value="legacy_pending">Legados pendentes</option>
+            <option value="closed">Encerrados</option>
+          </select>
+          <button id="admin-refresh" type="button" class="secondary">Atualizar</button>
+          <button id="admin-logout" type="button" class="secondary">Sair</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table>
+            <thead><tr><th>Código</th><th>Afiliado</th><th>E-mail</th><th>Telefone</th><th>Situação</th><th>Ações</th></tr></thead>
+            <tbody id="admin-affiliates"><tr><td colspan="6">Carregando...</td></tr></tbody>
+          </table>
+        </div>
+        <p class="admin-footnote">Exibindo até 500 registros. Dados de chave Pix não são exibidos nesta tela. Para operações excepcionais, use o procedimento administrativo seguro via SSH.</p>
+
+        <section class="admin-leads">
+          <h2>Indicações manuais</h2>
+          <p class="admin-footnote">A aprovação exige consulta ao CRM do Hub para verificar cliente existente, lead ativo ou oportunidade documentada nos 90 dias anteriores. Registre eventual Last-Click anterior somente após conferir a atribuição no Hub.</p>
+          <div class="admin-toolbar">
+            <label for="admin-lead-filter">Situação das indicações</label>
+            <select id="admin-lead-filter">
+              <option value="">Todas</option><option value="submitted">Em análise</option>
+              <option value="accepted">Aceitas</option><option value="rejected">Não elegíveis</option>
+              <option value="expired">Expiradas</option><option value="converted">Convertidas</option>
+            </select>
+            <button id="admin-leads-refresh" type="button" class="secondary">Atualizar indicações</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-leads-table">
+              <thead><tr><th>Protocolo / Empresa</th><th>Contato profissional</th><th>Afiliado</th><th>Interesse</th><th>Situação / prazo</th><th>Ações</th></tr></thead>
+              <tbody id="admin-leads"><tr><td colspan="6">Carregando...</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+</MainLayout>
+
+<style>
+  .admin-page{min-height:70vh;background:#f4f7fb;padding:3rem 1rem 5rem;color:#14243b}
+  .admin-shell{max-width:1180px;margin:0 auto}
+  .admin-back{color:#2563eb;text-decoration:none;font-weight:650}
+  .admin-header{margin:1.5rem 0 2rem}
+  .admin-header>span{font-size:.75rem;font-weight:800;letter-spacing:.14em;color:#2563eb}
+  .admin-header h1{font-size:clamp(2rem,4vw,3rem);margin:.5rem 0;color:#10213b}
+  .admin-header p{color:#52627a;max-width:760px}
+  .admin-card{background:#fff;border:1px solid #dce4ef;border-radius:16px;padding:1.5rem;box-shadow:0 12px 35px #10213b0c}
+  .admin-login{max-width:480px;display:grid;gap:.9rem}
+  .admin-login h2{margin:0}
+  .admin-login label,.admin-toolbar label{font-weight:700;font-size:.9rem}
+  .admin-login input,.admin-toolbar select{border:1px solid #cbd5e1;border-radius:9px;padding:.8rem;font:inherit;min-width:0}
+  .admin-login button,.admin-toolbar button,.admin-action{border:0;border-radius:9px;padding:.7rem 1rem;font:inherit;font-weight:700;cursor:pointer;background:#155eef;color:white}
+  .admin-login p,.admin-footnote{font-size:.82rem;color:#64748b;line-height:1.5}
+  .admin-message{padding:1rem;border-radius:10px;margin:1rem 0;background:#e8f2ff;color:#164080}
+  .admin-message.is-error{background:#fff0f0;color:#991b1b}
+  .admin-toolbar{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:1.25rem}
+  .admin-toolbar .secondary{background:#eaf0f8;color:#20334d}
+  .admin-table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:850px}
+  th,td{text-align:left;padding:.85rem .7rem;border-bottom:1px solid #e5eaf1;font-size:.88rem;vertical-align:middle}
+  th{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:#64748b}
+  td .admin-actions{display:flex;gap:.4rem;flex-wrap:wrap}
+  .admin-action{font-size:.78rem;padding:.5rem .65rem}
+  .admin-action.danger{background:#b42318}
+  .admin-status{display:inline-block;padding:.25rem .55rem;border-radius:999px;background:#edf2f7;color:#344054;font-size:.75rem;font-weight:700}
+  .admin-status.active{background:#e8f7ee;color:#067647}
+  .admin-status.pending_approval,.admin-status.legacy_pending{background:#fff5df;color:#975a00}
+  .admin-status.suspended,.admin-status.rejected,.admin-status.closed,.admin-status.expired{background:#feeceb;color:#b42318}
+  .admin-leads{margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5eaf1}
+  .admin-leads h2{margin:.2rem 0 .6rem}
+  .admin-leads-table{min-width:1100px}
+  .admin-lead-detail{display:block;color:#64748b;font-size:.78rem;margin-top:.25rem;overflow-wrap:anywhere}
+  .admin-lead-actions{display:flex;gap:.35rem;flex-wrap:wrap}
+  [hidden]{display:none!important}
+  @media(max-width:640px){.admin-page{padding:2rem .75rem 3rem}.admin-card{padding:1rem}.admin-toolbar{align-items:stretch}.admin-toolbar label{width:100%}.admin-toolbar select{flex:1}}
+</style>
+
+<script>
+  const endpoint = "/api/admin.php";
+  const loginForm = document.getElementById("admin-login") as HTMLFormElement;
+  const dashboard = document.getElementById("admin-dashboard") as HTMLElement;
+  const message = document.getElementById("admin-message") as HTMLDivElement;
+  const tbody = document.getElementById("admin-affiliates") as HTMLTableSectionElement;
+  const filter = document.getElementById("admin-status-filter") as HTMLSelectElement;
+  let csrf = "";
+
+  function notify(text: string, error = false) {
+    message.textContent = text;
+    message.hidden = false;
+    message.classList.toggle("is-error", error);
+  }
+
+  async function getCsrf() {
+    const response = await fetch(`${endpoint}?action=csrf`, { credentials: "same-origin", cache: "no-store" });
+    const data = await response.json();
+    if (!response.ok || !data.csrf) throw new Error(data.error || "Não foi possível iniciar sessão segura.");
+    csrf = data.csrf;
+  }
+
+  async function post(action: string, payload: Record<string, unknown> = {}) {
+    const response = await fetch(`${endpoint}?action=${encodeURIComponent(action)}`, {
+      method: "POST", credentials: "same-origin", cache: "no-store",
+      headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf },
+      body: JSON.stringify(payload),
+    });
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.error || "Operação não concluída.");
+    if (data.csrf) csrf = data.csrf;
+    return data;
+  }
+
+  function actionButton(label: string, operation: string, danger = false) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `admin-action${danger ? " danger" : ""}`;
+    button.textContent = label;
+    button.addEventListener("click", () => changeStatus(operation, button.dataset.code || ""));
+    return button;
+  }
+
+  async function changeStatus(operation: string, code: string) {
+    const labels: Record<string, string> = { approve: "aprovar", reject: "rejeitar", suspend: "suspender", reactivate: "reativar", close: "encerrar" };
+    if (!code || !window.confirm(`Confirma ${labels[operation] || operation} o afiliado ${code}?`)) return;
+    const note = window.prompt("Informe a justificativa para registro na auditoria:");
+    if (!note || note.trim().length < 10) { notify("Informe uma justificativa com pelo menos 10 caracteres.", true); return; }
+    try {
+      await post("status", { code, operation, note: note.trim() });
+      notify(`Situação de ${code} atualizada com sucesso.`);
+      await loadAffiliates();
+    } catch (error) { notify(error instanceof Error ? error.message : "Falha ao alterar situação.", true); }
+  }
+
+  async function loadAffiliates() {
+    const response = await fetch(`${endpoint}?action=list&status=${encodeURIComponent(filter.value)}`, { credentials: "same-origin", cache: "no-store" });
+    const data = await response.json();
+    if (response.status === 401) { dashboard.hidden = true; loginForm.hidden = false; return; }
+    if (!response.ok || !data.ok) throw new Error(data.error || "Não foi possível carregar os afiliados.");
+    if (data.csrf) csrf = data.csrf;
+    tbody.replaceChildren();
+    if (!data.affiliates.length) {
+      const row = document.createElement("tr"); const cell = document.createElement("td");
+      cell.colSpan = 6; cell.textContent = "Nenhum afiliado encontrado."; row.appendChild(cell); tbody.appendChild(row); return;
+    }
+    for (const affiliate of data.affiliates) {
+      const row = document.createElement("tr");
+      for (const value of [affiliate.code, affiliate.name, affiliate.email, affiliate.phone]) {
+        const cell = document.createElement("td"); cell.textContent = String(value || "—"); row.appendChild(cell);
+      }
+      const statusCell = document.createElement("td"); const status = document.createElement("span");
+      status.className = "admin-status " + affiliate.status; status.textContent = ({ pending_approval: "Aguardando aprovação", legacy_pending: "Legado pendente", active: "Ativo", suspended: "Suspenso", rejected: "Rejeitado", closed: "Encerrado" } as Record<string,string>)[affiliate.status] || affiliate.status; statusCell.appendChild(status); row.appendChild(statusCell);
+      const actionsCell = document.createElement("td"); const actions = document.createElement("div"); actions.className = "admin-actions";
+      const options: Record<string, Array<[string,string,boolean]>> = {
+        pending_approval: [["Aprovar","approve",false],["Rejeitar","reject",true]],
+        legacy_pending: [["Rejeitar","reject",true]],
+        active: [["Suspender","suspend",true],["Encerrar","close",true]],
+        suspended: [["Reativar","reactivate",false],["Encerrar","close",true]],
+        rejected: [],
+        closed: [],
+      };
+      if (affiliate.status === "legacy_pending") { const legacy = document.createElement("small"); legacy.textContent = "Cadastro legado: definir senha inicial pela ferramenta CLI via SSH antes de liberar o acesso."; actions.appendChild(legacy); }
+      for (const [label, operation, danger] of options[affiliate.status] || []) {
+        const button = actionButton(label, operation, danger); button.dataset.code = affiliate.code; actions.appendChild(button);
+      }
+      actionsCell.appendChild(actions); row.appendChild(actionsCell); tbody.appendChild(row);
+    }
+    dashboard.hidden = false; loginForm.hidden = true;
+    await loadManualLeads();
+  }
+
+  const leadTbody = document.getElementById("admin-leads") as HTMLTableSectionElement;
+  const leadFilter = document.getElementById("admin-lead-filter") as HTMLSelectElement;
+
+  function addLeadCell(row: HTMLTableRowElement, value: string, detail = "") {
+    const cell = document.createElement("td");
+    cell.textContent = value || "—";
+    if (detail) {
+      const small = document.createElement("small");
+      small.className = "admin-lead-detail";
+      small.textContent = detail;
+      cell.appendChild(small);
+    }
+    row.appendChild(cell);
+  }
+
+  async function loadManualLeads() {
+    const response = await fetch(endpoint + "?action=lead-list&status=" + encodeURIComponent(leadFilter.value), { credentials: "same-origin", cache: "no-store" });
+    const data = await response.json();
+    if (response.status === 401) { dashboard.hidden = true; loginForm.hidden = false; return; }
+    if (!response.ok || !data.ok) throw new Error(data.error || "Não foi possível carregar as indicações.");
+    if (data.csrf) csrf = data.csrf;
+    leadTbody.replaceChildren();
+    const labels: Record<string,string> = { submitted:"Em análise", accepted:"Aceita", rejected:"Não elegível", expired:"Expirada", converted:"Convertida" };
+    if (!data.leads.length) {
+      const row = document.createElement("tr"); const cell = document.createElement("td");
+      cell.colSpan = 6; cell.textContent = "Nenhuma indicação manual encontrada."; row.appendChild(cell); leadTbody.appendChild(row); return;
+    }
+    for (const lead of data.leads) {
+      const row = document.createElement("tr");
+      addLeadCell(row, lead.protocol, lead.company_name + (lead.company_cnpj ? " · CNPJ " + lead.company_cnpj : "") + (lead.website ? " · " + lead.website : ""));
+      addLeadCell(row, lead.contact_name, [lead.normalized_email, lead.normalized_phone].filter(Boolean).join(" · "));
+      addLeadCell(row, lead.affiliate_code, lead.affiliate_name);
+      addLeadCell(row, lead.product_interest);
+      addLeadCell(row, labels[lead.status] || lead.status, lead.status === "submitted"
+        ? "Resposta até " + new Date(lead.review_due_at).toLocaleString("pt-BR")
+        : (lead.protected_until ? "Protegida até " + new Date(lead.protected_until).toLocaleDateString("pt-BR") : (lead.review_note || "")));
+      const actionCell = document.createElement("td");
+      const actions = document.createElement("div"); actions.className = "admin-lead-actions";
+      if (lead.status === "submitted") {
+        const review = document.createElement("button"); review.type = "button"; review.className = "admin-action";
+        review.textContent = "Analisar"; review.addEventListener("click", () => reviewManualLead(lead)); actions.appendChild(review);
+      }
+      if (["rejected","expired","converted"].includes(lead.status) && !lead.anonymized_at) {
+        const anonymize = document.createElement("button"); anonymize.type = "button"; anonymize.className = "admin-action danger";
+        anonymize.textContent = "Anonimizar dados"; anonymize.addEventListener("click", () => anonymizeLead(lead)); actions.appendChild(anonymize);
+      }
+      if (lead.status === "accepted") {
+        const proposal = document.createElement("button"); proposal.type = "button"; proposal.className = "admin-action";
+        proposal.textContent = "Registrar proposta"; proposal.addEventListener("click", () => registerProposal(lead)); actions.appendChild(proposal);
+        const converted = document.createElement("button"); converted.type = "button"; converted.className = "admin-action";
+        converted.textContent = "Marcar conversão"; converted.addEventListener("click", () => markConverted(lead)); actions.appendChild(converted);
+      }
+      actionCell.appendChild(actions); row.appendChild(actionCell); leadTbody.appendChild(row);
+    }
+  }
+
+  async function reviewManualLead(lead: any) {
+    const decisionInput = window.prompt("Protocolo " + lead.protocol + ". Digite ACEITAR ou REJEITAR:");
+    if (!decisionInput) return;
+    const decision = decisionInput.trim().toLowerCase();
+    if (!["aceitar","rejeitar"].includes(decision)) { notify("Decisão inválida.", true); return; }
+    const crmChecked = window.confirm("Você consultou o CRM do Hub? Verifique cliente existente, lead ativo e oportunidades documentadas nos 90 dias anteriores. OK = consulta realizada.");
+    if (!crmChecked) { notify("A análise foi cancelada. A consulta ao CRM é obrigatória.", true); return; }
+    const crmConflictInput = (window.prompt("Foi encontrado cliente existente, lead ativo ou oportunidade nos últimos 90 dias? Digite SIM ou NÃO:") || "").trim().toUpperCase();
+    if (!["SIM","NÃO","NAO"].includes(crmConflictInput)) { notify("Informe SIM ou NÃO para o resultado da consulta ao CRM.", true); return; }
+    const crmConflict = crmConflictInput === "SIM";
+    if (decision === "aceitar" && crmConflict) { notify("Não é possível aceitar um lead com conflito no CRM. Refaça a análise selecionando REJEITAR.", true); return; }
+    let lastClickAffiliateCode = "";
+    let lastClickAt = "";
+    let rejectionReasonCode = "admin_rejected";
+    if (decision === "aceitar") {
+      lastClickAffiliateCode = (window.prompt("Se houver Last-Click válido anterior ao protocolo, informe o código do afiliado. Deixe vazio se não houver:") || "").trim().toUpperCase();
+      if (lastClickAffiliateCode) {
+        lastClickAt = (window.prompt("Informe a data/hora ISO do clique anterior (ex.: 2026-12-10T14:30:00-03:00):") || "").trim();
+        if (!lastClickAt) { notify("Data/hora do Last-Click é obrigatória quando informado.", true); return; }
+      }
+    } else {
+      const reason = window.prompt("Motivo: EXISTING_CUSTOMER, ACTIVE_CRM_OPPORTUNITY, PRIOR_LAST_CLICK ou OTHER:") || "OTHER";
+      rejectionReasonCode = ({ EXISTING_CUSTOMER:"existing_customer", ACTIVE_CRM_OPPORTUNITY:"active_crm_opportunity", PRIOR_LAST_CLICK:"prior_last_click", OTHER:"other" } as Record<string,string>)[reason.trim().toUpperCase()] || "other";
+      if (crmConflict && !["existing_customer","active_crm_opportunity"].includes(rejectionReasonCode)) { notify("Selecione EXISTING_CUSTOMER ou ACTIVE_CRM_OPPORTUNITY para registrar o conflito do CRM.", true); return; }
+      if (rejectionReasonCode === "prior_last_click") {
+        lastClickAffiliateCode = (window.prompt("Código do afiliado do Last-Click anterior verificado:") || "").trim().toUpperCase();
+        lastClickAt = (window.prompt("Data/hora ISO 8601 do clique anterior, incluindo fuso:") || "").trim();
+        if (!lastClickAffiliateCode || !lastClickAt) { notify("Código e data/hora do Last-Click são obrigatórios.", true); return; }
+      }
+    }
+    const note = window.prompt("Justificativa objetiva para auditoria (10 a 500 caracteres; não inclua dados pessoais):") || "";
+    if (note.trim().length < 10) { notify("A justificativa deve ter pelo menos 10 caracteres.", true); return; }
+    try {
+      const result = await post("lead-review", {
+        protocol: lead.protocol, decision: decision === "aceitar" ? "accept" : "reject",
+        crmChecked, crmConflict, lastClickAffiliateCode: lastClickAffiliateCode || null,
+        lastClickAt: lastClickAt || null, rejectionReasonCode, note: note.trim(),
+      });
+      notify(result.lead.attributionOutcome === "last_click_precedence"
+        ? "Lead manual não aceito: Last-Click anterior verificado prevaleceu. A atribuição foi registrada para auditoria."
+        : "Protocolo " + lead.protocol + " analisado.");
+      await loadManualLeads();
+    } catch (error) { notify(error instanceof Error ? error.message : "Falha ao analisar indicação.", true); }
+  }
+
+  async function registerProposal(lead: any) {
+    const expiry = window.prompt("Validade da proposta (ISO 8601). A extensão não pode ultrapassar 30 dias além da proteção original:") || "";
+    if (!expiry) return;
+    const note = window.prompt("Identificação interna da proposta e justificativa (10 a 500 caracteres; não inclua dados pessoais):") || "";
+    try {
+      await post("lead-proposal", { protocol: lead.protocol, proposalExpiresAt: expiry, note });
+      notify("Proposta formal registrada; prazo de proteção atualizado.");
+      await loadManualLeads();
+    } catch (error) { notify(error instanceof Error ? error.message : "Falha ao registrar proposta.", true); }
+  }
+
+  async function anonymizeLead(lead: any) {
+    if (!window.confirm("Confirma anonimizar os dados pessoais do protocolo " + lead.protocol + "? A operação não poderá ser desfeita.")) return;
+    try {
+      await post("lead-anonymize", { protocol: lead.protocol });
+      notify("Dados pessoais anonimizados; o protocolo e a trilha de auditoria foram preservados.");
+      await loadManualLeads();
+    } catch (error) { notify(error instanceof Error ? error.message : "Falha ao anonimizar dados.", true); }
+  }
+
+  async function markConverted(lead: any) {
+    const reference = window.prompt("Referência da conversão confirmada no Hub/Asaas:") || "";
+    if (!reference) return;
+    const note = window.prompt("Referência de evidência e justificativa (10 a 500 caracteres; não inclua dados pessoais):") || "";
+    try {
+      await post("lead-converted", { protocol: lead.protocol, conversionReference: reference, note });
+      notify("Conversão registrada na auditoria.");
+      await loadManualLeads();
+    } catch (error) { notify(error instanceof Error ? error.message : "Falha ao registrar conversão.", true); }
+  }
+
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const password = (document.getElementById("admin-password") as HTMLInputElement).value;
+    try { await post("login", { password }); loginForm.reset(); await loadAffiliates(); notify("Acesso administrativo autorizado."); }
+    catch (error) { notify(error instanceof Error ? error.message : "Falha no acesso.", true); }
+  });
+  document.getElementById("admin-refresh")?.addEventListener("click", () => loadAffiliates().catch((e) => notify(e.message, true)));
+  filter.addEventListener("change", () => loadAffiliates().catch((e) => notify(e.message, true)));
+  leadFilter.addEventListener("change", () => loadManualLeads().catch((e) => notify(e.message, true)));
+  document.getElementById("admin-leads-refresh")?.addEventListener("click", () => loadManualLeads().catch((e) => notify(e.message, true)));
+  document.getElementById("admin-logout")?.addEventListener("click", async () => {
+    try { await post("logout"); dashboard.hidden = true; loginForm.hidden = false; notify("Sessão encerrada."); await getCsrf(); }
+    catch (error) { notify(error instanceof Error ? error.message : "Falha ao sair.", true); }
+  });
+
+  getCsrf().then(loadAffiliates).catch((error) => { loginForm.hidden = false; notify(error.message, true); });
+</script>

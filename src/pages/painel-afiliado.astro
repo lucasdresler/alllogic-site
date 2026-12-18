@@ -1,0 +1,413 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+---
+
+<MainLayout
+  title="Painel do Afiliado | AllLogic Partners"
+  description="Acesse seu painel de parceiro AllLogic Online."
+  noindex={true}
+>
+  <section class="partner-panel">
+    <div class="partner-shell">
+      <a class="partner-back" href="/afiliados/">← Voltar ao AllLogic Partners</a>
+      <header class="partner-heading">
+        <span>ALLLOGIC PARTNERS</span>
+        <h1>Painel do parceiro</h1>
+        <p>Acompanhe seu link de indicação e a atividade registrada.</p>
+      </header>
+
+      <div id="partner-message" class="partner-message" role="status" hidden></div>
+
+      <form id="partner-login" class="partner-card partner-login" hidden>
+        <h2>Acessar minha conta</h2>
+        <label for="partner-email">E-mail</label>
+        <input id="partner-email" name="email" type="email" autocomplete="username" required />
+        <label for="partner-password">Senha</label>
+        <input id="partner-password" name="password" type="password" autocomplete="current-password" required />
+        <button type="submit">Entrar no painel</button>
+        <p>É seu primeiro acesso? Faça o cadastro na <a href="/afiliados/#cadastro">página do programa</a>.</p>
+      </form>
+
+      <div id="partner-dashboard" hidden>
+        <div class="partner-welcome">
+          <div><span>Bem-vindo(a)</span><h2 id="partner-name">Parceiro</h2><small id="partner-code"></small></div>
+          <button id="partner-logout" class="partner-logout" type="button">Sair</button>
+        </div>
+
+        <div class="partner-card partner-link-card">
+          <div><span class="partner-label">SEU LINK EXCLUSIVO</span><strong id="partner-link"></strong></div>
+          <button id="partner-copy" type="button">Copiar link</button>
+        </div>
+
+        <div class="partner-metrics">
+          <article class="partner-card"><span>Cliques registrados</span><strong id="metric-clicks">0</strong><small>Acessos ao seu link</small></article>
+          <article class="partner-card"><span>Pagamentos confirmados</span><strong id="metric-conversions">0</strong><small>Conversões atribuídas</small></article>
+          <article class="partner-card"><span>Disponível para pagamento</span><strong id="metric-pending">R$ 0,00</strong><small>Saldo líquido sem reservas</small></article>
+          <article class="partner-card"><span>Retidas por disputa</span><strong id="metric-blocked">R$ 0,00</strong><small id="metric-reserved">Somente a parcela disputada permanece bloqueada</small></article>
+          <article class="partner-card"><span>Saldo a compensar</span><strong id="metric-compensation">R$ 0,00</strong><small>Sem juros e sem expiração; abatido por créditos futuros</small></article>
+          <article class="partner-card"><span>Comissões pagas</span><strong id="metric-paid">R$ 0,00</strong><small>Repasses registrados</small></article>
+        </div>
+
+        <section class="partner-card partner-settings">
+          <h2>Registrar indicação comercial</h2>
+          <p class="partner-settings-help">Registre o potencial cliente antes de qualquer proposta. A proposta é preparada e enviada exclusivamente pela equipe AllLogic. Informe apenas dados profissionais necessários e tenha base legítima para compartilhá-los.</p>
+          <form id="partner-lead-form" class="partner-settings-form">
+            <label for="lead-company">Empresa / nome comercial</label>
+            <input id="lead-company" name="companyName" maxlength="180" required />
+            <label for="lead-cnpj">CNPJ (se disponível)</label>
+            <input id="lead-cnpj" name="cnpj" inputmode="numeric" maxlength="18" />
+            <label for="lead-website">Site ou domínio (obrigatório se não houver CNPJ)</label>
+            <input id="lead-website" name="website" type="url" maxlength="255" placeholder="https://empresa.com.br" />
+            <label for="lead-contact">Nome do contato profissional</label>
+            <input id="lead-contact" name="contactName" maxlength="140" required />
+            <label for="lead-email">E-mail profissional</label>
+            <input id="lead-email" name="email" type="email" maxlength="190" required />
+            <label for="lead-phone">Telefone profissional com DDD</label>
+            <input id="lead-phone" name="phone" type="tel" maxlength="20" required />
+            <label for="lead-interest">Produto / solução de interesse</label>
+            <input id="lead-interest" name="productInterest" maxlength="500" required placeholder="Ex.: Agillex Agenda, CRM, hospedagem gerenciada" />
+            <label class="partner-lead-consent" for="lead-lawful-basis">
+              <input id="lead-lawful-basis" type="checkbox" required />
+              Confirmo que tenho base legítima e autorização adequada para compartilhar estes dados profissionais com a AllLogic.
+            </label>
+            <button type="submit">Registrar indicação e gerar protocolo</button>
+          </form>
+        </section>
+
+        <section class="partner-card partner-activity">
+          <h2>Minhas indicações manuais</h2>
+          <div id="partner-leads"><p>Carregando indicações...</p></div>
+        </section>
+
+        <section class="partner-card partner-settings">
+          <h2>Meus dados de recebimento</h2>
+          <form id="partner-profile-form" class="partner-settings-form">
+            <label for="partner-phone">Telefone</label>
+            <input id="partner-phone" name="phone" type="tel" autocomplete="tel" required />
+            <label for="partner-pix-type">Tipo da chave Pix</label>
+            <select id="partner-pix-type" name="pixType" required>
+              <option value="cpf">CPF</option><option value="cnpj">CNPJ</option><option value="phone">Telefone</option><option value="email">E-mail</option><option value="random">Chave aleatória</option>
+            </select>
+            <label for="partner-pix-key">Chave Pix</label>
+            <input id="partner-pix-key" name="pixKey" type="text" maxlength="200" />
+            <label for="partner-pix-current-password">Senha atual (obrigatória ao cadastrar ou alterar a chave Pix)</label>
+            <input id="partner-pix-current-password" name="currentPassword" type="password" autocomplete="current-password" />
+            <p class="partner-settings-help">Por segurança, toda alteração da chave Pix exige sua senha atual e gera um aviso para o e-mail cadastrado. A chave completa nunca é incluída no aviso.</p>
+            <button type="submit">Salvar dados</button>
+          </form>
+        </section>
+        <section class="partner-card partner-settings">
+          <h2>Alterar senha</h2>
+          <form id="partner-password-form" class="partner-settings-form">
+            <label for="partner-current-password">Senha atual</label>
+            <input id="partner-current-password" name="currentPassword" type="password" autocomplete="current-password" required />
+            <label for="partner-new-password">Nova senha (mínimo 10 caracteres)</label>
+            <input id="partner-new-password" name="newPassword" type="password" autocomplete="new-password" minlength="10" required />
+            <button type="submit">Alterar senha</button>
+          </form>
+          <p class="partner-settings-help">Se perdeu o acesso à senha atual, solicite à equipe AllLogic a redefinição administrativa por canal oficial.</p>
+        </section>
+        <section class="partner-card partner-activity">
+          <h2>Atividade recente — cliques</h2>
+          <div id="partner-clicks"><p>Nenhum clique registrado até o momento.</p></div>
+        </section>
+
+        <section class="partner-card partner-activity">
+          <h2>Comissões recentes</h2>
+          <div id="partner-commissions"><p>Nenhuma comissão registrada até o momento.</p></div>
+        </section>
+
+        <section class="partner-card partner-notice">
+          <strong>Transparência dos dados</strong>
+          <p id="partner-notice">Os cliques são registrados pelo site. O saldo disponível é líquido e não inclui comissões retidas por disputa. Reservas, estornos e débitos aparecem na atividade financeira. O painel ainda não processa saques.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<script>
+  const api = (action: string) => `/api/affiliate.php?action=${action}`;
+  const loginForm = document.getElementById("partner-login") as HTMLFormElement;
+  const dashboard = document.getElementById("partner-dashboard") as HTMLDivElement;
+  const message = document.getElementById("partner-message") as HTMLDivElement;
+  let csrf = "";
+
+  function showMessage(text: string, error = false) {
+    message.textContent = text;
+    message.hidden = false;
+    message.classList.toggle("is-error", error);
+  }
+
+  async function request(action: string, body: Record<string, unknown> = {}) {
+    const response = await fetch(api(action), {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json", ...(csrf ? { "X-CSRF-Token": csrf } : {}) },
+      body: JSON.stringify(body),
+    });
+    const data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.error || "Não foi possível concluir a operação.");
+    if (data.csrf) csrf = data.csrf;
+    return data;
+  }
+
+  function renderDashboard(data: any) {
+    loginForm.hidden = true;
+    dashboard.hidden = false;
+    document.getElementById("partner-name")!.textContent = data.affiliate.name;
+    document.getElementById("partner-code")!.textContent = data.affiliate.code;
+    (document.getElementById("partner-phone") as HTMLInputElement).value = data.affiliate.phone || "";
+    (document.getElementById("partner-pix-type") as HTMLSelectElement).value = data.affiliate.pix_type || "cpf";
+    (document.getElementById("partner-pix-key") as HTMLInputElement).value = data.affiliate.pix_key || "";
+    const link = `https://alllogiconline.com.br/?ref=${encodeURIComponent(data.affiliate.code)}`;
+    document.getElementById("partner-link")!.textContent = link;
+    const money = (value: number) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value || 0);
+    document.getElementById("metric-clicks")!.textContent = String(data.metrics.clicks);
+    document.getElementById("metric-conversions")!.textContent = String(data.metrics.conversions);
+    document.getElementById("metric-pending")!.textContent = money(data.metrics.pendingCommission);
+    document.getElementById("metric-blocked")!.textContent = money(data.metrics.reservedCommission);
+    document.getElementById("metric-compensation")!.textContent = money(data.metrics.compensationDebt);
+    document.getElementById("metric-paid")!.textContent = money(data.metrics.paidCommission);
+
+    const list = document.getElementById("partner-clicks")!;
+    if (!data.recentClicks.length) {
+      list.innerHTML = "<p>Nenhum clique registrado até o momento.</p>";
+    } else {
+      const ul = document.createElement("ul");
+      data.recentClicks.forEach((item: any) => {
+        const li = document.createElement("li");
+        const date = new Date(item.clicked_at);
+        li.textContent = item.landing_path + " — " + date.toLocaleString("pt-BR");
+        ul.appendChild(li);
+      });
+      list.replaceChildren(ul);
+    }
+
+    const commissionList = document.getElementById("partner-commissions")!;
+    if (!data.recentCommissions?.length) {
+      commissionList.innerHTML = "<p>Nenhuma comissão registrada até o momento.</p>";
+    } else {
+      const ul = document.createElement("ul");
+      data.recentCommissions.forEach((item: any) => {
+        const li = document.createElement("li");
+        const date = new Date(item.paid_at);
+        const reserved = Number(item.reserved_amount || 0);
+        const state = item.status === "reversed" ? (item.payout_paid_at ? "paga e posteriormente ajustada" : "estornada") : item.status === "paid" ? (Number(item.compensation_adjustment || 0) < -0.001 ? "paga e ajustada" : "paga") : reserved > 0 ? "em análise — liquidação suspensa" : "pendente";
+        const netAmount = item.status === "paid" ? Number(item.paid_amount || 0) : Number(item.net_amount || 0);
+        const reserveNote = reserved > 0 ? " — reserva " + money(reserved) : "";
+        const compensationNote = Number(item.compensation_adjustment || 0) < -0.001 ? " — ajuste compensatório " + money(Math.abs(Number(item.compensation_adjustment))) : "";
+        const payout = item.payout_paid_at
+          ? ` — repasse Pix em ${new Date(item.payout_paid_at).toLocaleDateString("pt-BR")}`
+          : "";
+        const payoutRef = item.pix_reference ? ` — repasse ref. ${item.pix_reference}` : "";
+        const source = item.commission_source === "manual" ? "contrato/serviço" : "Asaas";
+        const sourceRef = item.source_reference ? ` — origem ref. ${item.source_reference}` : "";
+        li.textContent = item.plan_id + " (" + source + ") — comissão " + money(item.commission_amount) + "; saldo " + money(netAmount) + " (" + state + ")" + reserveNote + compensationNote + " — pagamento " + date.toLocaleDateString("pt-BR") + sourceRef + payout + payoutRef;
+        ul.appendChild(li);
+      });
+      commissionList.replaceChildren(ul);
+    }
+    const negativeBalance = Number(data.metrics.negativePendingBalance || 0);
+    document.getElementById("partner-notice")!.textContent = data.notice + (negativeBalance > 0
+      ? " Há saldo negativo de " + money(negativeBalance) + " aguardando conciliação; esse valor não está disponível para pagamento."
+      : "");
+  }
+
+  async function loadLeads() {
+    const data = await request("lead-list");
+    const container = document.getElementById("partner-leads")!;
+    container.replaceChildren();
+    if (!data.leads.length) {
+      const empty = document.createElement("p");
+      empty.textContent = "Nenhuma indicação manual registrada.";
+      container.appendChild(empty);
+      return;
+    }
+    const labels: Record<string, string> = {
+      submitted: "Em análise", accepted: "Aceita e protegida", rejected: "Não elegível",
+      expired: "Proteção expirada", converted: "Convertida",
+    };
+    const list = document.createElement("ul");
+    data.leads.forEach((lead: any) => {
+      const item = document.createElement("li");
+      const details = [
+        lead.protocol + " — " + lead.company_name,
+        lead.product_interest || "",
+        "Situação: " + (labels[lead.status] || lead.status),
+        lead.review_due_at ? "Resposta até: " + new Date(lead.review_due_at).toLocaleString("pt-BR") : "",
+        lead.protected_until ? "Proteção até: " + new Date(lead.protected_until).toLocaleDateString("pt-BR") : "",
+        lead.affiliate_message ? "Retorno: " + lead.affiliate_message : "",
+      ].filter(Boolean);
+      item.textContent = details.join(" · ");
+      list.appendChild(item);
+    });
+    container.appendChild(list);
+  }
+
+  async function loadDashboard() {
+    const data = await request("dashboard");
+    renderDashboard(data);
+    await loadLeads();
+  }
+
+  async function init() {
+    try {
+      const tokenResponse = await fetch(api("csrf"), { credentials: "same-origin" });
+      const tokenData = await tokenResponse.json();
+      csrf = tokenData.csrf || "";
+      await loadDashboard();
+    } catch {
+      loginForm.hidden = false;
+      dashboard.hidden = true;
+    }
+  }
+
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const email = (document.getElementById("partner-email") as HTMLInputElement).value.trim();
+    const password = (document.getElementById("partner-password") as HTMLInputElement).value;
+    const button = loginForm.querySelector("button")!;
+    button.disabled = true;
+    try {
+      await request("login", { email, password });
+      await loadDashboard();
+      showMessage("Acesso realizado com sucesso.");
+    } catch (error) {
+      showMessage(error instanceof Error ? error.message : "Falha no acesso.", true);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  document.getElementById("partner-lead-form")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget as HTMLFormElement;
+    const button = form.querySelector("button")!;
+    button.disabled = true;
+    try {
+      const result = await request("lead-submit", {
+        companyName: (document.getElementById("lead-company") as HTMLInputElement).value,
+        cnpj: (document.getElementById("lead-cnpj") as HTMLInputElement).value,
+        website: (document.getElementById("lead-website") as HTMLInputElement).value,
+        contactName: (document.getElementById("lead-contact") as HTMLInputElement).value,
+        email: (document.getElementById("lead-email") as HTMLInputElement).value,
+        phone: (document.getElementById("lead-phone") as HTMLInputElement).value,
+        productInterest: (document.getElementById("lead-interest") as HTMLInputElement).value,
+        lawfulBasisConfirmed: (document.getElementById("lead-lawful-basis") as HTMLInputElement).checked,
+      });
+      form.reset();
+      showMessage("Indicação registrada. Protocolo: " + result.lead.protocol + ". Guarde esse número.");
+      await loadLeads();
+    } catch (error) {
+      showMessage(error instanceof Error ? error.message : "Não foi possível registrar a indicação.", true);
+    } finally { button.disabled = false; }
+  });
+
+  document.getElementById("partner-profile-form")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget as HTMLFormElement;
+    const button = form.querySelector("button")!;
+    button.disabled = true;
+    try {
+      const result = await request("profile", {
+        phone: (document.getElementById("partner-phone") as HTMLInputElement).value,
+        pixType: (document.getElementById("partner-pix-type") as HTMLSelectElement).value,
+        pixKey: (document.getElementById("partner-pix-key") as HTMLInputElement).value,
+        currentPassword: (document.getElementById("partner-pix-current-password") as HTMLInputElement).value,
+      });
+      (document.getElementById("partner-pix-current-password") as HTMLInputElement).value = "";
+      showMessage(result.message || "Dados de contato e recebimento atualizados.");
+    } catch (error) {
+      showMessage(error instanceof Error ? error.message : "Não foi possível atualizar os dados.", true);
+    } finally { button.disabled = false; }
+  });
+
+  document.getElementById("partner-password-form")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget as HTMLFormElement;
+    const button = form.querySelector("button")!;
+    button.disabled = true;
+    try {
+      await request("change-password", {
+        currentPassword: (document.getElementById("partner-current-password") as HTMLInputElement).value,
+        newPassword: (document.getElementById("partner-new-password") as HTMLInputElement).value,
+      });
+      form.reset();
+      showMessage("Senha alterada com sucesso.");
+    } catch (error) {
+      showMessage(error instanceof Error ? error.message : "Não foi possível alterar a senha.", true);
+    } finally { button.disabled = false; }
+  });
+
+  document.getElementById("partner-logout")?.addEventListener("click", async () => {
+    try {
+      await request("logout");
+      dashboard.hidden = true;
+      loginForm.reset();
+      loginForm.hidden = false;
+      showMessage("Você saiu do painel.");
+    } catch (error) {
+      showMessage(error instanceof Error ? error.message : "Não foi possível sair.", true);
+    }
+  });
+
+  document.getElementById("partner-copy")?.addEventListener("click", async () => {
+    const value = document.getElementById("partner-link")!.textContent || "";
+    try {
+      await navigator.clipboard.writeText(value);
+      showMessage("Link copiado.");
+    } catch {
+      showMessage("Não foi possível copiar automaticamente. Selecione e copie o link.", true);
+    }
+  });
+
+  init();
+</script>
+
+<style>
+  .partner-panel { min-height: 75vh; padding: 4rem 1.25rem 6rem; background: #f5f7fb; color: #172033; }
+  .partner-shell { width: min(100%, 960px); margin: 0 auto; }
+  .partner-back { color: #315b9b; text-decoration: none; font-weight: 600; }
+  .partner-heading { margin: 2rem 0; }
+  .partner-heading span, .partner-label { color: #5575a7; font-size: .75rem; font-weight: 800; letter-spacing: .12em; }
+  .partner-heading h1 { margin: .5rem 0; font-size: clamp(2rem, 5vw, 3rem); }
+  .partner-heading p { color: #64748b; }
+  .partner-card { padding: 1.5rem; border: 1px solid #e2e8f0; border-radius: 16px; background: #fff; box-shadow: 0 8px 30px #0f172a08; }
+  .partner-login { display: grid; gap: .8rem; max-width: 460px; }
+  .partner-login h2 { margin: 0 0 .5rem; }
+  .partner-login label { font-weight: 650; }
+  .partner-login input { width: 100%; min-height: 48px; padding: .7rem .85rem; border: 1px solid #cbd5e1; border-radius: 9px; font: inherit; }
+  .partner-login button, .partner-link-card button { min-height: 44px; padding: .7rem 1rem; border: 0; border-radius: 9px; background: #1e477e; color: #fff; font-weight: 700; cursor: pointer; }
+  .partner-login p { color: #64748b; font-size: .9rem; }
+  .partner-message { margin: 1rem 0; padding: .9rem 1rem; border-radius: 10px; background: #e8f3ff; color: #1e477e; }
+  .partner-message.is-error { background: #fff1f2; color: #9f1239; }
+  .partner-welcome { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 1.5rem 0; }
+  .partner-welcome span, .partner-metrics article span { color: #64748b; font-size: .9rem; }
+  .partner-welcome h2 { margin: .2rem 0; }
+  .partner-logout { padding: .6rem 1rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; }
+  .partner-link-card { display: flex; align-items: center; justify-content: space-between; gap: 1rem; overflow-wrap: anywhere; }
+  .partner-link-card div { display: grid; gap: .5rem; }
+  .partner-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0; }
+  .partner-metrics article { display: grid; gap: .55rem; }
+  .partner-metrics strong { font-size: 1.5rem; }
+  .partner-metrics small { color: #64748b; line-height: 1.45; }
+  .partner-pending { font-size: 1rem !important; color: #64748b; }
+  .partner-activity h2, .partner-settings h2 { margin-top: 0; }
+  .partner-settings { margin-top: 1rem; }
+  .partner-settings-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem 1rem; }
+  .partner-settings-form label { align-self: end; font-weight: 650; }
+  .partner-settings-form input, .partner-settings-form select { width: 100%; min-height: 44px; padding: .65rem .8rem; border: 1px solid #cbd5e1; border-radius: 9px; font: inherit; }
+  .partner-settings-form button { grid-column: 1 / -1; justify-self: start; min-height: 42px; padding: .65rem 1rem; border: 0; border-radius: 9px; background: #1e477e; color: #fff; font-weight: 700; cursor: pointer; }
+  .partner-settings-form button:disabled { opacity: .6; cursor: wait; }
+  .partner-settings-help { color: #64748b; font-size: .9rem; line-height: 1.55; }
+  .partner-lead-consent { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: .65rem; font-weight: 500 !important; line-height: 1.5; }
+  .partner-lead-consent input { width: 18px; min-height: 18px; margin-top: .2rem; flex: 0 0 auto; }
+  @media (max-width: 520px) { .partner-settings-form { grid-template-columns: 1fr; } }
+  .partner-activity ul { padding-left: 1.2rem; }
+  .partner-activity li { padding: .45rem 0; color: #475569; }
+  .partner-notice { margin-top: 1rem; border-left: 4px solid #93a9c8; }
+  .partner-notice p { margin-bottom: 0; color: #64748b; line-height: 1.6; }
+  @media (max-width: 900px) { .partner-metrics { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .partner-metrics { grid-template-columns: 1fr; } .partner-link-card { align-items: stretch; flex-direction: column; } .partner-link-card button { width: 100%; } }
+</style>

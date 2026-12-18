@@ -1,0 +1,242 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/../../public/api/partners-event-v2.php';
+
+function assertV2(bool $condition, string $message): void {
+    if (!$condition) throw new RuntimeException($message);
+}
+function buildV2Db(): PDO {
+    $pdo = new PDO('sqlite::memory:');
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo->exec("CREATE TABLE affiliates (id INTEGER PRIMARY KEY, code TEXT UNIQUE, status TEXT)");
+    $pdo->exec("INSERT INTO affiliates (id, code, status) VALUES (1, 'AL-A1B2C3D4', 'active')");
+    $pdo->exec("CREATE TABLE affiliate_event_receipts (event_id TEXT PRIMARY KEY, event_type TEXT, received_at TEXT)");
+    $pdo->exec("CREATE TABLE affiliate_commissions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, affiliate_id INTEGER, event_id TEXT, asaas_payment_id TEXT UNIQUE,
+      asaas_subscription_id TEXT, plan_id TEXT, category TEXT, gross_amount NUMERIC,
+      original_gross_amount NUMERIC, commission_rate_bps INTEGER, commission_amount NUMERIC,
+      status TEXT, paid_at TEXT, created_at TEXT, commission_source TEXT, source_reference TEXT UNIQUE,
+      cumulative_refunded_amount NUMERIC NOT NULL DEFAULT 0, reserved_amount NUMERIC NOT NULL DEFAULT 0, reversed_at TEXT, reversal_event_id TEXT
+    )");
+    $pdo->exec("CREATE TABLE affiliate_payment_snapshots (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, asaas_payment_id TEXT UNIQUE, affiliate_id INTEGER,
+      affiliate_code TEXT, plan_id TEXT, category TEXT, billing_cycle TEXT, original_amount NUMERIC,
+      eligible_amount NUMERIC, commission_rate_bps INTEGER, commission_amount NUMERIC, currency TEXT,
+      attribution_reference TEXT, schema_version INTEGER, created_at TEXT
+    )");
+    $pdo->exec("CREATE TABLE affiliate_financial_ledger (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, affiliate_id INTEGER, commission_id INTEGER, entry_type TEXT,
+      amount NUMERIC, source_type TEXT, source_reference TEXT, effective_at TEXT, created_at TEXT,
+      operator TEXT, note TEXT, UNIQUE(source_type, source_reference)
+    )");
+    $pdo->exec("CREATE TABLE affiliate_disputes (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, dispute_reference TEXT UNIQUE, asaas_payment_id TEXT,
+      commission_id INTEGER, affected_amount NUMERIC, reserved_amount NUMERIC NOT NULL DEFAULT 0,
+      status TEXT, opened_at TEXT, updated_at TEXT, resolved_at TEXT, last_event_reference TEXT
+    )");
+    return $pdo;
+}
+function validV2Payload(): array {
+    return [
+      'schemaVersion' => 2, 'eventId' => 'evt-v2-1', 'eventType' => 'PAYMENT_RECEIVED',
+      'paymentId' => 'pay-v2-1', 'subscriptionId' => 'sub-v2-1', 'affiliateCode' => 'AL-A1B2C3D4',
+      'planId' => 'atende_starter', 'category' => 'saas', 'billingCycle' => 'monthly',
+      'currency' => 'BRL', 'originalAmount' => 99.90, 'eligibleAmount' => 89.90,
+      'amount' => 89.90, 'commissionRateBps' => 2000, 'paidAt' => '2026-12-17T12:00:00Z',
+      'pricingSnapshotHash' => str_repeat('a', 64), 'installmentSnapshotHash' => str_repeat('b', 64),
+    ];
+}
+
+$db = buildV2Db();
+$db->beginTransaction();
+$result = ap_partners_handle_financial_v2($db, validV2Payload());
+$db->commit();
+assertV2($result['recorded'] === true, 'primeiro evento deve ser registrado');
+assertV2((int)$db->query('SELECT COUNT(*) FROM affiliate_commissions')->fetchColumn() === 1, 'uma comissão');
+assertV2((int)$db->query('SELECT COUNT(*) FROM affiliate_payment_snapshots')->fetchColumn() === 1, 'um snapshot');
+assertV2((int)$db->query('SELECT COUNT(*) FROM affiliate_financial_ledger')->fetchColumn() === 1, 'um crédito no ledger');
+assertV2(abs((float)$db->query('SELECT gross_amount FROM affiliate_commissions')->fetchColumn() - 89.90) < 0.001, 'gross elegível');
+assertV2(abs((float)$db->query('SELECT original_gross_amount FROM affiliate_commissions')->fetchColumn() - 99.90) < 0.001, 'original bruto preservado');
+assertV2(abs((float)$db->query('SELECT amount FROM affiliate_financial_ledger')->fetchColumn() - 17.98) < 0.001, 'crédito de 20% da base elegível');
+
+$second = validV2Payload();
+$second['eventId'] = 'evt-v2-1-replayed';
+$db->beginTransaction();
+$duplicate = ap_partners_handle_financial_v2($db, $second);
+$db->commit();
+assertV2($duplicate['duplicate'] === true, 'segundo evento para mesmo paymentId deve ser duplicado');
+assertV2((int)$db->query('SELECT COUNT(*) FROM affiliate_financial_ledger')->fetchColumn() === 1, 'ledger não duplica crédito');
+
+$invalid = validV2Payload();
+$invalid['eventId'] = 'evt-v2-invalid-rate';
+$invalid['commissionRateBps'] = 2500;
+$db->beginTransaction();
+try {
+    ap_partners_handle_financial_v2($db, $invalid);
+    throw new RuntimeException('taxa incompatível deveria falhar');
+} catch (InvalidArgumentException $expected) {
+    $db->rollBack();
+}
+
+$conflict = validV2Payload();
+$conflict['eventId'] = 'evt-v2-conflict';
+$conflict['eligibleAmount'] = 80.00;
+$conflict['amount'] = 80.00;
+$db->beginTransaction();
+try {
+    ap_partners_handle_financial_v2($db, $conflict);
+    throw new RuntimeException('conflito de paymentId deveria falhar');
+} catch (DomainException $expected) {
+    $db->rollBack();
+}
+
+$db->exec("UPDATE affiliates SET status = 'suspended' WHERE id = 1");
+$inactive = validV2Payload();
+$inactive['eventId'] = 'evt-v2-inactive';
+$inactive['paymentId'] = 'pay-v2-inactive';
+$db->beginTransaction();
+try {
+    ap_partners_handle_financial_v2($db, $inactive);
+    throw new RuntimeException('afiliado suspenso não deve receber crédito');
+} catch (DomainException $expected) {
+    $db->rollBack();
+}
+
+
+// Reembolso parcial cumulativo: apenas a diferença gera nova reversão.
+$refundDb = buildV2Db();
+$refundDb->beginTransaction();
+$refundCredit = validV2Payload();
+$refundCredit['eligibleAmount'] = 99.90;
+$refundCredit['amount'] = 99.90;
+ap_partners_handle_financial_v2($refundDb, $refundCredit);
+$refundDb->commit();
+$refund = [
+  'schemaVersion' => 2, 'eventId' => 'evt-refund-1',
+  'eventType' => 'PAYMENT_PARTIALLY_REFUNDED', 'paymentId' => 'pay-v2-1',
+  'currency' => 'BRL', 'refundEvidence' => 'present', 'cumulativeRefundedAmount' => 20.00,
+];
+$refundDb->beginTransaction();
+$partial = ap_partners_handle_financial_v2($refundDb, $refund);
+$refundDb->commit();
+assertV2(abs($partial['deltaCommission'] - 4.00) < 0.001, 'reversão parcial de 20%');
+assertV2(abs((float)$refundDb->query("SELECT amount FROM affiliate_financial_ledger WHERE entry_type='refund_reversal'")->fetchColumn() + 4.00) < 0.001, 'ledger registra reversão negativa');
+$refund['eventId'] = 'evt-refund-2';
+$refund['cumulativeRefundedAmount'] = 35.00;
+$refundDb->beginTransaction();
+$next = ap_partners_handle_financial_v2($refundDb, $refund);
+$refundDb->commit();
+assertV2(abs($next['deltaCommission'] - 3.00) < 0.001, 'segunda conciliação calcula somente delta');
+assertV2((int)$refundDb->query("SELECT COUNT(*) FROM affiliate_financial_ledger WHERE entry_type='refund_reversal'")->fetchColumn() === 2, 'dois deltas distintos no ledger');
+$refund['eventId'] = 'evt-refund-replay';
+$refundDb->beginTransaction();
+$replay = ap_partners_handle_financial_v2($refundDb, $refund);
+$refundDb->commit();
+assertV2($replay['delta'] === 0.0, 'mesmo acumulado não gera nova reversão');
+assertV2((int)$refundDb->query("SELECT COUNT(*) FROM affiliate_financial_ledger WHERE entry_type='refund_reversal'")->fetchColumn() === 2, 'reentrega cumulativa não duplica ledger');
+
+// Chargeback: abertura reserva; DISPUTE_LOST não reverte; DONE converte a reserva em débito.
+$cbDb = buildV2Db();
+$cbDb->beginTransaction();
+$cbCredit = validV2Payload();
+$cbCredit['eligibleAmount'] = 99.90;
+$cbCredit['amount'] = 99.90;
+ap_partners_handle_financial_v2($cbDb, $cbCredit);
+$cbDb->commit();
+$cb = [
+  'schemaVersion' => 2, 'eventId' => 'evt-cb-open', 'eventType' => 'PAYMENT_CHARGEBACK_REQUESTED',
+  'paymentId' => 'pay-v2-1', 'chargebackId' => 'cb-1', 'chargebackState' => 'opened',
+  'chargebackAmount' => 25.00, 'currency' => 'BRL',
+];
+$cbDb->beginTransaction();
+$opened = ap_partners_handle_financial_v2($cbDb, $cb);
+$cbDb->commit();
+assertV2(abs($opened['reserved'] - 5.00) < 0.001, 'abertura reserva proporcional');
+assertV2(abs((float)$cbDb->query("SELECT reserved_amount FROM affiliate_commissions")->fetchColumn() - 5.00) < 0.001, 'reserva fica segregada na comissão');
+assertV2((int)$cbDb->query("SELECT COUNT(*) FROM affiliate_financial_ledger WHERE entry_type='chargeback_reversal'")->fetchColumn() === 0, 'abertura não reverte comissão');
+
+$cb['eventId'] = 'evt-cb-lost';
+$cb['eventType'] = 'PAYMENT_CHARGEBACK_DISPUTE';
+$cb['chargebackState'] = 'debit_pending';
+$cbDb->beginTransaction();
+$lost = ap_partners_handle_financial_v2($cbDb, $cb);
+$cbDb->commit();
+assertV2($lost['debited'] === false, 'DISPUTE_LOST não é débito efetivo');
+assertV2((int)$cbDb->query("SELECT COUNT(*) FROM affiliate_financial_ledger WHERE entry_type='chargeback_reversal'")->fetchColumn() === 0, 'DISPUTE_LOST não gera reversão');
+
+$cb['eventId'] = 'evt-cb-done';
+$cb['chargebackState'] = 'debited';
+$cbDb->beginTransaction();
+$debited = ap_partners_handle_financial_v2($cbDb, $cb);
+$cbDb->commit();
+assertV2(abs($debited['reversedAmount'] - 5.00) < 0.001, 'DONE converte reserva em débito');
+assertV2(abs((float)$cbDb->query("SELECT SUM(amount) FROM affiliate_financial_ledger WHERE entry_type IN ('chargeback_reserve','chargeback_release','chargeback_reversal')")->fetchColumn() + 5.00) < 0.001, 'saldo líquido do chargeback é uma única reversão');
+assertV2(abs((float)$cbDb->query("SELECT reserved_amount FROM affiliate_commissions")->fetchColumn()) < 0.001, 'reserva baixada após débito');
+
+$wonDb = buildV2Db();
+$wonDb->beginTransaction();
+ap_partners_handle_financial_v2($wonDb, $cbCredit);
+$wonDb->commit();
+$won = $cb;
+$won['eventId'] = 'evt-cb-won-waiting';
+$won['chargebackId'] = 'cb-2';
+$won['chargebackState'] = 'won_pending_reversal';
+$wonDb->beginTransaction();
+ap_partners_handle_financial_v2($wonDb, $won);
+$wonDb->commit();
+$won['eventId'] = 'evt-cb-recovered';
+$won['eventType'] = 'PAYMENT_RECEIVED';
+$won['chargebackState'] = 'released';
+$wonDb->beginTransaction();
+$released = ap_partners_handle_financial_v2($wonDb, $won);
+$wonDb->commit();
+assertV2(abs($released['released'] - 5.00) < 0.001, 'recuperação confirmada libera reserva');
+assertV2(abs((float)$wonDb->query("SELECT reserved_amount FROM affiliate_commissions")->fetchColumn()) < 0.001, 'reserva zerada após recuperação');
+
+$pending = $refund;
+$pending['eventId'] = 'evt-refund-no-evidence';
+$pending['refundEvidence'] = 'missing';
+$refundDb->beginTransaction();
+try {
+    ap_partners_handle_financial_v2($refundDb, $pending);
+    throw new RuntimeException('ausência de evidência deve falhar fechado');
+} catch (InvalidArgumentException $expected) {
+    $refundDb->rollBack();
+}
+$regression = $refund;
+$regression['eventId'] = 'evt-refund-regression';
+$regression['cumulativeRefundedAmount'] = 10.00;
+$refundDb->beginTransaction();
+try {
+    ap_partners_handle_financial_v2($refundDb, $regression);
+    throw new RuntimeException('regressão cumulativa deve falhar');
+} catch (DomainException $expected) {
+    $refundDb->rollBack();
+}
+$full = $refund;
+$full['eventId'] = 'evt-refund-full';
+$full['eventType'] = 'PAYMENT_REFUNDED';
+$full['cumulativeRefundedAmount'] = 99.90;
+$refundDb->beginTransaction();
+$fullResult = ap_partners_handle_financial_v2($refundDb, $full);
+$refundDb->commit();
+assertV2(abs($fullResult['deltaCommission'] - 12.98) < 0.001, 'reembolso integral reverte comissão remanescente');
+assertV2((string)$refundDb->query("SELECT status FROM affiliate_commissions WHERE asaas_payment_id='pay-v2-1'")->fetchColumn() === 'reversed', 'reembolso integral marca comissão reversed; status=' . (string)$refundDb->query("SELECT status FROM affiliate_commissions WHERE asaas_payment_id='pay-v2-1'")->fetchColumn());
+
+echo json_encode([
+  'v2_credit_and_snapshot_atomic' => 'PASS',
+  'eligible_base_commission' => 'PASS',
+  'payment_idempotency' => 'PASS',
+  'rate_validation' => 'PASS',
+  'payment_identity_conflict' => 'PASS',
+  'inactive_affiliate_fail_closed' => 'PASS',
+  'cumulative_partial_refund_delta' => 'PASS',
+  'refund_idempotency' => 'PASS',
+  'missing_refund_evidence_fail_closed' => 'PASS',
+  'cumulative_regression_fail_closed' => 'PASS',
+  'full_refund_reverses_remaining_commission' => 'PASS',
+  'chargeback_open_reserves_only' => 'PASS',
+  'dispute_lost_is_not_debit' => 'PASS',
+  'chargeback_done_converts_reserve_once' => 'PASS',
+  'confirmed_recovery_releases_reserve' => 'PASS',
+], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . PHP_EOL;
