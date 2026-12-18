@@ -13,14 +13,15 @@ export const privacidadeContent = {
   title: "Política de Privacidade",
   description:
     "Esta Política de Privacidade descreve de forma transparente como a AllLogic Online trata dados pessoais em conformidade com a Lei Geral de Proteção de Dados Pessoais (LGPD), abrangendo este portal institucional, o formulário de contato, comunicações, o Programa de Parceiros e as plataformas em nuvem da Família Agillex.",
-  updatedAt: "22 de outubro de 2026",
+  updatedAt: "17 de dezembro de 2026",
 
   sections: [
     {
       title: "1. Quem somos e Canais Oficiais",
       paragraphs: [
         "A AllLogic Online — Engenharia de Soluções Digitais é uma marca comercial utilizada por WELLINGTON LUCAS LIMA DRESLER - ME, pessoa jurídica de direito privado inscrita no CNPJ/MF sob o nº 08.784.339/0001-38, com sede cadastral em São Paulo/SP.",
-        "Para assuntos relacionados à privacidade, proteção de dados pessoais ou para exercer qualquer um dos seus direitos como titular previstos na Lei nº 13.709/2018 (LGPD), você pode entrar em contato diretamente com o nosso Encarregado pelo Tratamento de Dados Pessoais (DPO) através dos nossos canais oficiais:",
+        "O Encarregado pelo Tratamento de Dados Pessoais (DPO) designado pela AllLogic Online é Wellington Lucas Lima Dresler. O encarregado atua como canal de comunicação entre a empresa, os titulares de dados pessoais e a Autoridade Nacional de Proteção de Dados (ANPD).",
+        "Para assuntos relacionados à privacidade, proteção de dados pessoais ou para exercer qualquer um dos seus direitos como titular previstos na Lei nº 13.709/2018 (LGPD), entre em contato com o encarregado pelos canais abaixo:",
       ],
       items: [
         "E-mail institucional: contato@alllogiconline.com.br",
@@ -33,7 +34,7 @@ export const privacidadeContent = {
       paragraphs: [
         "Para assegurar total transparência e clareza jurídica, informamos a distinção entre os papéis desempenhados pela AllLogic Online na dinâmica de tratamento de dados:",
         "Como Controladora: A AllLogic Online atua como Controladora de dados em relação às informações coletadas diretamente por meio deste portal institucional, de formulários de diagnóstico, contatos no WhatsApp oficial da empresa, cadastros de clientes contratantes diretos e métricas estatísticas de navegação.",
-        "Como Operadora: No âmbito do licenciamento das soluções de software em nuvem (SaaS) da Família Agillex (como Agillex Hub, Agillex Agenda, Agilex Atende, Agillex Cobrança e Agillex Reputação), os dados de clientes finais inseridos pelas empresas contratantes (consumidores de barbearias, salões, clínicas, consultórios, etc.) pertencem exclusivamente à empresa contratante (Controladora). A AllLogic Online atua unicamente como Operadora técnica, processando tais dados com isolamento lógico absoluto (arquitetura multi-tenant) e estritamente sob as instruções da contratante, jamais comercializando ou repassando dados a terceiros.",
+        "Como Operadora: No âmbito do licenciamento das soluções de software em nuvem (SaaS) da Família Agillex (como Agillex Hub, Agillex Agenda, Agillex Atende, Agillex Cobrança, Agillex Reputação e Agillex GED), os dados de clientes finais inseridos pelas empresas contratantes (consumidores de barbearias, salões, clínicas, consultórios, etc.) pertencem exclusivamente à empresa contratante (Controladora). A AllLogic Online atua unicamente como Operadora técnica, processando tais dados com isolamento lógico absoluto (arquitetura multi-tenant) e estritamente sob as instruções da contratante, jamais comercializando ou repassando dados a terceiros.",
       ],
     },
     {
@@ -45,7 +46,7 @@ export const privacidadeContent = {
         "Formulário de Contato e Diagnóstico: nome da empresa, nome do responsável pelo contato, telefone ou WhatsApp e mensagem/descrição da necessidade comercial ou técnica;",
         "Atendimento via WhatsApp Oficial: nome, número de telefone e histórico das mensagens em texto e áudios voluntariamente enviados para suporte ou esclarecimento de dúvidas;",
         "Contratação de Soluções e Faturamento: razão social ou nome completo, CNPJ ou CPF, endereço, e-mail de faturamento e dados de contato para emissão de nota fiscal e formalização de contrato;",
-        "Programa de Parceiros e Afiliados (AllLogic Partners): nome completo ou razão social, endereço de e-mail, telefone/WhatsApp de contato, tipo de chave Pix e chave Pix para viabilizar a apuração e liquidação dos repasses financeiros de comissões;",
+        "Programa de Parceiros e Afiliados (AllLogic Partners): nome completo ou razão social, endereço de e-mail e telefone/WhatsApp no pedido de participação. Somente após a aprovação cadastral, o afiliado poderá informar no painel autenticado o tipo e a chave Pix necessários à liquidação dos repasses de comissões;",
         "Navegação e Desempenho (Google Analytics 4): endereço IP anonimizado, tipo de navegador, sistema operacional, páginas acessadas e tempo de permanência — coletados exclusivamente após o consentimento explícito do visitante.",
       ],
     },
@@ -79,14 +80,16 @@ export const privacidadeContent = {
       title: "7. Pagamentos, Repasses e Segurança Financeira (Agillex Pay e Pix)",
       paragraphs: [
         "As cobranças de assinaturas e transações financeiras realizadas através do Agillex Pay e dos portais de checkout são processadas pelo gateway bancário homologado Asaas Gestão Financeira Instituição de Pagamento S.A. e pelo arranjo de pagamentos Pix do Banco Central do Brasil.",
-        "A liquidação de comissões aos parceiros do programa AllLogic Partners é efetuada mediante transferência bancária direta via Pix para a chave voluntariamente informada pelo afiliado no momento do credenciamento, sendo os dados utilizados exclusivamente para efetivação bancária dos repasses e cumprimento das obrigações fiscais cabíveis.",
+        "A liquidação de comissões aos parceiros do programa AllLogic Partners é efetuada mediante transferência via Pix para a chave informada voluntariamente pelo afiliado após a aprovação cadastral, em seu painel autenticado. A chave é utilizada para efetivação dos repasses e cumprimento das obrigações fiscais cabíveis; não é exigida no formulário inicial de participação.",
+        "O cadastro ou a alteração da chave Pix exige confirmação da senha atual da conta. A cada alteração, enviamos um aviso de segurança ao endereço de e-mail cadastrado, com identificação parcial da chave e sem revelar seu valor completo. O registro operacional da notificação também mantém apenas os últimos caracteres da chave.",
         "A AllLogic Online NÃO armazena, não processa e não tem acesso a números de cartão de crédito ou códigos de segurança (CVV). Todo o processamento financeiro é realizado diretamente nos servidores seguros do gateway, em total conformidade com os padrões internacionais de segurança PCI-DSS.",
       ],
     },
     {
       title: "8. Cookies e Tecnologias de Análise",
       paragraphs: [
-        "O site utiliza uma política rigorosa de consentimento prévio para cookies de análise de navegação:",
+        "O site utiliza cookies com finalidades distintas, observando a necessidade, a transparência e as escolhas de privacidade do visitante:",
+        "Cookie de atribuição do AllLogic Partners: quando você acessa o site por um link de indicação válido, registramos o código do parceiro em cookie próprio no domínio alllogiconline.com.br, com validade de até 60 dias. Quando o link direciona ao checkout do Agillex Hub, o código é transmitido no próprio endereço de destino e o Hub grava um cookie separado no domínio agillex.com.br, também limitado à janela de atribuição. O registro de cada acesso ao link contém o código do parceiro, a página de entrada, a data/hora e, quando disponível, apenas o domínio de origem. Esses dados são utilizados para identificar a origem de indicações do programa. A atribuição de contratações e o cálculo de comissões dependem da integração com os sistemas de contratação e cobrança.",
         "Cookies Estritamente Necessários: essenciais para o funcionamento básico do site, distribuição de tráfego seguro via Cloudflare e registro da sua escolha de privacidade no armazenamento local do navegador (localStorage).",
         "Cookies de Análise (Google Analytics 4): ferramentas estatísticas que nos ajudam a entender como o público navega pelo site e quais páginas são mais úteis. Estes cookies vêm bloqueados por padrão e só são disparados se você clicar em 'Aceitar' no banner de privacidade. Você pode alterar sua decisão ou recusá-los a qualquer momento utilizando o botão 'Preferências de privacidade' no canto inferior da página.",
       ],

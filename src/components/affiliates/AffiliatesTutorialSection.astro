@@ -1,6 +1,7 @@
 ---
 import Section from "../layout/Section.astro";
 import Container from "../layout/Container.astro";
+import { resolveNavigationHref } from "../../lib/navigation-url";
 import { afiliadosContent } from "../../content/afiliados";
 import "./affiliates-tutorial-section.css";
 
@@ -121,7 +122,7 @@ const { tutorials } = afiliadosContent;
                   </a>
                 )}
                 <a
-                  href={item.detailsUrl}
+                  href={resolveNavigationHref(item.detailsUrl)}
                   class="btn-card-details"
                   title={`Conhecer mais detalhes sobre ${item.name}`}
                 >

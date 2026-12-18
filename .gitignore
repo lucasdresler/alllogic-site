@@ -25,3 +25,7 @@ pnpm-debug.log*
 
 # local assets workspace
 imagens/
+
+# Backups locais e backups de etapas em docs
+backups/
+docs/*.backup*

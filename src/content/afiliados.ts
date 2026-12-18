@@ -73,17 +73,6 @@ export interface AffiliatesRegisterContent {
     email: { label: string; placeholder: string; requiredMessage: string };
     phone: { label: string; placeholder: string; requiredMessage: string };
     personType: { label: string; options: { pf: string; pj: string } };
-    pixType: {
-      label: string;
-      options: {
-        cpf: string;
-        cnpj: string;
-        phone: string;
-        email: string;
-        random: string;
-      };
-    };
-    pixKey: { label: string; placeholder: string; requiredMessage: string };
     termsNote: string;
   };
   submitLabel: string;
@@ -98,7 +87,6 @@ export interface AffiliatesRegisterContent {
     copiedLabel: string;
     commissionHighlight: string;
     trackingHighlight: string;
-    pixConfirmation: string;
   };
 }
 
@@ -174,16 +162,16 @@ export const afiliadosContent: AffiliatesContent = {
   meta: {
     title: "Programa de Afiliados e Parceiros | AllLogic Partners — Comissões Recorrentes",
     description:
-      "Seja um parceiro oficial da AllLogic Online. Ganhe comissão recorrente enquanto o cliente permanecer ativo indicando as soluções da Família Agillex e até 20% em projetos. Pagamento via Pix todo dia 10.",
+      "Seja parceiro oficial da AllLogic Online. Receba 20% recorrente em SaaS e hospedagem elegíveis, 20% pontual em sites e 10% em sistemas sob medida. Repasse via Pix após o fechamento mensal.",
   },
   hero: {
     badge: "AllLogic Partners",
     title: "Construa uma renda recorrente sólida com a tecnologia da",
     highlight: "AllLogic Online.",
     description:
-      "Indique soluções digitais comprovadas de atendimento inteligente no WhatsApp, agendamento online e infraestrutura web para empresas e receba comissão todo mês, enquanto o cliente permanecer ativo.",
+      "Indique soluções digitais da Família Agillex e serviços de engenharia da AllLogic Online. Receba comissões conforme a modalidade de cada oferta, incluindo assinaturas recorrentes e projetos pontuais.",
     ctaPrimary: {
-      label: "Quero meu Link de Parceiro",
+      label: "Quero meu link de afiliado!",
       href: "#cadastro",
     },
     ctaSecondary: {
@@ -191,9 +179,9 @@ export const afiliadosContent: AffiliatesContent = {
       href: "#comissoes",
     },
     trustPoints: [
-      "Comissão recorrente enquanto o cliente permanecer ativo",
-      "Pagamentos via Pix todo dia 10",
-      "Cookie de 60 dias com atribuição garantida",
+      "Comissão recorrente nas ofertas elegíveis",
+      "Apuração mensal e repasse conforme saldo mínimo e validação cadastral",
+      "Atribuição por último clique em janela de 60 dias",
       "Adesão 100% gratuita sem taxas de entrada",
     ],
   },
@@ -201,10 +189,10 @@ export const afiliadosContent: AffiliatesContent = {
     badge: "Remuneração Transparente",
     title: "Comissões pensadas para o seu crescimento contínuo",
     description:
-      "Ao contrário de programas tradicionais que pagam apenas uma vez, a AllLogic Online compartilha a receita das assinaturas com você mensalmente (MRR Sharing).",
+      "Cada oferta tem uma regra transparente: 20% recorrente nas assinaturas SaaS e hospedagem gerenciada, 20% pontual em sites e 10% pontual em sistemas sob medida.",
     categoryA: {
       title: "Categoria A: Soluções SaaS Recorrentes (Família Agillex)",
-      subtitle: "20% de comissão recorrente todos os meses durante toda a vigência da assinatura do cliente.",
+      subtitle: "20% recorrente em todos os seis produtos da Família Agillex: Agenda, Atende, Hub, Cobrança, Reputação e GED.",
       rate: "20% Recorrente Mensal",
       items: [
         {
@@ -226,13 +214,13 @@ export const afiliadosContent: AffiliatesContent = {
           example: "R$ 33,98 / mês por cliente",
         },
         {
-          name: "Agilex Atende Starter",
+          name: "Agillex Atende Starter",
           type: "IA no WhatsApp (até 500 conversas)",
           commission: "20% recorrente",
           example: "R$ 19,98 / mês por cliente",
         },
         {
-          name: "Agilex Atende Pro",
+          name: "Agillex Atende Pro",
           type: "IA no WhatsApp (até 2.000 conversas)",
           commission: "20% recorrente",
           example: "R$ 35,98 / mês por cliente",
@@ -251,6 +239,24 @@ export const afiliadosContent: AffiliatesContent = {
           example: "R$ 479,76 / ano (equivale a R$ 39,98/mês)",
           highlight: true,
         },
+        {
+          name: "Agillex Cobrança",
+          type: "Régua de cobrança automatizada no WhatsApp com Pix via Asaas",
+          commission: "20% recorrente",
+          example: "20% sobre cada pagamento elegível efetivamente recebido e liquidado",
+        },
+        {
+          name: "Agillex Reputação",
+          type: "Gestão de avaliações no Google e respostas com IA",
+          commission: "20% recorrente",
+          example: "20% sobre cada pagamento elegível efetivamente recebido e liquidado",
+        },
+        {
+          name: "Agillex GED",
+          type: "Gestão eletrônica de documentos com OCR e IA",
+          commission: "20% recorrente",
+          example: "20% sobre cada pagamento elegível efetivamente recebido e liquidado",
+        },
       ],
     },
     categoryB: {
@@ -261,65 +267,65 @@ export const afiliadosContent: AffiliatesContent = {
           name: "Criação de Sites e Landing Pages",
           type: "Desenvolvimento web de alta conversão",
           commission: "20% pontual",
-          example: "Contrato de R$ 2.500 ➔ R$ 500 de comissão",
+          example: "Exemplo ilustrativo: 20% sobre o valor elegível efetivamente recebido e liquidado pela AllLogic.",
         },
         {
           name: "Hospedagem Gerenciada cPanel",
           type: "Servidores CloudLinux com SSL grátis",
           commission: "20% recorrente mensal",
-          example: "Plano R$ 99,90/mês ➔ R$ 19,98 / mês recorrente",
+          example: "Exemplo ilustrativo: 20% sobre cada mensalidade elegível efetivamente recebida e liquidada.",
         },
         {
           name: "Servidores VPS & Nuvem Dedicada",
           type: "Infraestrutura corporativa Linux/Docker gerenciada",
-          commission: "15% recorrente mensal",
-          example: "Plano R$ 249,90/mês ➔ R$ 37,48 / mês recorrente",
+          commission: "Condição sob consulta",
+          example: "Taxa pendente de homologação comercial; valide a condição antes da indicação.",
         },
         {
           name: "Sistemas sob Medida e Automação",
           type: "Aplicações e integrações empresariais",
-          commission: "10% a 15% pontual",
-          example: "Projeto de R$ 10.000 ➔ R$ 1.000 a R$ 1.500 de comissão",
+          commission: "15% pontual",
+          example: "Projeto de R$10.000 -> R$ 1.500 de comissão",
         },
       ],
     },
     simulation: {
-      title: "Simulação de Renda Recorrente do Parceiro",
+      title: "Simulação de Renda Recorrente do Afiliado",
       subtitle: "Veja o poder dos ganhos acumulados indicando a plataforma Agillex Hub Pro:",
       tiers: [
         {
           clients: 5,
           monthlyRevenue: "R$ 249,90 / mês",
-          description: "Renda passiva mensal gerada com apenas 5 empresas ativas na sua carteira.",
+          description: "Simulação ilustrativa de comissão recorrente com 5 empresas ativas, sujeita a pagamentos recebidos, elegibilidade e regras dos Termos.",
         },
         {
           clients: 15,
           monthlyRevenue: "R$ 749,70 / mês",
-          description: "Uma renda mensal previsível recebida pontualmente todo dia 10 via Pix.",
+          description: "Comissões apuradas mensalmente e repassadas conforme o calendário, o saldo mínimo e as condições cadastrais e fiscais dos Termos.",
         },
         {
           clients: 30,
           monthlyRevenue: "R$ 1.499,40 / mês",
-          description: "Mais de R$ 17.900 ao ano em comissões sem custos operacionais ou suporte técnico por sua conta.",
+          description: "Simulação ilustrativa anual, sujeita à permanência dos clientes, pagamentos efetivamente recebidos e regras dos Termos.",
         },
       ],
     },
   },
   benefits: {
     badge: "Diferenciais",
-    title: "Por que se tornar um Parceiro da<br class=\"hide-on-mobile\" /> AllLogic Online?",
+    title: "Por que se tornar um Afiliado da<br class=\"hide-on-mobile\" /> AllLogic Online?",
     items: [
       {
         icon: "repeat",
         title: "Renda Recorrente Real",
         description:
-          "Você não recebe apenas na adesão: enquanto o cliente mantiver a assinatura ativa, a comissão continua caindo todo mês na sua conta.",
+          "Nas assinaturas SaaS e na hospedagem gerenciada elegíveis, a comissão é apurada a cada pagamento confirmado enquanto o contrato permanecer ativo.",
       },
       {
         icon: "clock",
         title: "Janela de Atribuição de 60 Dias",
         description:
-          "Seu link grava um cookie seguro por 60 dias. Se o cliente conhecer hoje e assinar semanas depois, a venda continua sendo creditada a você.",
+          "O cookie de indicação dura 60 dias a partir do último clique válido. Cada novo link de parceiro substitui o código anterior e reinicia essa janela.",
       },
       {
         icon: "shield-check",
@@ -335,30 +341,30 @@ export const afiliadosContent: AffiliatesContent = {
       },
       {
         icon: "credit-card",
-        title: "Repasses Automáticos via Pix",
+        title: "Repasses via Pix",
         description:
-          "Fechamento no último dia do mês e repasse garantido todo dia 10 direto na sua chave Pix cadastrada.",
+          "O ciclo fecha no último dia útil do mês. O repasse via Pix está previsto para o dia 10 do mês seguinte, ou próximo dia útil, desde que haja saldo elegível mínimo de R$ 100,00, conciliação concluída e dados cadastrais e fiscais válidos. No encerramento, aplica-se a regra de liquidação residual dos Termos.",
       },
       {
         icon: "award",
         title: "Soluções de Altíssima Retenção",
         description:
-          "Ferramentas essenciais para o dia a dia das empresas têm baixíssimo cancelamento (churn), garantindo a longevidade dos seus ganhos.",
+          "A recorrência depende da permanência do cliente, da continuidade do serviço e do efetivo recebimento dos pagamentos; não há garantia de duração ou de renda.",
       },
     ],
   },
   audiences: {
     badge: "Para Quem é",
-    title: "O programa perfeito para quem conecta empresas à tecnologia",
+    title: "O programa perfeito para quem conecta empresas e pessoas à tecnologia",
     description:
-      "Seja você um profissional autônomo, agência ou consultor, a AllLogic Online oferece as soluções que seus clientes já procuram.",
+      "Profissionais autônomos, agências e criadores de conteúdo podem divulgar as soluções da AllLogic e encaminhar interessados aos canais oficiais.",
     items: [
       {
         icon: "layout",
         title: "Agências Digitais & Gestores de Tráfego",
         subtitle: "Aumente a retenção e o ROI das suas campanhas",
         description:
-          "Garanta que os leads gerados nos anúncios dos seus clientes recebam resposta humanizada em 5 segundos no WhatsApp via Agilex Atende, eliminando o gargalo de atendimento.",
+          "Apresente o Agillex Atende a empresas que recebem contatos por anúncios e desejam organizar e agilizar o atendimento pelo WhatsApp. Encaminhe os interessados à equipe AllLogic.",
       },
       {
         icon: "code",
@@ -372,7 +378,7 @@ export const afiliadosContent: AffiliatesContent = {
         title: "Contadores & Consultores Empresariais",
         subtitle: "Reduza custos operacionais de seus clientes",
         description:
-          "Apresente automação de atendimento e agendamento para empresas que sofrem com falta de secretárias ou desorganização de horários, agregando valor consultivo.",
+          "Compartilhe informações oficiais sobre automação de atendimento e agendamento com empresas que buscam organizar suas rotinas.",
       },
       {
         icon: "users",
@@ -385,16 +391,16 @@ export const afiliadosContent: AffiliatesContent = {
   },
   tutorials: {
     badge: "Capacitação do Parceiro",
-    title: "Como Vender Nossas Soluções: Mini-Guia Prático",
+    title: "Como Apresentar e Indicar Nossas Soluções",
     subtitle:
-      "Aprenda a identificar a dor do cliente, qual produto oferecer, os principais argumentos de venda e use scripts prontos para copiar e enviar no WhatsApp.",
+      "Conheça os materiais oficiais, compartilhe informações sobre as soluções e encaminhe interessados aos canais da AllLogic. Preços, diagnóstico, propostas e negociações são conduzidos exclusivamente pela nossa equipe.",
     tabs: {
       all: "Todos os Produtos & Serviços",
       saas: "Produtos SaaS (Recorrência)",
       hosting: "Hospedagem & Nuvem",
       custom: "Engenharia sob Medida",
     },
-    copyScriptLabel: "Copiar Script de Abordagem",
+    copyScriptLabel: "Copiar Mensagem de Apresentação",
     copiedScriptLabel: "Script Copiado!",
     items: [
       {
@@ -404,35 +410,35 @@ export const afiliadosContent: AffiliatesContent = {
         category: "saas",
         tagline: "Sistema de agendamento online sincronizado com Google Calendar e lembretes automáticos no WhatsApp.",
         targetAudience: "Salões de beleza, barbearias, clínicas odontológicas e médicas, petshops, manicures, estúdios, psicólogos e autônomos que atendem com hora marcada.",
-        painSolved: "Elimina a perda de tempo combinando horários manualmente no WhatsApp e reduz em até 85% as faltas (no-shows) através de confirmações automáticas.",
+        painSolved: "Ajuda a reduzir o trabalho manual de combinar horários e organizar confirmações com clientes.",
         keyBenefits: [
-          "Página pública exclusiva 24/7 (agenda.agillex.com.br/empresa) onde o cliente agenda sozinho em 30 segundos.",
+          "Página pública de agendamento para que o cliente consulte horários disponíveis e solicite seu próprio horário.",
           "Sincronização bidirecional em tempo real com o Google Calendar de toda a equipe.",
           "Lembretes automáticos enviados no WhatsApp do cliente antes do horário marcado.",
           "Zero taxa abusiva de marketplace: a empresa é dona dos seus clientes e dados.",
         ],
-        pitchScript: "Oi [Nome]! Reparei que você gasta bastante tempo no WhatsApp marcando e confirmando horário com clientes. Dá uma olhada no Agillex Agenda da AllLogic Online: seu cliente agenda sozinho em 30 segundos pelo link e o sistema manda lembrete automático para ele não faltar. Quer testar 14 dias grátis? Veja uma demonstração aqui: [link]",
-        commissionSummary: "20% recorrente todos os meses enquanto o cliente mantiver o plano ativo (de R$ 9,98 a R$ 33,98/mês por cliente).",
+        pitchScript: "Oi [Nome]! Se sua empresa organiza horários pelo WhatsApp, vale conhecer o Agillex Agenda da AllLogic Online. A ferramenta oferece uma página de agendamento e recursos de confirmação. Consulte as informações oficiais e fale diretamente com a equipe AllLogic: [link]",
+        commissionSummary: "20% sobre cada pagamento elegível efetivamente recebido e liquidado enquanto o plano permanecer ativo, conforme os Termos.",
         demoUrl: "https://agenda.agillex.com.br/salao-premium",
         demoLabel: "Ver Demonstrações ao Vivo",
         detailsUrl: "/agillex-agenda",
       },
       {
         id: "agilex-atende",
-        name: "Agilex Atende",
+        name: "Agillex Atende",
         badge: "Atendente com IA no WhatsApp 24/7",
         category: "saas",
         tagline: "Atendente Inteligente com IA humanizada que responde no WhatsApp oficial 24h, entende textos e áudios e faz transbordo humano.",
         targetAudience: "Empresas que recebem muitas mensagens repetitivas, perdem vendas fora do horário comercial (noites e finais de semana) ou demoram para responder leads de anúncios.",
-        painSolved: "Mais de 60% dos clientes compram de quem responde primeiro. O Agilex Atende responde em 3 segundos, dia e noite, garantindo que nenhum lead escape.",
+        painSolved: "A demora no atendimento pode prejudicar oportunidades. O Agillex Atende ajuda a organizar respostas e conversas no WhatsApp.",
         keyBenefits: [
           "Compreende áudios de voz naturais e mensagens de texto com altíssima fidelidade.",
           "Treinado na realidade da empresa (base RAG exclusiva — sem alucinações).",
           "Transbordo humano em 1 clique para a equipe com histórico preservado.",
           "Consumo da IA 100% incluso na mensalidade (sem surpresas de faturas em dólar).",
         ],
-        pitchScript: "Oi [Nome]! Você costuma perder clientes que mandam mensagem no WhatsApp fora do horário de expediente ou no almoço? A AllLogic Online tem o Agilex Atende, um atendente com IA que conversa no WhatsApp da sua empresa 24 horas por dia, entende áudios e responde dúvidas na hora. Se quiser conhecer, te mostro como funciona: [link]",
-        commissionSummary: "20% recorrente todos os meses (R$ 19,98/mês no plano Starter e R$ 35,98/mês no plano Pro).",
+        pitchScript: "Oi [Nome]! Você costuma perder clientes que mandam mensagem no WhatsApp fora do horário de expediente ou no almoço? A AllLogic Online tem o Agillex Atende, um atendente com IA que conversa no WhatsApp da sua empresa 24 horas por dia, entende áudios e responde dúvidas na hora. Se quiser conhecer, te mostro como funciona: [link]",
+        commissionSummary: "20% sobre cada pagamento elegível efetivamente recebido e liquidado, conforme o plano e os Termos.",
         detailsUrl: "/agillex-atende",
       },
       {
@@ -442,16 +448,70 @@ export const afiliadosContent: AffiliatesContent = {
         category: "saas",
         tagline: "Central completa que unifica Atendimento IA no WhatsApp, Agendamento Online, CRM Kanban e Cobrança com Taxa Fixa de R$ 1,99.",
         targetAudience: "Empresas e clínicas que usam vários sistemas separados e querem centralizar recepção, vendas, agenda e cobrança em uma única tela.",
-        painSolved: "Acaba com o caos de ferramentas desconectadas, retrabalho de secretárias e as taxas abusivas de 3% a 5% que os gateways cobram sobre o faturamento.",
+        painSolved: "Ajuda a reunir recursos de atendimento, agenda e cobrança, reduzindo a necessidade de alternar entre ferramentas desconectadas.",
         keyBenefits: [
           "Tudo integrado: WhatsApp IA + Agendamento Sincronizado + Funil CRM + Checkout.",
           "Taxa fixa imbatível de R$ 1,99 por venda no Pix/Cartão via Asaas (sem comissão sobre faturamento).",
           "Arquitetura multi-tenant pronta para matriz e filiais.",
           "Relatórios e métricas de conversão e receita em tempo real.",
         ],
-        pitchScript: "Oi [Nome]! Sabia que unificar o atendimento do WhatsApp, a agenda de serviços e a cobrança dos seus clientes pode te economizar horas por semana e milhares de reais em taxas? O Agillex Hub centraliza tudo isso e tem taxa fixa de só R$ 1,99 por venda. Dá uma olhada aqui: [link]",
-        commissionSummary: "20% recorrente todos os meses (R$ 49,98/mês no plano Pro ou R$ 479,76 no plano anual).",
+        pitchScript: "Oi [Nome]! A AllLogic Online oferece soluções para organizar atendimento, agenda e cobranças em um só ambiente. Se quiser conhecer os recursos e condições oficiais, fale diretamente com a equipe AllLogic: [link]",
+        commissionSummary: "20% sobre cada pagamento elegível efetivamente recebido e liquidado; no plano anual, aplica-se a regra específica de pagamento à vista ou parcelado dos Termos.",
         detailsUrl: "/agillex-hub",
+      },
+      {
+        id: "agillex-cobranca",
+        name: "Agillex Cobrança",
+        badge: "Régua Ativa no WhatsApp com Pix",
+        category: "saas",
+        tagline: "Automatiza lembretes antes, no dia e após o vencimento, com Pix Copia e Cola integrado ao Asaas.",
+        targetAudience: "Clínicas, prestadores de serviços, academias, escolas, contabilidades e empresas que cobram mensalidades, serviços ou sinais.",
+        painSolved: "Reduz o trabalho de cobrança manual, os atrasos e o constrangimento de lembrar clientes sobre pagamentos pendentes.",
+        keyBenefits: [
+          "Régua de avisos preventivos, no vencimento e de recuperação amigável.",
+          "Pix Copia e Cola integrado ao gateway Asaas.",
+          "Confirmação automática da liquidação por webhook.",
+          "Histórico e painel de métricas de cobranças e pagamentos.",
+        ],
+        pitchScript: "Oi [Nome]! Você ainda precisa lembrar seus clientes manualmente sobre mensalidades e pagamentos? O Agillex Cobrança automatiza os avisos pelo WhatsApp e envia o Pix pronto para pagar. Assim você reduz atrasos e ganha tempo. Conheça: [link]",
+        commissionSummary: "20% recorrente sobre cada pagamento confirmado do plano SaaS enquanto a assinatura permanecer ativa.",
+        detailsUrl: "/agillex-cobranca",
+      },
+      {
+        id: "agillex-reputacao",
+        name: "Agillex Reputação",
+        badge: "Avaliações no Google com IA",
+        category: "saas",
+        tagline: "Organiza convites pós-atendimento e ajuda a responder avaliações do Google com inteligência artificial.",
+        targetAudience: "Clínicas, salões, restaurantes, oficinas, lojas e negócios locais que dependem de confiança e presença nas buscas.",
+        painSolved: "Ajuda empresas a manter um fluxo consistente de avaliações e responder clientes sem depender de tarefas manuais.",
+        keyBenefits: [
+          "Convites de avaliação enviados após o atendimento pelo WhatsApp.",
+          "Organização do feedback e acompanhamento da satisfação.",
+          "Sugestões de respostas humanizadas para avaliações com IA.",
+          "Apoio à presença e à reputação da empresa nas buscas locais.",
+        ],
+        pitchScript: "Oi [Nome]! As avaliações no Google influenciam a confiança de quem encontra sua empresa. O Agillex Reputação organiza os convites após o atendimento e ajuda sua equipe a responder avaliações com IA. Veja como funciona: [link]",
+        commissionSummary: "20% recorrente sobre cada pagamento confirmado do plano SaaS enquanto a assinatura permanecer ativa.",
+        detailsUrl: "/agillex-reputacao",
+      },
+      {
+        id: "agillex-ged",
+        name: "Agillex GED",
+        badge: "Documentos com OCR e IA",
+        category: "saas",
+        tagline: "Centraliza documentos, extrai informações de PDFs e imagens com IA e alerta vencimentos pelo WhatsApp.",
+        targetAudience: "Contabilidades, escritórios jurídicos, clínicas, imobiliárias, RH e empresas que administram contratos e documentos.",
+        painSolved: "Reduz arquivos dispersos, buscas demoradas e riscos de perder prazos de certidões, contratos e documentos importantes.",
+        keyBenefits: [
+          "Organização de contratos, certidões, notas e laudos em cofre digital.",
+          "OCR e extração automática de dados com IA.",
+          "Alertas de vencimento e recebimento de documentos pelo WhatsApp.",
+          "Portal documental e assinatura eletrônica integrada.",
+        ],
+        pitchScript: "Oi [Nome]! Sua empresa ainda perde tempo procurando contratos, certidões e documentos em pastas e conversas? O Agillex GED organiza os arquivos, usa IA para localizar informações e avisa sobre vencimentos. Conheça: [link]",
+        commissionSummary: "20% recorrente sobre cada pagamento confirmado do plano SaaS enquanto a assinatura permanecer ativa.",
+        detailsUrl: "/agillex-ged",
       },
       {
         id: "hospedagem-cpanel",
@@ -467,8 +527,8 @@ export const afiliadosContent: AffiliatesContent = {
           "Certificado SSL (cadeado verde) gratuito e renovado automaticamente.",
           "Suporte técnico humanizado e próximo fornecido pelos especialistas da AllLogic Online.",
         ],
-        pitchScript: "Oi [Nome]! Sua empresa ainda usa e-mail @gmail gratuito ou seu site sofre com lentidão? A AllLogic Online oferece Hospedagem Gerenciada cPanel com contas de e-mail corporativo ilimitadas, SSL grátis e suporte técnico especializado. Posso te enviar os planos: [link]",
-        commissionSummary: "20% de comissão recorrente todos os meses enquanto o cliente mantiver a hospedagem ativa (a partir de R$ 19,98/mês).",
+        pitchScript: "Oi [Nome]! Sua empresa ainda usa e-mail @gmail gratuito ou seu site sofre com lentidão? A AllLogic Online oferece Hospedagem Gerenciada cPanel com recursos para sites e e-mails corporativos. Se quiser conhecer, consulte as informações oficiais e fale diretamente com a equipe da AllLogic: [link]",
+        commissionSummary: "20% sobre cada mensalidade elegível efetivamente recebida e liquidada enquanto a hospedagem permanecer ativa, conforme os Termos.",
         detailsUrl: "/dominios-e-hospedagem#hospedagem-sites",
       },
       {
@@ -486,7 +546,7 @@ export const afiliadosContent: AffiliatesContent = {
           "Escalabilidade sob demanda sem interrupção dos serviços.",
         ],
         pitchScript: "Oi [Nome]! Se sua empresa tem um software ou sistema web e precisa de um servidor na nuvem confiável, sem dor de cabeça de configuração e manutenção, a AllLogic Online cuida de toda a infraestrutura VPS com backups diários e monitoramento 24h. Vale a pena conversar com os engenheiros deles: [link]",
-        commissionSummary: "15% a 20% de comissão recorrente na mensalidade de sustentação + comissão sobre a taxa de implantação/migração.",
+        commissionSummary: "Condição sob consulta; não há percentual homologado para esta oferta no SGA.",
         detailsUrl: "/dominios-e-hospedagem",
       },
       {
@@ -503,7 +563,7 @@ export const afiliadosContent: AffiliatesContent = {
           "Configuração correta para evitar que e-mails caiam na caixa de spam.",
         ],
         pitchScript: "Oi [Nome]! Você já garantiu o domínio oficial da sua marca na internet? Registrar o seu .com.br com a AllLogic Online garante configuração correta dos e-mails e segurança total contra roubo de marca. Veja como registrar: [link]",
-        commissionSummary: "Comissão vinculada ao pacote de hospedagem gerenciada e gestão técnica.",
+        commissionSummary: "Comissão específica para domínios ainda não definida no SGA; valide a condição antes da indicação.",
         detailsUrl: "/dominios-e-hospedagem",
       },
       {
@@ -513,15 +573,15 @@ export const afiliadosContent: AffiliatesContent = {
         category: "custom",
         tagline: "Sites institucionais e páginas de vendas modernas em Astro e TypeScript com carregamento instantâneo e SEO para o Google.",
         targetAudience: "Empresas que não têm site, têm um site antigo/lento ou páginas que não passam credibilidade profissional.",
-        painSolved: "Site lento perde até 50% dos visitantes nos primeiros 3 segundos. Desenvolvimentos amadores afastam clientes qualificados.",
+        painSolved: "Sites desatualizados ou lentos podem prejudicar a experiência de navegação e a apresentação da empresa.",
         keyBenefits: [
-          "Tecnologia de ponta (Astro): carrega até 5x mais rápido que sites WordPress comuns.",
+          "Arquitetura Astro com foco em carregamento eficiente e menor dependência de JavaScript no navegador.",
           "Design 100% responsivo para celulares e alinhado à identidade visual da marca.",
           "Otimizado para o Google (SEO técnico e metadados estruturados schema.org).",
           "Sem vulnerabilidades de plugins pesados ou brechas de segurança.",
         ],
         pitchScript: "Oi [Nome]! Reparei no site da sua empresa e acho que dá para deixá-lo muito mais moderno e rápido no celular. A AllLogic Online desenvolve sites de altíssima performance que ajudam a passar muito mais credibilidade e converter visitantes em clientes. Quer ver alguns exemplos do portfólio deles? Dá uma olhada: [link]",
-        commissionSummary: "20% de comissão direta no valor total do projeto (ex: contrato de R$ 2.500 ➔ R$ 500 no seu bolso no ato da entrega).",
+        commissionSummary: "20% pontual sobre o valor elegível do projeto efetivamente recebido e liquidado pela AllLogic, conforme os Termos.",
         detailsUrl: "/#portfolio",
       },
       {
@@ -539,16 +599,16 @@ export const afiliadosContent: AffiliatesContent = {
           "Código próprio, escalável e documentado.",
         ],
         pitchScript: "Oi [Nome]! Se sua equipe ainda perde horas preenchendo planilhas manuais ou se o software atual não atende o modelo do seu negócio, a AllLogic Online desenvolve sistemas sob medida e automações de processos. Eles fazem um diagnóstico técnico gratuito: [link]",
-        commissionSummary: "10% a 15% de comissão sobre contratos corporativos (ex: projeto de R$ 10.000 ➔ R$ 1.000 a R$ 1.500 de comissão).",
+        commissionSummary: "10% pontual sobre o valor elegível do projeto efetivamente recebido e liquidado pela AllLogic, conforme os Termos.",
         detailsUrl: "/#diagnostico",
       },
     ],
   },
   register: {
     badge: "Credenciamento Oficial",
-    title: "Cadastre-se e receba seu Link Exclusivo de Parceiro",
+    title: "Link exclusivo de Afiliado",
     subtitle:
-      "Preencha seus dados para gerar seu código único de afiliado e sua chave de repasses Pix.",
+      "Preencha o formulário a seguir para solicitar sua participação no Programa de Afiliados da AllLogic Online.",
     fields: {
       name: {
         label: "Nome Completo ou Razão Social",
@@ -572,38 +632,22 @@ export const afiliadosContent: AffiliatesContent = {
           pj: "Pessoa Jurídica (CNPJ)",
         },
       },
-      pixType: {
-        label: "Tipo de Chave Pix",
-        options: {
-          cpf: "CPF",
-          cnpj: "CNPJ",
-          phone: "Celular / WhatsApp",
-          email: "E-mail",
-          random: "Chave Aleatória (EVP)",
-        },
-      },
-      pixKey: {
-        label: "Chave Pix para Repasses",
-        placeholder: "Digite sua chave Pix cadastrada",
-        requiredMessage: "Informe sua chave Pix para repasses todo dia 10.",
-      },
       termsNote:
         "Ao se cadastrar, você concorda com os termos e regras operacionais do Programa de Parceiros AllLogic Online.",
     },
-    submitLabel: "Gerar meu Link de Afiliado",
-    submittingLabel: "Gerando seu Credenciamento...",
+    submitLabel: "Enviar solicitação de participação",
+    submittingLabel: "Enviando solicitação...",
     success: {
-      badge: "Credenciamento Ativo",
-      title: "Parabéns! Seu Código de Parceiro foi Gerado",
+      badge: "Cadastro Recebido",
+      title: "Recebemos sua solicitação de parceria",
       subtitle:
-        "Compartilhe seu link exclusivo abaixo. Qualquer contratação iniciada por ele será automaticamente atribuída a você.",
+        "A equipe AllLogic analisará os dados. O acesso ao painel e o link de divulgação serão liberados após a aprovação.",
       codeLabel: "Seu Código Exclusivo de Afiliado",
       linkLabel: "Seu Link Oficial de Indicação",
       copyLabel: "Copiar Link",
       copiedLabel: "Link Copiado!",
-      commissionHighlight: "Comissão recorrente enquanto o cliente permanecer ativo",
-      trackingHighlight: "Janela de rastreamento com cookie de 60 dias",
-      pixConfirmation: "Repasses automáticos todo dia 10 na chave Pix cadastrada",
+      commissionHighlight: "Comissões exibidas após confirmação do pagamento e apuração do ciclo",
+      trackingHighlight: "Janela de atribuição de 60 dias, conforme a regra de último clique",
     },
   },
   faq: {
@@ -611,48 +655,53 @@ export const afiliadosContent: AffiliatesContent = {
     title: "Perguntas frequentes sobre o programa",
     items: [
       {
-        question: "Quanto custa para me tornar um afiliado ou parceiro?",
+        question: "Quanto custa para me tornar um afiliado?",
         answer:
           "A adesão é 100% gratuita. Você não paga nenhuma taxa de inscrição, mensalidade ou manutenção para participar do programa AllLogic Partners.",
       },
       {
         question: "Como e quando recebo as minhas comissões?",
         answer:
-          "O fechamento das comissões ocorre no último dia útil de cada mês. O pagamento é realizado pontualmente todo dia 10 (ou primeiro dia útil subsequente) via transferência instantânea Pix diretamente na chave cadastrada no seu perfil.",
+          "As comissões são apuradas mensalmente. O repasse ocorre no dia 10 (ou próximo dia útil), desde que o saldo elegível alcance R$ 100,00, a conciliação esteja concluída e os dados cadastrais, fiscais e bancários estejam válidos. Retenções legais aplicáveis serão demonstradas. No encerramento da participação, o saldo positivo incontroverso inferior ao mínimo será liquidado conforme os Termos.",
+      },
+      {
+        question: "Quando preciso informar minha chave Pix?",
+        answer:
+          "A chave Pix não é solicitada no formulário inicial. Depois da aprovação da sua participação, você poderá cadastrá-la no painel autenticado. Para cadastrar ou alterar a chave, será exigida sua senha atual e enviaremos um aviso de segurança ao e-mail da conta.",
       },
       {
         question: "Preciso ter empresa aberta (CNPJ) para receber?",
         answer:
-          "Aceitamos tanto pessoas físicas quanto pessoas jurídicas. Basta cadastrar sua chave Pix.",
+          "Aceitamos pessoas físicas maiores de 18 anos e pessoas jurídicas, mediante análise e aprovação cadastral. Poderemos solicitar dados e documentos de identificação, fiscais e de titularidade da chave de recebimento. As retenções legais aplicáveis dependem do enquadramento do afiliado.",
       },
       {
         question: "Como funciona a janela do cookie de 60 dias?",
         answer:
-          "Quando alguém clica no seu link de parceiro, o navegador armazena um cookie seguro por 60 dias. Se o contato navegar pelo site hoje e decidir contratar a solução dias ou semanas depois, a venda será automaticamente atribuída a você.",
+          "Quando alguém acessa um link válido de parceiro, o código é gravado em um cookie com duração de 60 dias. Se acessar outro link de parceiro nesse período, o novo código substitui o anterior e reinicia a contagem. No checkout, vale a indicação do último clique válido.",
       },
       {
         question: "E se o cliente começar pelo teste gratuito de 14 dias?",
         answer:
-          "O vínculo de afiliação permanece perfeitamente ativo durante todo o período de degustação. Assim que o cliente concluir os 14 dias e pagar a primeira mensalidade para continuar utilizando, sua comissão é validada e computada no ciclo vigente.",
+          "O trial gratuito de 14 dias não gera comissão. A comissão passa a ser devida somente após o primeiro pagamento elegível ser efetivamente recebido e liquidado pela AllLogic.",
       },
       {
         question: "Existe valor mínimo para saque?",
         answer:
-          "O valor mínimo acumulado para repasse é de R$ 100,00. Caso o valor do mês seja inferior, ele acumula automaticamente para o mês seguinte sem qualquer desconto ou data de expiração.",
+          "Durante a participação, o mínimo para repasse é de R$ 100,00 e o saldo elegível inferior acumula. No encerramento, o saldo positivo incontroverso abaixo do mínimo será liquidado em até 30 dias após a conciliação final, observadas as condições dos Termos.",
       },
       {
         question: "Eu preciso prestar suporte técnico ao cliente que indicar?",
         answer:
-          "Não. Todo o atendimento de suporte, manutenção de servidores, evolução técnica da IA e treinamento operacional são realizados integralmente pela equipe técnica especializada da AllLogic Online.",
+          "Não. Sua atuação se limita a divulgar materiais oficiais e encaminhar interessados. A AllLogic conduz qualificação, diagnóstico, preços, escopo, prazos, propostas, negociação, contratação, cobrança e suporte. O afiliado não pode negociar condições, aceitar pedidos ou receber pagamentos em nome da empresa.",
       },
     ],
   },
   cta: {
     title: "Comece a lucrar com o ecossistema da AllLogic Online hoje mesmo.",
     description:
-      "Cadastre-se gratuitamente, receba seus links de parceiro e comece a construir sua carteira de comissões recorrentes.",
+      "Solicite sua participação gratuitamente. Após análise e ativação, você poderá divulgar seu link de afiliado e encaminhar interessados à AllLogic.",
     buttonLabel: "Cadastrar Gratuitamente",
     buttonHref: "#cadastro",
-    note: "Adesão 100% gratuita com geração imediata do seu código e link exclusivo.",
+    note: "",
   },
 };

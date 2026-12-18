@@ -13,6 +13,7 @@ const { register } = afiliadosContent;
       <p class="affiliates-eyebrow">{register.badge}</p>
       <h2>{register.title}</h2>
       <p class="affiliates-section-desc">{register.subtitle}</p>
+      <a class="affiliates-register-login-link" href="/painel-afiliado/">Já sou afiliado? Acessar painel</a>
     </div>
 
     <div class="affiliates-register" data-scroll-reveal="up">
@@ -66,34 +67,27 @@ const { register } = afiliadosContent;
                 <option value="pj">{register.fields.personType.options.pj}</option>
               </select>
             </div>
-
-            <div class="affiliates-form-group">
-              <label for="affiliate-pix-type" class="affiliates-form-label">{register.fields.pixType.label}</label>
-              <select id="affiliate-pix-type" name="pixType" class="affiliates-form-select">
-                <option value="cpf">{register.fields.pixType.options.cpf}</option>
-                <option value="cnpj">{register.fields.pixType.options.cnpj}</option>
-                <option value="phone">{register.fields.pixType.options.phone}</option>
-                <option value="email">{register.fields.pixType.options.email}</option>
-                <option value="random">{register.fields.pixType.options.random}</option>
-              </select>
-            </div>
           </div>
 
+          <p class="affiliates-form-note">A chave Pix será solicitada somente após a aprovação da sua participação, dentro do painel seguro do afiliado.</p>
+
           <div class="affiliates-form-group">
-            <label for="affiliate-pix-key" class="affiliates-form-label">{register.fields.pixKey.label} *</label>
+            <label for="affiliate-password" class="affiliates-form-label">Senha de acesso ao painel *</label>
             <input
-              type="text"
-              id="affiliate-pix-key"
-              name="pixKey"
+              type="password"
+              id="affiliate-password"
+              name="password"
               class="affiliates-form-input"
-              placeholder={register.fields.pixKey.placeholder}
+              autocomplete="new-password"
+              minlength="10"
+              placeholder="Crie uma senha com pelo menos 10 caracteres"
               required
             />
           </div>
 
           <div class="affiliates-form-terms">
-            <input type="checkbox" id="affiliate-terms" name="terms" required checked />
-            <label for="affiliate-terms">{register.fields.termsNote}</label>
+            <input type="checkbox" id="affiliate-terms" name="terms" required />
+            <label for="affiliate-terms">{register.fields.termsNote} <a href="/termos-de-afiliados/" target="_blank" rel="noopener noreferrer">Leia os Termos e Condições do Programa de Afiliados</a>.</label>
           </div>
 
           <div id="affiliate-form-alert" class="affiliates-form-alert" hidden role="alert"></div>
@@ -106,18 +100,18 @@ const { register } = afiliadosContent;
           </button>
         </form>
 
-        <!-- Painel de Sucesso Imediato (Credenciamento Gerado) -->
+        <!-- Confirmação de recebimento da solicitação; credenciais só após aprovação -->
         <div id="affiliates-success-panel" class="affiliates-success-panel is-hidden" hidden style="display: none;">
           <div class="affiliates-success-badge-wrap">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
-            <span>{register.success.badge}</span>
+            <span>Solicitação recebida</span>
           </div>
 
           <h3 class="affiliates-success-title">{register.success.title}</h3>
           <p class="affiliates-success-subtitle">
-            Olá, <strong id="success-user-name">Parceiro</strong>! Seu cadastro foi validado e suas comissões já estão ativas para repasse via Pix.
+            Olá, <strong id="success-user-name">Parceiro</strong>! Sua solicitação foi recebida e será analisada pela equipe AllLogic. Não divulgue ofertas nem utilize links até a aprovação e ativação.
           </p>
 
           <div class="affiliates-credentials-box">
@@ -153,7 +147,7 @@ const { register } = afiliadosContent;
               </li>
               <li>
                 <span class="affiliates-rules-icon">✓</span>
-                <span><strong>Repasses Pix:</strong> Pagamentos automáticos todo dia 10 na chave cadastrada (<span id="success-pix-key"></span>).</span>
+                <span><strong>Recebimentos:</strong> cadastre sua chave Pix no painel após a aprovação.</span>
               </li>
             </ul>
           </div>
@@ -165,8 +159,12 @@ const { register } = afiliadosContent;
             <span>Compartilhar meu Link no WhatsApp</span>
           </button>
 
+          <a href="/painel-afiliado/" class="affiliates-tutorial-anchor-btn" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none; margin-top: 0.75rem; padding: 0.75rem 1.25rem; background: #eef6ff; border: 1px solid #bfdbfe; border-radius: 10px; color: #1e40af; font-size: 0.9rem; font-weight: 600;">
+            <span>Acessar meu Painel de Afiliado</span>
+          </a>
+
           <a href="#guia-vendas" class="affiliates-tutorial-anchor-btn" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none; margin-top: 0.75rem; padding: 0.75rem 1.25rem; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; color: #1e293b; font-size: 0.9rem; font-weight: 600; transition: all 0.2s ease;">
-            <span>📖 Ver Mini-Guia de Vendas e Scripts Prontos</span>
+            <span>📖 Ver guia de apresentação e indicação</span>
           </a>
         </div>
       </div>
@@ -215,11 +213,10 @@ const { register } = afiliadosContent;
       const email = (document.getElementById("affiliate-email") as HTMLInputElement)?.value.trim();
       const phone = phoneInput.value.trim();
       const personType = (document.getElementById("affiliate-person-type") as HTMLSelectElement)?.value;
-      const pixType = (document.getElementById("affiliate-pix-type") as HTMLSelectElement)?.value;
-      const pixKey = (document.getElementById("affiliate-pix-key") as HTMLInputElement)?.value.trim();
+      const password = (document.getElementById("affiliate-password") as HTMLInputElement)?.value || "";
       const termsAccepted = (document.getElementById("affiliate-terms") as HTMLInputElement)?.checked;
 
-      if (!name || !email || !phone || !pixKey) {
+      if (!name || !email || !phone || password.length < 10) {
         showAlert("Por favor, preencha todos os campos obrigatórios (*).");
         return;
       }
@@ -231,33 +228,32 @@ const { register } = afiliadosContent;
 
       // Estado de envio
       submitBtn.disabled = true;
-      if (submitText) submitText.textContent = "Gerando seu Credenciamento...";
+      if (submitText) submitText.textContent = "Enviando solicitação...";
 
       try {
-        const response = await fetch("/api/affiliates.php", {
+        const csrfResponse = await fetch("/api/affiliate.php?action=csrf", { credentials: "same-origin" });
+        const csrfData = await csrfResponse.json();
+        if (!csrfResponse.ok || !csrfData.csrf) throw new Error("Não foi possível iniciar uma sessão segura.");
+
+        const response = await fetch("/api/affiliate.php?action=register", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, email, phone, personType, pixType, pixKey }),
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfData.csrf },
+          body: JSON.stringify({ name, email, phone, personType, password, termsAccepted }),
         });
 
         const data = await response.json();
 
         if (response.ok && data.ok) {
-          showSuccess(data.name, data.code, data.referralLink, data.pixKey);
+          showSuccess();
         } else {
-          // Fallback caso a API retorne erro ou ambiente offline
-          const fallbackCode = "AL-" + Math.floor(10000 + Math.random() * 90000);
-          const fallbackLink = `https://alllogiconline.com.br/?ref=${fallbackCode}`;
-          showSuccess(name, fallbackCode, fallbackLink, pixKey);
+          showAlert(data.error || "Não foi possível concluir o cadastro. Tente novamente.");
         }
       } catch (err) {
-        // Fallback resiliente
-        const fallbackCode = "AL-" + Math.floor(10000 + Math.random() * 90000);
-        const fallbackLink = `https://alllogiconline.com.br/?ref=${fallbackCode}`;
-        showSuccess(name, fallbackCode, fallbackLink, pixKey);
+        showAlert("Não foi possível conectar ao servidor. Seus dados não foram cadastrados. Tente novamente.");
       } finally {
         submitBtn.disabled = false;
-        if (submitText) submitText.textContent = "Gerar meu Link de Afiliado";
+        if (submitText) submitText.textContent = "Enviar solicitação de afiliação";
       }
     });
 
@@ -268,7 +264,7 @@ const { register } = afiliadosContent;
       }
     }
 
-    function showSuccess(name: string, code: string, link: string, pix: string) {
+    function showSuccess() {
       if (form) {
         form.hidden = true;
         form.classList.add("is-hidden");
@@ -280,52 +276,9 @@ const { register } = afiliadosContent;
         successPanel.style.display = "flex";
       }
 
-      const userNameEl = document.getElementById("success-user-name");
-      const codeEl = document.getElementById("success-affiliate-code");
-      const linkInput = document.getElementById("success-affiliate-link") as HTMLInputElement | null;
-      const pixKeyEl = document.getElementById("success-pix-key");
-      const shareBtn = document.getElementById("btn-share-whatsapp") as HTMLAnchorElement | null;
-
-      if (userNameEl) userNameEl.textContent = name;
-      if (codeEl) codeEl.textContent = code;
-      if (linkInput) linkInput.value = link;
-      if (pixKeyEl) pixKeyEl.textContent = pix;
-
       // Rolagem suave até a confirmação
       document.getElementById("cadastro")?.scrollIntoView({ behavior: "smooth" });
     }
-
-    // Ação de compartilhar no WhatsApp
-    const shareBtn = document.getElementById("btn-share-whatsapp");
-    shareBtn?.addEventListener("click", () => {
-      const linkInput = document.getElementById("success-affiliate-link") as HTMLInputElement | null;
-      const link = linkInput?.value?.trim() || "https://alllogiconline.com.br/";
-      const shareText = encodeURIComponent(
-        `Olá! Conheça as soluções digitais da AllLogic Online (Agilex Atende no WhatsApp, Agillex Agenda e Hub) através do meu link de parceiro: ${link}`
-      );
-      window.open(`https://wa.me/?text=${shareText}`, "_blank", "noopener,noreferrer");
-    });
-
-    // Ação de copiar o link exclusivo
-    const copyBtn = document.getElementById("btn-copy-affiliate-link");
-    const copyText = document.getElementById("copy-btn-text");
-    copyBtn?.addEventListener("click", async () => {
-      const linkInput = document.getElementById("success-affiliate-link") as HTMLInputElement | null;
-      if (!linkInput) return;
-
-      try {
-        await navigator.clipboard.writeText(linkInput.value);
-        copyBtn.classList.add("is-copied");
-        if (copyText) copyText.textContent = "Link Copiado! ✓";
-        setTimeout(() => {
-          copyBtn.classList.remove("is-copied");
-          if (copyText) copyText.textContent = "Copiar Link";
-        }, 3000);
-      } catch (err) {
-        linkInput.select();
-        document.execCommand("copy");
-      }
-    });
   }
 
   initAffiliateRegister();

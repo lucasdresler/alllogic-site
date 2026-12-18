@@ -16,6 +16,8 @@ interface Props {
 }
 
 const { title, description, canonical, schema, noindex = false } = Astro.props;
+const isHomologationBuild = import.meta.env.PUBLIC_HOMOLOGATION === "true";
+const shouldNoindex = noindex || isHomologationBuild;
 
 const resolvedTitle =
   title ?? siteConfig.seo.defaultTitle;
@@ -68,7 +70,7 @@ const websiteSchema = {
     <meta name="description" content={resolvedDescription} />
 
     <link rel="canonical" href={canonicalUrl} />
-    {noindex ? (
+    {shouldNoindex ? (
       <meta name="robots" content="noindex, follow" />
     ) : (
       <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -142,6 +144,7 @@ const websiteSchema = {
     <!-- TODO: Scripts externos (tarefa futura) -->
   
   <script src="../scripts/scroll-reveal.ts"></script>
+  <script is:inline src="/scripts/affiliate-tracking.js" defer></script>
 
 
 </head>

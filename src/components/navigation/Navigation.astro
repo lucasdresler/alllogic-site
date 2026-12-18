@@ -1,5 +1,6 @@
 ---
 import { navigationContent } from "../../content/navigation";
+import { resolveNavigationHref } from "../../lib/navigation-url";
 import "./navigation.css";
 
 interface Props {
@@ -50,7 +51,7 @@ const items = navigationContent.main;
                 <li class="navigation__dropdown-item" role="none">
                   <a
                     class="navigation__dropdown-link"
-                    href={subItem.href}
+                    href={resolveNavigationHref(subItem.href)}
                     role="menuitem"
                   >
                     {subItem.label}
@@ -60,7 +61,7 @@ const items = navigationContent.main;
             </ul>
           </div>
         ) : (
-          <a class="navigation__link" href={item.href}>{item.label}</a>
+          <a class="navigation__link" href={resolveNavigationHref(item.href)}>{item.label}</a>
         )}
       </li>
     ))}

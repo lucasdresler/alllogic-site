@@ -2,6 +2,7 @@
 import Container from "../layout/Container.astro";
 import { navigationContent } from "../../content/navigation";
 import { siteContent } from "../../content/site";
+import { resolveNavigationHref, siteHref } from "../../lib/navigation-url";
 import "./footer.css";
 ---
 
@@ -10,7 +11,7 @@ import "./footer.css";
     <div class="footer__inner">
       <!-- Marca -->
       <div class="footer__brand">
-        <a href="/" class="footer__logo" aria-label="AllLogic Online">
+        <a href={siteHref("/")} class="footer__logo" aria-label="AllLogic Online">
           <picture>
             <source srcset="/images/logo-alllogic.webp" type="image/webp" />
             <img
@@ -65,7 +66,7 @@ import "./footer.css";
                         <li class="footer__dropdown-item" role="none">
                           <a
                             class="footer__dropdown-link"
-                            href={subItem.href}
+                            href={resolveNavigationHref(subItem.href)}
                             role="menuitem"
                           >
                             {subItem.label}
@@ -75,7 +76,7 @@ import "./footer.css";
                     </ul>
                   </div>
                 ) : (
-                  <a href={item.href}>{item.label}</a>
+                  <a href={resolveNavigationHref(item.href)}>{item.label}</a>
                 )}
               </li>
             ))}

@@ -1,16 +1,17 @@
 ---
 import Container from "../layout/Container.astro";
 import Navigation from "./Navigation.astro";
+import { siteHref } from "../../lib/navigation-url";
 import "./header.css";
 ---
 
 <header class="header">
   <div class="header__services">
-    <a class="header__services-link" href="/dominios-e-hospedagem/">
+    <a class="header__services-link" href={siteHref("/dominios-e-hospedagem/")}>
       <span>Encontre seu domínio</span>
     </a>
     <span class="header__services-sep" aria-hidden="true">|</span>
-    <a class="header__services-link" href="/dominios-e-hospedagem/#hospedagem-sites">
+    <a class="header__services-link" href={siteHref("/dominios-e-hospedagem/#hospedagem-sites")}>
       <span>Hospede seu site</span>
     </a>
   </div>
@@ -19,7 +20,7 @@ import "./header.css";
     <div class="header__inner">
       <div class="header__brand">
         <!-- Logo -->
-        <a class="header__logo" href="/" aria-label="AllLogic Online">
+        <a class="header__logo" href={siteHref("/")} aria-label="AllLogic Online">
           <picture>
             <source srcset="/images/logo-alllogic.webp" type="image/webp" />
             <img src="/images/logo-alllogic.png" alt="AllLogic Online" width="128" height="72" />

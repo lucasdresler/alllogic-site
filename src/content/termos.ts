@@ -12,7 +12,7 @@ export const termosContent = {
   title: "Termos de Uso e Contrato de Prestação de Serviços",
   description:
     "Estes Termos de Uso e Contrato de Prestação de Serviços regem o acesso e a utilização dos serviços de tecnologia, engenharia digital, licenciamento das plataformas em nuvem da Família Agillex e a participação no Programa Oficial de Parceiros e Afiliados (AllLogic Partners) fornecidos pela AllLogic Online.",
-  updatedAt: "22 de outubro de 2026",
+  updatedAt: "16 de dezembro de 2026",
 
   sections: [
     {
@@ -28,7 +28,7 @@ export const termosContent = {
         "O presente instrumento regula a prestação de serviços de tecnologia da informação e soluções digitais, compreendendo uma ou mais das seguintes modalidades contratadas:",
       ],
       items: [
-        "Software como Serviço (SaaS / Família Agillex): licenciamento de uso de plataformas em nuvem, incluindo Agillex Hub, Agillex Agenda, Agilex Atende, Agillex Cobrança, Agillex Reputação e Agillex Pay;",
+        "Software como Serviço (SaaS / Família Agillex): licenciamento de uso de plataformas em nuvem, incluindo Agillex Hub, Agillex Agenda, Agillex Atende, Agillex Cobrança, Agillex Reputação e Agillex GED;",
         "Engenharia e Desenvolvimento sob Medida: concepção, arquitetura, desenvolvimento e implantação de softwares, portais web, automações e integrações de APIs personalizadas;",
         "Hospedagem Gerenciada e Sustentação: infraestrutura em nuvem, monitoramento de disponibilidade, rotinas de backup e manutenção técnica contínua;",
         "Programa de Parceiros e Afiliados: credenciamento de pessoas físicas e jurídicas para indicação e comercialização comissionada das soluções AllLogic Online.",
@@ -40,12 +40,12 @@ export const termosContent = {
         "Ao contratar soluções da Família Agillex, o cliente tem acesso a ferramentas de software em nuvem desenvolvidas para maximizar a produtividade e a conversão de serviços:",
       ],
       items: [
-        "Agillex Hub: plataforma unificada de gestão operacional, centralizando atendimento com IA no WhatsApp, agendamento de horários, CRM em funil Kanban e checkout de cobrança;",
+        "Agillex Hub: plataforma unificada de gestão operacional, centralizando atendimento com IA no WhatsApp, agendamento de horários, CRM em funil Kanban e checkout de cobrança via Agillex Pay/Asaas;",
         "Agillex Agenda: sistema de agendamento online 24/7 com página pública exclusiva da empresa, sincronização em tempo real com Google Calendar e lembretes automáticos via WhatsApp;",
-        "Agilex Atende: atendente virtual inteligente com IA humanizada no WhatsApp Oficial, suporte a áudio e texto, resposta contextual baseada em documentos homologados (arquitetura RAG — sem alucinações) e transbordo humano em 1 clique;",
+        "Agillex Atende: atendente virtual inteligente com IA humanizada no WhatsApp Oficial, suporte a áudio e texto, resposta contextual baseada em documentos homologados (arquitetura RAG — sem alucinações) e transbordo humano em 1 clique;",
         "Agillex Cobrança: sistema de notificação ativa e régua de cobrança automática no WhatsApp integrado ao gateway Asaas, com emissão de Pix Copia e Cola e recuperação amigável de inadimplência;",
         "Agillex Reputação: acelerador de avaliações no Perfil da Empresa no Google (Google Meu Negócio) pós-atendimento com filtro protetor de satisfação e respostas automáticas humanizadas com IA para SEO local;",
-        "Agillex Pay: módulo integrado de intermediação financeira via Asaas com Taxa Fixa de apenas R$ 1,99 por transação concluída no Pix ou Cartão de Crédito, sem cobrança de taxas percentuais sobre o faturamento do cliente.",
+        "Agillex GED: sistema de gestão eletrônica de documentos com OCR e IA, organização de contratos e certidões, alertas de vencimento pelo WhatsApp e assinatura eletrônica;",
       ],
     },
     {
@@ -58,7 +58,7 @@ export const termosContent = {
     {
       title: "5. Uso Adequado dos Canais de WhatsApp",
       paragraphs: [
-        "Ao utilizar o Agilex Atende ou o Agillex Agenda com integração de WhatsApp, o cliente obriga-se a respeitar as Políticas Comerciais da Meta e a legislação vigente.",
+        "Ao utilizar o Agillex Atende ou o Agillex Agenda com integração de WhatsApp, o cliente obriga-se a respeitar as Políticas Comerciais da Meta e a legislação vigente.",
         "É terminantemente proibido o uso da plataforma para envio de mensagens não solicitadas em massa (SPAM), práticas ilegais, difamatórias, fraudulentas ou que violem os direitos de privacidade de terceiros. A AllLogic Online não se responsabiliza por eventuais suspensões de números decorrentes de práticas abusivas conduzidas diretamente pelo contratante.",
       ],
     },
@@ -98,10 +98,10 @@ export const termosContent = {
       ],
       items: [
         "Adesão Gratuita e Sem Vínculo Empregatício: a afiliação é 100% gratuita, de natureza estritamente comercial autônoma, sem exclusividade e sem qualquer vínculo trabalhista ou de subordinação;",
-        "Comissionamento Recorrente: o parceiro faz jus a comissões sobre assinaturas e contratos faturados de clientes indicados através do seu link exclusivo (20% de comissão recorrente mensal contínua sobre as mensalidades ativas da Família Agillex e até 20% em contratações de serviços de engenharia e hospedagem sob medida);",
-        "Rastreamento por Último Clique (Last-Click): as indicações são rastreadas por link personalizado com janela de atribuição de 60 (sessenta) dias, preservando o direito à comissão inclusive durante o período de teste gratuito de 14 dias das soluções;",
-        "Calendário e Liquidação de Repasses via Pix: as comissões apuradas no mês anterior são pagas pontualmente todo dia 10 (ou primeiro dia útil subsequente) via transferência instantânea Pix na chave cadastrada pelo parceiro, com saldo mínimo de R$ 100,00 (valores inferiores acumulam automaticamente para o ciclo seguinte sem expiração);",
-        "Código de Conduta e Proteção da Marca: é terminantemente proibida a prática de SPAM (disparos em massa não solicitados), auto-indicação fraudulenta ou a compra de anúncios patrocinados em mecanismos de busca (como Google Ads) com correspondência exata dos nomes institucionais 'AllLogic Online', 'Agillex Hub', 'Agillex Agenda' ou 'Agilex Atende'. O descumprimento comprovado enseja o cancelamento sumário da afiliação e a retenção de comissões originadas de conduta ilícita.",
+        "Comissões por Categoria: 20% recorrente sobre cada pagamento confirmado das assinaturas SaaS dos seis produtos da Família Agillex (Agillex Agenda, Agillex Atende, Agillex Hub, Agillex Cobrança, Agillex Reputação e Agillex GED), enquanto a assinatura permanecer ativa; 20% recorrente sobre pagamentos confirmados de hospedagem gerenciada cPanel; 20% pontual sobre contratos de criação e desenvolvimento de sites e landing pages; e 10% pontual sobre a implantação de sistemas sob medida e automações de processos. VPS, domínios e ofertas não contempladas expressamente no SGA não geram comissão até homologação comercial específica;",
+        "Atribuição e Teste Gratuito: as indicações são rastreadas por link personalizado durante 60 (sessenta) dias, segundo o critério de último clique válido (Last-Click). O cliente que iniciar o teste gratuito de 14 dias permanece vinculado ao parceiro, mas a comissão SaaS somente é apurada após a confirmação do primeiro pagamento;",
+        "Fechamento e Liquidação via Pix: o ciclo de comissões fecha no último dia útil de cada mês. O pagamento é realizado no dia 10 do mês seguinte ou no primeiro dia útil subsequente, via Pix na chave cadastrada pelo parceiro. O saldo mínimo para repasse é de R$ 100,00; valores inferiores acumulam automaticamente para os ciclos seguintes, sem expiração;",
+        "Código de Conduta e Proteção da Marca: é terminantemente proibida a prática de SPAM (disparos em massa não solicitados), auto-indicação fraudulenta ou a compra de anúncios patrocinados em mecanismos de busca (como Google Ads) com correspondência exata dos nomes institucionais 'AllLogic Online', 'Agillex Hub', 'Agillex Agenda' ou 'Agillex Atende'. O descumprimento comprovado enseja o cancelamento sumário da afiliação e a retenção de comissões originadas de conduta ilícita.",
       ],
     },
     {

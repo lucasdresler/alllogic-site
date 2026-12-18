@@ -1,5 +1,6 @@
 ---
 import "./cookie-consent.css";
+import { siteHref } from "../../lib/navigation-url";
 ---
 
 <div class="cookie-consent" data-cookie-consent hidden>
@@ -7,9 +8,10 @@ import "./cookie-consent.css";
     <div class="cookie-consent__text">
       <p class="cookie-consent__title">Privacidade e cookies</p>
       <p>
-        Utilizamos cookies de análise para entender como o site é utilizado
-        e melhorar sua experiência. Você pode aceitar ou recusar esses cookies.
-        <a href="/politica-de-privacidade/">Saiba mais na Política de Privacidade.</a>
+        Quando você acessa um link de parceiro, utilizamos um cookie de atribuição
+        para preservar a referência da indicação. Cookies de análise são opcionais:
+        você pode aceitá-los ou recusá-los.
+        <a href={siteHref("/politica-de-privacidade/")}>Saiba mais na Política de Privacidade.</a>
       </p>
     </div>
 
