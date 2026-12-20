@@ -311,7 +311,7 @@ export const agillexAtendimentoContent: AgillexAtendimentoContent = {
     tiers: [
       {
         id: "starter",
-        name: "Starter (Até 500 conversas)",
+        name: "Start (Até 500 conversas)",
         badge: "Autônomos e Pequenos Negócios",
         tagline: "Ideal para profissionais autônomos, estúdios e consultórios com fluxo diário moderado.",
         capacity: "Até 500 atendimentos/mês",
@@ -321,7 +321,7 @@ export const agillexAtendimentoContent: AgillexAtendimentoContent = {
         annualTotal: "Cobrado anualmente: R$ 958,80 ao ano (20% de economia)",
         period: "/mês",
         cta: {
-          label: "Assinar Plano Starter",
+          label: "Assinar Plano Start",
           href: "https://hub.agillex.com.br/checkout?modulo=atendimento&plano=starter&trial=true",
           target: "_blank",
           rel: "noopener noreferrer",
@@ -347,8 +347,8 @@ export const agillexAtendimentoContent: AgillexAtendimentoContent = {
         },
       },
       {
-        id: "combo",
-        name: "Combo (Atendimento IA + Agenda)",
+        id: "atende-combo",
+        name: "Atende Combo",
         badge: "Solução Completa",
         tagline: "Atendimento inteligente 24/7 + Agillex Agenda Pro para equipe de até 5 profissionais.",
         capacity: "Atendimento IA (2.000 conversas) + Agillex Agenda",
@@ -359,7 +359,7 @@ export const agillexAtendimentoContent: AgillexAtendimentoContent = {
         period: "/mês",
         cta: {
           label: "Assinar Plano Combo",
-          href: "https://hub.agillex.com.br/checkout?modulo=combo&plano=combo&trial=true",
+          href: "https://hub.agillex.com.br/checkout?modulo=atendimento&plano=atende-combo&trial=true",
           target: "_blank",
           rel: "noopener noreferrer",
         },

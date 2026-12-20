@@ -288,7 +288,7 @@ export const agillexHubContent: AgillexHubContent = {
         priceYearlyMonthlyVal: 199.9,
         periodMonthly: "/mês no plano mensal",
         periodYearly: "/mês no plano anual (R$ 2.398,80/ano)",
-        yearlyDiscount: "Economize R$ 600 no plano anual",
+        yearlyDiscount: "Cobrado anualmente: R$ 2.398,80 (equivalente a R$ 199,90/mês). Economize R$ 600 no plano anual",
         description:
           "Ecossistema completo reunindo Atendimento com IA no WhatsApp, Agillex Agenda para equipe, CRM Kanban e Agillex Pay integrado.",
         features: [
