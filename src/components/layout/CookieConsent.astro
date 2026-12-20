@@ -4,26 +4,61 @@ import { siteHref } from "../../lib/navigation-url";
 ---
 
 <div class="cookie-consent" data-cookie-consent hidden>
-  <div class="cookie-consent__content">
+  <section class="cookie-consent__content" aria-labelledby="cookie-consent-title">
     <div class="cookie-consent__text">
-      <p class="cookie-consent__title">Privacidade e cookies</p>
+      <p class="cookie-consent__title" id="cookie-consent-title">Privacidade e cookies</p>
       <p>
-        Quando você acessa um link de parceiro, utilizamos um cookie de atribuição
-        para preservar a referência da indicação. Cookies de análise são opcionais:
-        você pode aceitá-los ou recusá-los.
+        Utilizamos cookies necessários para o funcionamento do site. Com sua autorização,
+        também podemos utilizar cookies de análise para compreender a navegação.
+        Você pode personalizar sua escolha ou alterá-la posteriormente.
         <a href={siteHref("/politica-de-privacidade/")}>Saiba mais na Política de Privacidade.</a>
       </p>
     </div>
 
     <div class="cookie-consent__actions">
-      <button type="button" data-cookie-consent-reject>
-        Recusar
-      </button>
-      <button type="button" data-cookie-consent-accept>
-        Aceitar
-      </button>
+      <button type="button" data-cookie-consent-customize>Personalizar</button>
+      <button type="button" data-cookie-consent-reject>Recusar opcionais</button>
+      <button type="button" data-cookie-consent-accept>Aceitar todos</button>
     </div>
-  </div>
+  </section>
+
+  <section class="cookie-consent__preferences" data-cookie-preferences hidden aria-labelledby="cookie-preferences-title">
+    <div class="cookie-consent__preferences-header">
+      <div>
+        <p class="cookie-consent__title" id="cookie-preferences-title">Configurações de cookies</p>
+        <p>Escolha quais categorias opcionais deseja permitir. Os cookies necessários permanecem ativos.</p>
+      </div>
+      <button type="button" class="cookie-consent__close" data-cookie-preferences-close aria-label="Fechar preferências">×</button>
+    </div>
+
+    <div class="cookie-consent__category">
+      <div>
+        <strong>Cookies necessários</strong>
+        <p>Essenciais para segurança, funcionamento do site e armazenamento desta escolha.</p>
+      </div>
+      <label class="cookie-consent__switch">
+        <input type="checkbox" checked disabled aria-label="Cookies necessários sempre ativos" />
+        <span>Sempre ativos</span>
+      </label>
+    </div>
+
+    <div class="cookie-consent__category">
+      <div>
+        <strong>Cookies de análise</strong>
+        <p>Google Analytics 4: ajudam a compreender o uso do site e melhorar o conteúdo.</p>
+      </div>
+      <label class="cookie-consent__switch">
+        <input type="checkbox" data-cookie-analytics />
+        <span>Permitir</span>
+      </label>
+    </div>
+
+    <div class="cookie-consent__actions cookie-consent__preferences-actions">
+      <button type="button" data-cookie-consent-reject>Recusar opcionais</button>
+      <button type="button" data-cookie-preferences-save>Salvar minhas preferências</button>
+      <button type="button" data-cookie-consent-accept>Aceitar todos</button>
+    </div>
+  </section>
 </div>
 
 <button
@@ -36,76 +71,99 @@ import { siteHref } from "../../lib/navigation-url";
 </button>
 
 <script>
-  import { loadAnalytics } from "../../lib/analytics";
+  import { disableAnalytics, loadAnalytics } from "../../lib/analytics";
 
   const consentKey = "alllogic-cookie-consent";
-  const consentElement = document.querySelector<HTMLElement>(
-    "[data-cookie-consent]"
-  );
-  const manageElement = document.querySelector<HTMLButtonElement>(
-    "[data-cookie-consent-manage]"
-  );
-
+  const consentElement = document.querySelector<HTMLElement>("[data-cookie-consent]");
+  const manageElement = document.querySelector<HTMLButtonElement>("[data-cookie-consent-manage]");
+  const preferencesElement = consentElement?.querySelector<HTMLElement>("[data-cookie-preferences]");
+  const analyticsInput = consentElement?.querySelector<HTMLInputElement>("[data-cookie-analytics]");
   const manageVisibilityDuration = 60_000;
 
-  function updateManageVisibility(): void {
-    if (manageElement) {
-      manageElement.hidden = !localStorage.getItem(consentKey);
+  type CookiePreferences = { necessary: true; analytics: boolean };
+
+  function readPreferences(): CookiePreferences | null {
+    const stored = localStorage.getItem(consentKey);
+    if (!stored) return null;
+    if (stored === "accepted") return { necessary: true, analytics: true };
+    if (stored === "rejected") return { necessary: true, analytics: false };
+    try {
+      const parsed = JSON.parse(stored) as Partial<CookiePreferences>;
+      if (typeof parsed.analytics === "boolean") {
+        return { necessary: true, analytics: parsed.analytics };
+      }
+    } catch {
+      localStorage.removeItem(consentKey);
     }
+    return null;
+  }
+
+  function updateManageVisibility(): void {
+    if (manageElement) manageElement.hidden = !localStorage.getItem(consentKey);
   }
 
   function scheduleManageHide(): void {
     if (manageElement) {
-      window.setTimeout(() => {
-        manageElement.hidden = true;
-      }, manageVisibilityDuration);
+      window.setTimeout(() => { manageElement.hidden = true; }, manageVisibilityDuration);
     }
   }
 
-  function showConsent(): void {
-    if (consentElement) {
-      consentElement.hidden = false;
-    }
+  function showConsent(showPreferences = false): void {
+    if (!consentElement) return;
+    consentElement.hidden = false;
+    if (preferencesElement) preferencesElement.hidden = !showPreferences;
+    if (analyticsInput) analyticsInput.checked = readPreferences()?.analytics ?? false;
+  }
+
+  function closeConsent(): void {
+    if (consentElement) consentElement.hidden = true;
+    updateManageVisibility();
+    scheduleManageHide();
+  }
+
+  function savePreferences(analytics: boolean): void {
+    const preferences: CookiePreferences = { necessary: true, analytics };
+    localStorage.setItem(consentKey, JSON.stringify(preferences));
+    closeConsent();
+    if (analytics) loadAnalytics();
+    else disableAnalytics();
   }
 
   if (consentElement) {
-    const savedConsent = localStorage.getItem(consentKey);
+    const saved = readPreferences();
+    if (saved?.analytics) loadAnalytics();
+    if (!saved) showConsent();
 
-    if (savedConsent === "accepted") {
-      loadAnalytics();
-    } else if (!savedConsent) {
-      showConsent();
-    }
-
-    consentElement
-      .querySelector("[data-cookie-consent-accept]")
-      ?.addEventListener("click", () => {
-        localStorage.setItem(consentKey, "accepted");
-        consentElement.hidden = true;
-        updateManageVisibility();
-        scheduleManageHide();
-        loadAnalytics();
-      });
-
-    consentElement
-      .querySelector("[data-cookie-consent-reject]")
-      ?.addEventListener("click", () => {
-        localStorage.setItem(consentKey, "rejected");
-        consentElement.hidden = true;
-        updateManageVisibility();
-        scheduleManageHide();
-      });
+    consentElement.querySelector("[data-cookie-consent-customize]")?.addEventListener("click", () => showConsent(true));
+    consentElement.querySelector("[data-cookie-preferences-close]")?.addEventListener("click", () => {
+      if (readPreferences()) closeConsent();
+      else if (consentElement) consentElement.hidden = true;
+    });
+    consentElement.querySelector("[data-cookie-preferences-save]")?.addEventListener("click", () => {
+      savePreferences(analyticsInput?.checked ?? false);
+    });
+    consentElement.querySelectorAll("[data-cookie-consent-accept]").forEach((button) => {
+      button.addEventListener("click", () => savePreferences(true));
+    });
+    consentElement.querySelectorAll("[data-cookie-consent-reject]").forEach((button) => {
+      button.addEventListener("click", () => savePreferences(false));
+    });
   }
 
-  manageElement?.addEventListener("click", () => {
-    localStorage.removeItem(consentKey);
-    showConsent();
+  function openPreferences(): void {
+    showConsent(true);
     updateManageVisibility();
+  }
+
+  manageElement?.addEventListener("click", openPreferences);
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (target instanceof Element && target.closest("[data-cookie-preferences-open]")) {
+      event.preventDefault();
+      openPreferences();
+    }
   });
 
   updateManageVisibility();
-
-  if (manageElement && !manageElement.hidden) {
-    scheduleManageHide();
-  }
+  if (manageElement && !manageElement.hidden) scheduleManageHide();
 </script>
