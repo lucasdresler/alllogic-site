@@ -397,3 +397,13 @@ Os dois workers privados foram executados uma vez manualmente no PHP 7.4.33, com
 - O formulário chama `affiliate.php?action=resend-access` com CSRF e resposta genérica contra enumeração de contas.
 - O endpoint só emite nova senha provisória para contas que ainda precisam concluir a troca inicial ou não possuem hash de senha. Não é recuperação de senha para afiliado que já concluiu a ativação.
 - O link do painel enviado por e-mail é determinado pelo host da requisição. Homologação deve enviar para o painel de homologação; produção, para o painel de produção. Nunca reutilizar credenciais de homologação em produção.
+
+## 12. Revalidação operacional de 20/12/2026
+
+- Produção cPanel: PHP CLI observado em `8.0.30` (não `7.4.33`, como registrado anteriormente). Os endpoints PHP do release passaram no lint com PHP 8.0. A versão do PHP-FPM/handler web ainda deve ser confirmada no cPanel antes do corte.
+- `/home2/alllogiconline/partners-config.php` não existe em produção; o diretório privado `private/partners-cli/` também não existe. Não publicar os novos endpoints antes de criar a configuração privada com `webhook_secret` e `admin_password_hash`.
+- Banco de produção existente em `public_html/api/data/partners.sqlite`, modo `0600`; diretório `api/data/` modo `0700`. JSON legado `affiliates.json` presente. Backup pré-release gerado em `backups/partners-pre-release-20261220-142529/`; arquivo compactado e cópia SQLite passaram na verificação (`PRAGMA integrity_check = ok`). Hashes registrados no log operacional da execução.
+- Não foi feita alteração na API, no banco ou no conteúdo de produção durante esta revalidação.
+- O `npm audit fix` sem `--force` reduziu o relatório do site de 14 vulnerabilidades (incluindo 2 críticas e 8 altas) para 4 moderadas, sem atualizar dependências diretas no `package.json`; `astro build` voltou a passar com 20 páginas. Não executar `npm audit fix --force` sem revisão de upgrade do Astro.
+- No Hub de produção (`/home/dresler/matriz-saas`), `.env.production` não contém `AUTH_SECRET`, `SCHEDULER_DATABASE_URL` nem variáveis AllLogic Partners. O container atual recebe `DATABASE_URL` e `EVOLUTION_API_KEY` pelo Compose, mas o novo release exige `AUTH_SECRET` e `SCHEDULER_DATABASE_URL` por configuração explícita. Não aplicar o novo Compose nem recriar `matriz-saas` até preparar e validar o arquivo de ambiente. A configuração atual usa defaults de autenticação no código legado; substituir por `AUTH_SECRET` forte poderá invalidar sessões existentes e exige janela operacional.
+- A branch de release do Hub foi reconciliada sobre `origin/main` e publicada como `release/hub-partners-20261220`; o histórico remoto não foi sobrescrito.
