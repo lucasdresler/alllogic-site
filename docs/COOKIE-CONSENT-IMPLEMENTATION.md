@@ -36,7 +36,10 @@ Permitir que o visitante escolha individualmente as categorias de cookies opcion
 
 ## Limites e publicação
 
-- Alterações feitas somente no repositório local.
-- Nenhum deploy, commit ou push realizado.
-- A validação visual/interativa em navegador real ainda deve ser feita antes de publicar.
+- Alterações versionadas no commit 42e1dc2 (feat(site): add granular cookie preferences) e enviadas para origin/main.
+- Publicação em produção concluída em 19/12/2026 pelo script oficial deploy.sh. Backup remoto criado e validado antes da cópia; o site respondeu HTTP 200 após o deploy.
+- Build isolado da versão publicada: 19 páginas. SHA-256 do pacote: fa63b0555ae7ada48673bfe12e482637119ea8df28b76e30e0ee07c12adce80b.
+- Verificação HTTP posterior confirmou os controles Personalizar, Cookies de análise, Recusar opcionais e Configurações de cookies, além do texto atualizado na Política de Privacidade.
+- As alterações locais não relacionadas da Etapa 61 foram excluídas do commit e do artefato de produção. Os hashes das cinco APIs PHP principais foram comparados com a versão-base e permaneceram idênticos.
+- A validação funcional final em navegador real ainda é recomendada para confirmar a experiência visual e os estados de consentimento em sessão.
 - O painel oferece somente categorias que o fluxo atual de consentimento controla explicitamente. Não foi criada categoria de marketing, pois não foi identificado carregamento de cookies de marketing no código inspecionado.
