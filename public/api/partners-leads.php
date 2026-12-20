@@ -335,31 +335,51 @@ function ap_lead_expire_due(PDO $pdo): int {
     }
 }
 
+function ap_lead_valid_cpf(string $cpf): bool {
+    $cpf = preg_replace('/\D+/', '', $cpf);
+    if (strlen($cpf) !== 11 || preg_match('/^(\d)\1{10}$/', $cpf)) return false;
+    for ($t = 9; $t < 11; $t++) {
+        $sum = 0;
+        for ($i = 0; $i < $t; $i++) $sum += (int)$cpf[$i] * (($t + 1) - $i);
+        $digit = ((10 * $sum) % 11) % 10;
+        if ((int)$cpf[$t] !== $digit) return false;
+    }
+    return true;
+}
+
 function ap_lead_submission(PDO $pdo, int $affiliateId, array $body): array {
+    $personType = (string)($body['personType'] ?? 'pj');
     $company = trim((string)($body['companyName'] ?? ''));
-    $cnpj = ap_lead_normalize_cnpj((string)($body['cnpj'] ?? ''));
+    $document = preg_replace('/\D+/', '', (string)($body['document'] ?? $body['cnpj'] ?? ''));
+    $cnpj = $personType === 'pj' ? $document : '';
     $website = strtolower(trim((string)($body['website'] ?? '')));
+    $professionalProfile = strtolower(trim((string)($body['professionalProfile'] ?? '')));
     $contact = trim((string)($body['contactName'] ?? ''));
     $email = strtolower(trim((string)($body['email'] ?? '')));
     $phone = ap_lead_normalize_phone((string)($body['phone'] ?? ''));
     $interest = trim((string)($body['productInterest'] ?? ''));
     $lawfulBasis = ($body['lawfulBasisConfirmed'] ?? false) === true;
 
-    if ($company === '' || strlen($company) > 180 || $contact === '' || strlen($contact) > 140 ||
+    $validPersonType = in_array($personType, ['pf', 'pj'], true);
+    $validDocument = $document !== '' &&
+        (($personType === 'pj' && ap_lead_valid_cnpj($document)) ||
+        ($personType === 'pf' && ap_lead_valid_cpf($document)));
+    $validBusinessIdentity = $personType === 'pf' || $cnpj !== '';
+    if (!$validPersonType || $company === '' || strlen($company) > 180 || $contact === '' || strlen($contact) > 140 ||
         !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 190 ||
         strlen($phone) < 10 || strlen($phone) > 13 ||
-        $interest === '' || strlen($interest) > 500 ||
-        (!$cnpj && !$website) || ($cnpj && !ap_lead_valid_cnpj($cnpj)) ||
+        $interest === '' || strlen($interest) > 500 || !$validBusinessIdentity || !$validDocument ||
         ($website && (strlen($website) > 255 || !preg_match('/^(?:https?:\/\/)?[a-z0-9][a-z0-9.-]*\.[a-z]{2,}(?:\/[^\s]*)?$/i', $website))) ||
+        ($professionalProfile && (strlen($professionalProfile) > 255 || !preg_match('/^https?:\/\//i', $professionalProfile))) ||
         !$lawfulBasis) {
-        throw new InvalidArgumentException('Informe empresa, CNPJ válido ou site, contato profissional, e-mail, telefone, interesse e confirme a base legítima para compartilhar os dados.');
+        throw new InvalidArgumentException('Informe nome e CPF/CNPJ válido obrigatório, site quando disponível, perfil profissional para PF quando disponível, contato profissional, e-mail, telefone, interesse e confirme a base legítima para compartilhar os dados.');
     }
 
     $duplicate = $pdo->prepare("SELECT protocol FROM affiliate_manual_leads
         WHERE status IN ('submitted','accepted')
-          AND (normalized_email = :email OR normalized_phone = :phone OR (:cnpj_check <> '' AND company_cnpj = :cnpj))
+          AND (normalized_email = :email OR normalized_phone = :phone OR (:document_check <> '' AND company_cnpj = :document))
         ORDER BY submitted_at DESC LIMIT 1");
-    $duplicate->execute([':email' => $email, ':phone' => $phone, ':cnpj_check' => $cnpj, ':cnpj' => $cnpj]);
+    $duplicate->execute([':email' => $email, ':phone' => $phone, ':document_check' => $document, ':document' => $document]);
     if ($duplicate->fetch()) {
         throw new DomainException('Já existe um registro ativo para dados deste contato. A equipe verificará a solicitação sem revelar informações de terceiros.');
     }
@@ -372,17 +392,17 @@ function ap_lead_submission(PDO $pdo, int $affiliateId, array $body): array {
     try {
         $insert = $pdo->prepare("INSERT INTO affiliate_manual_leads
             (protocol, affiliate_id, normalized_email, normalized_phone, company_name, status,
-             submitted_at, review_due_at, created_at, updated_at, company_cnpj, website,
-             contact_name, product_interest, lawful_basis_confirmed, attribution_outcome, resolved_affiliate_id)
+             submitted_at, review_due_at, created_at, updated_at, company_cnpj, website, professional_profile,
+             contact_name, product_interest, lawful_basis_confirmed, attribution_outcome, resolved_affiliate_id, person_type)
             VALUES (:protocol, :affiliate, :email, :phone, :company, 'submitted',
-             :submitted, :due, :created, :updated, :cnpj, :website,
-             :contact, :interest, 1, 'pending_review', :resolved)");
+             :submitted, :due, :created, :updated, :cnpj, :website, :profile,
+             :contact, :interest, 1, 'pending_review', :resolved, :person_type)");
         $insert->execute([
             ':protocol' => $protocol, ':affiliate' => $affiliateId, ':email' => $email,
             ':phone' => $phone, ':company' => $company, ':submitted' => $submittedAt,
             ':due' => $reviewDueAt, ':created' => $submittedAt, ':updated' => $submittedAt,
-            ':cnpj' => $cnpj ?: null, ':website' => $website ?: null,
-            ':contact' => $contact, ':interest' => $interest, ':resolved' => $affiliateId,
+            ':cnpj' => $document, ':website' => $website ?: null, ':profile' => $professionalProfile ?: null,
+            ':contact' => $contact, ':interest' => $interest, ':resolved' => $affiliateId, ':person_type' => $personType,
         ]);
         $leadId = (int)$pdo->lastInsertId();
         ap_lead_audit($pdo, [
@@ -390,7 +410,7 @@ function ap_lead_submission(PDO $pdo, int $affiliateId, array $body): array {
             'action' => 'submitted', 'new_status' => 'submitted',
             'operator' => 'affiliate:' . $affiliateId,
             'note' => 'Lead manual submetido pelo painel autenticado.',
-            'metadata' => ['protocol' => $protocol, 'lawful_basis_confirmed' => true],
+            'metadata' => ['protocol' => $protocol, 'person_type' => $personType, 'lawful_basis_confirmed' => true],
             'created_at' => $submittedAt,
         ]);
         ap_lead_notification_enqueue($pdo, $leadId, $affiliateId, 'submitted', $submittedAt);
@@ -590,7 +610,7 @@ function ap_lead_mark_converted(PDO $pdo, string $protocol, string $reference, s
         if (empty($lead['protected_until']) || new DateTimeImmutable((string)$lead['protected_until']) < ap_lead_now()) throw new DomainException('A proteção da indicação expirou.');
         $now = ap_lead_now()->format(DATE_ATOM);
         $update = $pdo->prepare("UPDATE affiliate_manual_leads SET status = 'converted', converted_at = :now,
-            conversion_reference = :reference, affiliate_message = 'Conversão confirmada pela equipe AllLogic.', updated_at = :now WHERE id = :id AND status = 'accepted'");
+            conversion_reference = :reference, affiliate_message = 'Conversão confirmada pela equipe AllLogic Online.', updated_at = :now WHERE id = :id AND status = 'accepted'");
         $update->execute([':now' => $now, ':reference' => $reference, ':id' => (int)$lead['id']]);
         if ($update->rowCount() !== 1) throw new RuntimeException('O protocolo foi alterado por outra sessão.');
         ap_lead_audit($pdo, [

@@ -14,6 +14,7 @@ const { register } = afiliadosContent;
       <h2>{register.title}</h2>
       <p class="affiliates-section-desc">{register.subtitle}</p>
       <a class="affiliates-register-login-link" href="/painel-afiliado/">Já sou afiliado? Acessar painel</a>
+      <a class="affiliates-register-login-link" href="/reenvio-acesso-afiliado/">Não recebi o e-mail! Clique aqui</a>
     </div>
 
     <div class="affiliates-register" data-scroll-reveal="up">
@@ -69,21 +70,6 @@ const { register } = afiliadosContent;
             </div>
           </div>
 
-          <p class="affiliates-form-note">A chave Pix será solicitada somente após a aprovação da sua participação, dentro do painel seguro do afiliado.</p>
-
-          <div class="affiliates-form-group">
-            <label for="affiliate-password" class="affiliates-form-label">Senha de acesso ao painel *</label>
-            <input
-              type="password"
-              id="affiliate-password"
-              name="password"
-              class="affiliates-form-input"
-              autocomplete="new-password"
-              minlength="10"
-              placeholder="Crie uma senha com pelo menos 10 caracteres"
-              required
-            />
-          </div>
 
           <div class="affiliates-form-terms">
             <input type="checkbox" id="affiliate-terms" name="terms" required />
@@ -100,72 +86,31 @@ const { register } = afiliadosContent;
           </button>
         </form>
 
-        <!-- Confirmação de recebimento da solicitação; credenciais só após aprovação -->
+
+
+        <!-- Confirmação de cadastro e envio das credenciais -->
         <div id="affiliates-success-panel" class="affiliates-success-panel is-hidden" hidden style="display: none;">
           <div class="affiliates-success-badge-wrap">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
-            <span>Solicitação recebida</span>
+            <span>Cadastro concluído</span>
           </div>
 
           <h3 class="affiliates-success-title">{register.success.title}</h3>
           <p class="affiliates-success-subtitle">
-            Olá, <strong id="success-user-name">Parceiro</strong>! Sua solicitação foi recebida e será analisada pela equipe AllLogic. Não divulgue ofertas nem utilize links até a aprovação e ativação.
+            Seu cadastro foi ativado. Confira seu e-mail para obter as credenciais de primeiro acesso.
           </p>
 
-          <div class="affiliates-credentials-box">
-            <div class="affiliate-credential-row">
-              <span class="affiliate-credential-label">{register.success.codeLabel}</span>
-              <div class="affiliate-code-display" id="success-affiliate-code">---</div>
-            </div>
-
-            <div class="affiliate-credential-row">
-              <span class="affiliate-credential-label">{register.success.linkLabel}</span>
-              <div class="affiliate-link-group">
-                <input type="text" id="success-affiliate-link" class="affiliate-link-input" readonly value="" />
-                <button type="button" id="btn-copy-affiliate-link" class="btn-copy-affiliate">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                  <span id="copy-btn-text">{register.success.copyLabel}</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
           <div class="affiliates-rules-summary">
-            <ul class="affiliates-rules-list">
-              <li>
-                <span class="affiliates-rules-icon">✓</span>
-                <span><strong>Comissão:</strong> {register.success.commissionHighlight}.</span>
-              </li>
-              <li>
-                <span class="affiliates-rules-icon">✓</span>
-                <span><strong>Rastreamento:</strong> {register.success.trackingHighlight}.</span>
-              </li>
-              <li>
-                <span class="affiliates-rules-icon">✓</span>
-                <span><strong>Recebimentos:</strong> cadastre sua chave Pix no painel após a aprovação.</span>
-              </li>
-            </ul>
+            <p><strong>Próximas etapas:</strong> enviamos para seu e-mail o login e uma senha provisória. Entre no Painel do Afiliado e cadastre uma nova senha no primeiro acesso. A troca é obrigatória e, até concluí-la, seu código e link de divulgação permanecerão bloqueados. Depois da troca, eles serão liberados automaticamente no painel.</p>
           </div>
-
-          <button type="button" id="btn-share-whatsapp" class="affiliates-share-whatsapp-btn">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-            </svg>
-            <span>Compartilhar meu Link no WhatsApp</span>
-          </button>
-
-          <a href="/painel-afiliado/" class="affiliates-tutorial-anchor-btn" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none; margin-top: 0.75rem; padding: 0.75rem 1.25rem; background: #eef6ff; border: 1px solid #bfdbfe; border-radius: 10px; color: #1e40af; font-size: 0.9rem; font-weight: 600;">
-            <span>Acessar meu Painel de Afiliado</span>
-          </a>
 
           <a href="#guia-vendas" class="affiliates-tutorial-anchor-btn" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none; margin-top: 0.75rem; padding: 0.75rem 1.25rem; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; color: #1e293b; font-size: 0.9rem; font-weight: 600; transition: all 0.2s ease;">
             <span>📖 Ver guia de apresentação e indicação</span>
           </a>
+
+
         </div>
       </div>
     </div>
@@ -213,16 +158,15 @@ const { register } = afiliadosContent;
       const email = (document.getElementById("affiliate-email") as HTMLInputElement)?.value.trim();
       const phone = phoneInput.value.trim();
       const personType = (document.getElementById("affiliate-person-type") as HTMLSelectElement)?.value;
-      const password = (document.getElementById("affiliate-password") as HTMLInputElement)?.value || "";
       const termsAccepted = (document.getElementById("affiliate-terms") as HTMLInputElement)?.checked;
 
-      if (!name || !email || !phone || password.length < 10) {
+      if (!name || !email || !phone) {
         showAlert("Por favor, preencha todos os campos obrigatórios (*).");
         return;
       }
 
       if (!termsAccepted) {
-        showAlert("É necessário aceitar os termos do Programa de Parceiros.");
+        showAlert("É necessário aceitar os termos do Programa de Afiliados.");
         return;
       }
 
@@ -239,7 +183,7 @@ const { register } = afiliadosContent;
           method: "POST",
           credentials: "same-origin",
           headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfData.csrf },
-          body: JSON.stringify({ name, email, phone, personType, password, termsAccepted }),
+          body: JSON.stringify({ name, email, phone, personType, termsAccepted }),
         });
 
         const data = await response.json();

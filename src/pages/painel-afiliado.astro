@@ -4,7 +4,7 @@ import MainLayout from "../layouts/MainLayout.astro";
 
 <MainLayout
   title="Painel do Afiliado | AllLogic Partners"
-  description="Acesse seu painel de parceiro AllLogic Online."
+  description="Acesse seu painel de afiliado AllLogic Online."
   noindex={true}
 >
   <section class="partner-panel">
@@ -12,11 +12,33 @@ import MainLayout from "../layouts/MainLayout.astro";
       <a class="partner-back" href="/afiliados/">← Voltar ao AllLogic Partners</a>
       <header class="partner-heading">
         <span>ALLLOGIC PARTNERS</span>
-        <h1>Painel do parceiro</h1>
+        <h1>Painel do afiliado</h1>
         <p>Acompanhe seu link de indicação e a atividade registrada.</p>
       </header>
 
       <div id="partner-message" class="partner-message" role="status" hidden></div>
+
+      <form id="partner-first-password" class="partner-card partner-login" hidden>
+        <h2>Defina sua nova senha</h2>
+        <p>Este é seu primeiro acesso. Por segurança, altere a senha provisória enviada por e-mail para continuar.</p>
+        <label for="partner-first-current-password">Senha provisória recebida por e-mail</label>
+        <div class="partner-password-field">
+          <input id="partner-first-current-password" type="password" autocomplete="current-password" required />
+          <button class="partner-password-toggle" type="button" data-password-toggle="partner-first-current-password" aria-label="Mostrar senha provisória" aria-pressed="false">Mostrar</button>
+        </div>
+        <label for="partner-first-new-password">Nova senha (mínimo 10 caracteres)</label>
+        <div class="partner-password-field">
+          <input id="partner-first-new-password" type="password" autocomplete="new-password" minlength="10" required />
+          <button class="partner-password-toggle" type="button" data-password-toggle="partner-first-new-password" aria-label="Mostrar nova senha" aria-pressed="false">Mostrar</button>
+        </div>
+        <label for="partner-first-repeat-password">Repita a nova senha</label>
+        <div class="partner-password-field">
+          <input id="partner-first-repeat-password" type="password" autocomplete="new-password" minlength="10" required />
+          <button class="partner-password-toggle" type="button" data-password-toggle="partner-first-repeat-password" aria-label="Mostrar confirmação da nova senha" aria-pressed="false">Mostrar</button>
+        </div>
+        <button type="submit">Salvar nova senha e continuar</button>
+        <button id="partner-first-logout" class="partner-logout" type="button">Sair</button>
+      </form>
 
       <form id="partner-login" class="partner-card partner-login" hidden>
         <h2>Acessar minha conta</h2>
@@ -30,13 +52,20 @@ import MainLayout from "../layouts/MainLayout.astro";
 
       <div id="partner-dashboard" hidden>
         <div class="partner-welcome">
-          <div><span>Bem-vindo(a)</span><h2 id="partner-name">Parceiro</h2><small id="partner-code"></small></div>
+          <div><span>Bem-vindo(a)</span><h2 id="partner-name">Afiliado</h2></div>
           <button id="partner-logout" class="partner-logout" type="button">Sair</button>
         </div>
 
         <div class="partner-card partner-link-card">
-          <div><span class="partner-label">SEU LINK EXCLUSIVO</span><strong id="partner-link"></strong></div>
-          <button id="partner-copy" type="button">Copiar link</button>
+          <div class="partner-link-content">
+            <span class="partner-label">SEU LINK EXCLUSIVO</span>
+            <strong id="partner-link" hidden></strong>
+            <small id="partner-link-hint">Seu link ainda não foi gerado. Clique no botão para criar seu link exclusivo.</small>
+          </div>
+          <div class="partner-link-actions">
+            <button id="partner-generate-link" type="button">Gerar meu link</button>
+            <button id="partner-copy" type="button" disabled hidden>Copiar link</button>
+          </div>
         </div>
 
         <div class="partner-metrics">
@@ -50,14 +79,23 @@ import MainLayout from "../layouts/MainLayout.astro";
 
         <section class="partner-card partner-settings">
           <h2>Registrar indicação comercial</h2>
-          <p class="partner-settings-help">Registre o potencial cliente antes de qualquer proposta. A proposta é preparada e enviada exclusivamente pela equipe AllLogic. Informe apenas dados profissionais necessários e tenha base legítima para compartilhá-los.</p>
+          <p class="partner-settings-help">Registre o potencial cliente antes de qualquer proposta. A proposta é preparada e enviada exclusivamente pela equipe AllLogic Online. Você pode indicar empresas (PJ) ou profissionais e trabalhadores autônomos (PF). Informe apenas dados profissionais necessários e tenha base legítima para compartilhá-los.</p>
           <form id="partner-lead-form" class="partner-settings-form">
-            <label for="lead-company">Empresa / nome comercial</label>
+            <label for="lead-person-type">Tipo de indicado</label>
+            <select id="lead-person-type" name="personType" required>
+              <option value="pj">Pessoa Jurídica (empresa)</option>
+              <option value="pf">Pessoa Física (profissional/autônomo)</option>
+            </select>
+            <label for="lead-company" id="lead-name-label">Razão social / nome comercial</label>
             <input id="lead-company" name="companyName" maxlength="180" required />
-            <label for="lead-cnpj">CNPJ (se disponível)</label>
-            <input id="lead-cnpj" name="cnpj" inputmode="numeric" maxlength="18" />
-            <label for="lead-website">Site ou domínio (obrigatório se não houver CNPJ)</label>
+            <label for="lead-document" id="lead-document-label">CNPJ *</label>
+            <input id="lead-document" name="document" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00" required />
+            <label for="lead-website">Site</label>
             <input id="lead-website" name="website" type="url" maxlength="255" placeholder="https://empresa.com.br" />
+            <div id="lead-profile-wrap" hidden>
+              <label for="lead-professional-profile">Perfil profissional</label>
+              <input id="lead-professional-profile" name="professionalProfile" type="url" maxlength="255" placeholder="https://instagram.com/perfil" />
+            </div>
             <label for="lead-contact">Nome do contato profissional</label>
             <input id="lead-contact" name="contactName" maxlength="140" required />
             <label for="lead-email">E-mail profissional</label>
@@ -68,7 +106,7 @@ import MainLayout from "../layouts/MainLayout.astro";
             <input id="lead-interest" name="productInterest" maxlength="500" required placeholder="Ex.: Agillex Agenda, CRM, hospedagem gerenciada" />
             <label class="partner-lead-consent" for="lead-lawful-basis">
               <input id="lead-lawful-basis" type="checkbox" required />
-              Confirmo que tenho base legítima e autorização adequada para compartilhar estes dados profissionais com a AllLogic.
+              Confirmo que tenho base legítima e autorização adequada para compartilhar estes dados profissionais com a AllLogic Online.
             </label>
             <button type="submit">Registrar indicação e gerar protocolo</button>
           </form>
@@ -105,7 +143,7 @@ import MainLayout from "../layouts/MainLayout.astro";
             <input id="partner-new-password" name="newPassword" type="password" autocomplete="new-password" minlength="10" required />
             <button type="submit">Alterar senha</button>
           </form>
-          <p class="partner-settings-help">Se perdeu o acesso à senha atual, solicite à equipe AllLogic a redefinição administrativa por canal oficial.</p>
+          <p class="partner-settings-help">Se perdeu o acesso à senha atual, solicite à equipe AllLogic Online a redefinição administrativa por canal oficial.</p>
         </section>
         <section class="partner-card partner-activity">
           <h2>Atividade recente — cliques</h2>
@@ -130,8 +168,26 @@ import MainLayout from "../layouts/MainLayout.astro";
   const api = (action: string) => `/api/affiliate.php?action=${action}`;
   const loginForm = document.getElementById("partner-login") as HTMLFormElement;
   const dashboard = document.getElementById("partner-dashboard") as HTMLDivElement;
+  const firstPasswordForm = document.getElementById("partner-first-password") as HTMLFormElement;
   const message = document.getElementById("partner-message") as HTMLDivElement;
   let csrf = "";
+
+  const leadPersonType = document.getElementById("lead-person-type") as HTMLSelectElement | null;
+  function updateLeadPersonFields() {
+    if (!leadPersonType) return;
+    const isPf = leadPersonType.value === "pf";
+    (document.getElementById("lead-name-label") as HTMLLabelElement).textContent = isPf ? "Nome completo do profissional" : "Razão social / nome comercial";
+    (document.getElementById("lead-document-label") as HTMLLabelElement).textContent = isPf ? "CPF *" : "CNPJ *";
+    const documentInput = document.getElementById("lead-document") as HTMLInputElement;
+    documentInput.placeholder = isPf ? "000.000.000-00" : "00.000.000/0000-00";
+    documentInput.maxLength = isPf ? 14 : 18;
+    documentInput.required = true;
+    (document.getElementById("lead-profile-wrap") as HTMLDivElement).hidden = !isPf;
+    (document.getElementById("lead-website") as HTMLInputElement).placeholder = isPf ? "https://site.com.br" : "https://empresa.com.br";
+  }
+  leadPersonType?.addEventListener("change", updateLeadPersonFields);
+  document.getElementById("lead-document")?.addEventListener("input", updateLeadPersonFields);
+  updateLeadPersonFields();
 
   function showMessage(text: string, error = false) {
     message.textContent = text;
@@ -156,12 +212,21 @@ import MainLayout from "../layouts/MainLayout.astro";
     loginForm.hidden = true;
     dashboard.hidden = false;
     document.getElementById("partner-name")!.textContent = data.affiliate.name;
-    document.getElementById("partner-code")!.textContent = data.affiliate.code;
     (document.getElementById("partner-phone") as HTMLInputElement).value = data.affiliate.phone || "";
     (document.getElementById("partner-pix-type") as HTMLSelectElement).value = data.affiliate.pix_type || "cpf";
     (document.getElementById("partner-pix-key") as HTMLInputElement).value = data.affiliate.pix_key || "";
-    const link = `https://alllogiconline.com.br/?ref=${encodeURIComponent(data.affiliate.code)}`;
-    document.getElementById("partner-link")!.textContent = link;
+    const linkDisplay = document.getElementById("partner-link")!;
+    const linkHint = document.getElementById("partner-link-hint")!;
+    linkDisplay.textContent = "";
+    linkDisplay.hidden = true;
+    linkHint.hidden = false;
+    linkHint.textContent = "Seu link ainda não foi gerado. Clique no botão para criar seu link exclusivo.";
+    const generateButton = document.getElementById("partner-generate-link") as HTMLButtonElement;
+    const copyButton = document.getElementById("partner-copy") as HTMLButtonElement;
+    generateButton.hidden = false;
+    generateButton.disabled = false;
+    copyButton.hidden = true;
+    copyButton.disabled = true;
     const money = (value: number) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value || 0);
     document.getElementById("metric-clicks")!.textContent = String(data.metrics.clicks);
     document.getElementById("metric-conversions")!.textContent = String(data.metrics.conversions);
@@ -232,7 +297,7 @@ import MainLayout from "../layouts/MainLayout.astro";
     data.leads.forEach((lead: any) => {
       const item = document.createElement("li");
       const details = [
-        lead.protocol + " — " + lead.company_name,
+        lead.protocol + " — " + (lead.person_type === "pf" ? "PF: " : "PJ: ") + lead.company_name + (lead.company_cnpj ? " · " + (lead.person_type === "pf" ? "CPF " : "CNPJ ") + lead.company_cnpj : ""),
         lead.product_interest || "",
         "Situação: " + (labels[lead.status] || lead.status),
         lead.review_due_at ? "Resposta até: " + new Date(lead.review_due_at).toLocaleString("pt-BR") : "",
@@ -270,13 +335,71 @@ import MainLayout from "../layouts/MainLayout.astro";
     const button = loginForm.querySelector("button")!;
     button.disabled = true;
     try {
-      await request("login", { email, password });
-      await loadDashboard();
-      showMessage("Acesso realizado com sucesso.");
+      const login = await request("login", { email, password });
+      if (login.mustChangePassword) {
+        loginForm.hidden = true;
+        dashboard.hidden = true;
+        firstPasswordForm.hidden = false;
+        (document.getElementById("partner-first-current-password") as HTMLInputElement).value = password;
+        showMessage("Primeiro acesso: é obrigatório cadastrar uma nova senha.");
+      } else {
+        await loadDashboard();
+        showMessage("Acesso realizado com sucesso.");
+      }
     } catch (error) {
       showMessage(error instanceof Error ? error.message : "Falha no acesso.", true);
     } finally {
       button.disabled = false;
+    }
+  });
+
+  firstPasswordForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const button = firstPasswordForm.querySelector("button[type=submit]") as HTMLButtonElement;
+    const newPassword = (document.getElementById("partner-first-new-password") as HTMLInputElement).value;
+    const repeatedPassword = (document.getElementById("partner-first-repeat-password") as HTMLInputElement).value;
+    if (newPassword !== repeatedPassword) {
+      showMessage("A confirmação não corresponde à nova senha. Verifique os dois campos.", true);
+      (document.getElementById("partner-first-repeat-password") as HTMLInputElement).focus();
+      return;
+    }
+    button.disabled = true;
+    try {
+      await request("change-password", {
+        currentPassword: (document.getElementById("partner-first-current-password") as HTMLInputElement).value,
+        newPassword,
+      });
+      firstPasswordForm.reset();
+      firstPasswordForm.hidden = true;
+      await loadDashboard();
+      showMessage("Senha definida. Acesso liberado.");
+    } catch (error) {
+      showMessage(error instanceof Error ? error.message : "Não foi possível definir a nova senha.", true);
+    } finally { button.disabled = false; }
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-password-toggle]").forEach((toggle) => {
+    toggle.addEventListener("click", () => {
+      const inputId = toggle.dataset.passwordToggle;
+      const input = inputId ? document.getElementById(inputId) as HTMLInputElement | null : null;
+      if (!input) return;
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      toggle.textContent = show ? "Ocultar" : "Mostrar";
+      toggle.setAttribute("aria-pressed", String(show));
+      toggle.setAttribute("aria-label", (show ? "Ocultar " : "Mostrar ") + (input.labels?.[0]?.textContent || "senha").trim().toLowerCase());
+    });
+  });
+
+  document.getElementById("partner-first-logout")?.addEventListener("click", async () => {
+    try {
+      await request("logout");
+      firstPasswordForm.hidden = true;
+      loginForm.reset();
+      loginForm.hidden = false;
+      showMessage("Você saiu do painel.");
+    } catch (error) {
+      showMessage(error instanceof Error ? error.message : "Não foi possível sair.", true);
     }
   });
 
@@ -287,16 +410,21 @@ import MainLayout from "../layouts/MainLayout.astro";
     button.disabled = true;
     try {
       const result = await request("lead-submit", {
+        personType: (document.getElementById("lead-person-type") as HTMLSelectElement).value,
         companyName: (document.getElementById("lead-company") as HTMLInputElement).value,
-        cnpj: (document.getElementById("lead-cnpj") as HTMLInputElement).value,
+        document: (document.getElementById("lead-document") as HTMLInputElement).value,
         website: (document.getElementById("lead-website") as HTMLInputElement).value,
-        contactName: (document.getElementById("lead-contact") as HTMLInputElement).value,
+        professionalProfile: (document.getElementById("lead-professional-profile") as HTMLInputElement).value,
+        contactName: (document.getElementById("lead-person-type") as HTMLSelectElement).value === "pf"
+          ? ((document.getElementById("lead-contact") as HTMLInputElement).value || (document.getElementById("lead-company") as HTMLInputElement).value)
+          : (document.getElementById("lead-contact") as HTMLInputElement).value,
         email: (document.getElementById("lead-email") as HTMLInputElement).value,
         phone: (document.getElementById("lead-phone") as HTMLInputElement).value,
         productInterest: (document.getElementById("lead-interest") as HTMLInputElement).value,
         lawfulBasisConfirmed: (document.getElementById("lead-lawful-basis") as HTMLInputElement).checked,
       });
       form.reset();
+      updateLeadPersonFields();
       showMessage("Indicação registrada. Protocolo: " + result.lead.protocol + ". Guarde esse número.");
       await loadLeads();
     } catch (error) {
@@ -352,8 +480,33 @@ import MainLayout from "../layouts/MainLayout.astro";
     }
   });
 
+  document.getElementById("partner-generate-link")?.addEventListener("click", async () => {
+    const button = document.getElementById("partner-generate-link") as HTMLButtonElement;
+    const linkDisplay = document.getElementById("partner-link")!;
+    const linkHint = document.getElementById("partner-link-hint")!;
+    const copyButton = document.getElementById("partner-copy") as HTMLButtonElement;
+    button.disabled = true;
+    button.textContent = "Gerando link...";
+    try {
+      const result = await request("generate-link");
+      linkDisplay.textContent = result.link;
+      linkDisplay.hidden = false;
+      linkHint.hidden = true;
+      copyButton.hidden = false;
+      copyButton.disabled = false;
+      button.textContent = "Gerar novamente";
+      showMessage(result.message || "Seu link exclusivo foi gerado.");
+    } catch (error) {
+      button.textContent = "Gerar meu link";
+      showMessage(error instanceof Error ? error.message : "Não foi possível gerar seu link.", true);
+    } finally {
+      button.disabled = false;
+    }
+  });
+
   document.getElementById("partner-copy")?.addEventListener("click", async () => {
     const value = document.getElementById("partner-link")!.textContent || "";
+    if (!value) return;
     try {
       await navigator.clipboard.writeText(value);
       showMessage("Link copiado.");
@@ -375,9 +528,13 @@ import MainLayout from "../layouts/MainLayout.astro";
   .partner-heading p { color: #64748b; }
   .partner-card { padding: 1.5rem; border: 1px solid #e2e8f0; border-radius: 16px; background: #fff; box-shadow: 0 8px 30px #0f172a08; }
   .partner-login { display: grid; gap: .8rem; max-width: 460px; }
+  .partner-shell [hidden] { display: none !important; }
   .partner-login h2 { margin: 0 0 .5rem; }
   .partner-login label { font-weight: 650; }
   .partner-login input { width: 100%; min-height: 48px; padding: .7rem .85rem; border: 1px solid #cbd5e1; border-radius: 9px; font: inherit; }
+  .partner-password-field { display: flex; align-items: stretch; gap: .5rem; }
+  .partner-password-field input { flex: 1; min-width: 0; }
+  .partner-login .partner-password-toggle { min-width: 82px; padding: .5rem .75rem; border: 1px solid #cbd5e1; border-radius: 9px; background: #f8fafc; color: #1e477e; font-weight: 650; cursor: pointer; }
   .partner-login button, .partner-link-card button { min-height: 44px; padding: .7rem 1rem; border: 0; border-radius: 9px; background: #1e477e; color: #fff; font-weight: 700; cursor: pointer; }
   .partner-login p { color: #64748b; font-size: .9rem; }
   .partner-message { margin: 1rem 0; padding: .9rem 1rem; border-radius: 10px; background: #e8f3ff; color: #1e477e; }
@@ -387,7 +544,12 @@ import MainLayout from "../layouts/MainLayout.astro";
   .partner-welcome h2 { margin: .2rem 0; }
   .partner-logout { padding: .6rem 1rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; }
   .partner-link-card { display: flex; align-items: center; justify-content: space-between; gap: 1rem; overflow-wrap: anywhere; }
-  .partner-link-card div { display: grid; gap: .5rem; }
+  .partner-link-content { min-width: 0; flex: 1; display: grid; gap: .5rem; }
+  .partner-link-content strong { overflow-wrap: anywhere; font-size: .95rem; }
+  .partner-link-content small { color: #64748b; line-height: 1.5; }
+  .partner-link-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .partner-link-card button:disabled { opacity: .55; cursor: not-allowed; }
+  .partner-link-card button[hidden] { display: none !important; }
   .partner-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0; }
   .partner-metrics article { display: grid; gap: .55rem; }
   .partner-metrics strong { font-size: 1.5rem; }

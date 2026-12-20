@@ -154,7 +154,7 @@ Aplicar somente após pg_dump validado, conferência do banco/ambiente e execuç
 
 ## 7. Critérios de aceite
 
-- Cadastro novo permanece pending_approval até decisão administrativa.
+- Cadastro novo é ativado automaticamente após o formulário; o acesso permanece restrito pela troca obrigatória da senha provisória no primeiro login. Cadastros com falha no envio ficam em pending_approval até regularização.
 - Cadastro pendente/legado não consegue login, tracking nem gerar comissão.
 - Cookies de atribuição duram 60 dias e Last-Click substitui a indicação anterior.
 - Link de afiliado carrega ref até os dois hosts de checkout.
@@ -173,9 +173,9 @@ O documento oficial do programa não define:
 - momento de reversão em chargeback (solicitação, disputa ou decisão final);
 - compensação de comissão já paga e saldo negativo futuro;
 - efeito de upgrade/downgrade sobre a comissão;
-- recuperação self-service de senha por e-mail (não há fluxo de e-mail transacional homologado).
+- recuperação de senha após o primeiro acesso (não confundir com reenvio da senha provisória: o endpoint self-service só atende contas que ainda precisam trocar a senha inicial ou não possuem hash).
 
-Até decisão formal, manter eventos parciais/chargeback desabilitados e usar troca de senha autenticada no painel. Para senha perdida, a equipe deverá usar procedimento administrativo seguro ainda a formalizar.
+Até decisão formal, manter eventos parciais/chargeback desabilitados. Para senha perdida após a conclusão do primeiro acesso, usar procedimento administrativo seguro ainda a formalizar; o formulário público de reenvio não redefine senhas de contas já ativadas pelo titular.
 
 
 ## 9. Estado da homologação isolada (17/12/2026)
@@ -301,3 +301,99 @@ Sem essas variáveis, `npm run build` mantém o comportamento padrão de produç
 Antes de gerar o pacote, executar `npx astro check` e ambos os builds. O `tsconfig.json` exclui `backups/` para impedir que cópias históricas sejam analisadas como código ativo; não remover essas cópias.
 
 Resultado desta etapa: 0 errors, 0 warnings e 11 hints. O build padrão deve continuar com canonical do domínio principal e indexação normal; o build de homologação deve usar `ASTRO_SITE_URL`, `ASTRO_OUT_DIR` e `PUBLIC_HOMOLOGATION=true`, com canonical no subdomínio e `noindex, follow`.
+## 17. Revalidação delta da homologação — 19/12/2026
+
+- Os endpoints `affiliate-lead-attribution.php` e `affiliate-lead-conversion.php` foram publicados no document root isolado. Ambos passaram em lint PHP 7.4.33 e em testes HTTP: GET 405, HMAC inválido 401, lookup com HMAC válido 200 e conversão de protocolo inexistente 409.
+- As quatro páginas Partners foram atualizadas com build isolado: canonical no host de homologação e `noindex, follow`. Não reutilizar `dist/` padrão para este host. Assets referenciados já existiam e seus hashes conferem.
+- Backup pré-delta e backup intermediário de SEO foram criados e validados; caminhos e SHA-256 registrados em `ALLLOGIC-PARTNERS-EXECUTION-STATUS.md`, Etapa 58.
+- SQLite íntegro, tabelas presentes e sem afiliados/comissões/payouts. `partners-config.php` contém HMAC, mas `admin_password_hash` está vazio; login administrativo retorna 503.
+- Workers privados presentes; crontab vazio. PHP `mail()` e sendmail disponíveis, porém entrega real ainda não testada.
+- Hub `.env.homologacao` agora contém as URLs de lookup e conversão; Compose config, Vitest (334 PASS/9 SKIP) e TypeScript passaram. Nenhum container foi iniciado/recriado e a flag financeira permanece desativada.
+- Não houve alteração de produção, migration, webhook Asaas, cobrança, payout, envio real de e-mail, commit ou push.
+
+### Complemento operacional dos workers — 19/12/2026
+
+Os dois workers privados foram executados uma vez manualmente no PHP 7.4.33, com `ALLLOGIC_PARTNERS_API_DIR` apontando explicitamente para a API isolada. Ambos concluíram com `ok=true` e zero itens processados; nenhuma mensagem foi enviada. Isso comprova a resolução do bootstrap CLI e o acesso às outboxes vazias, mas não substitui teste de entrega de e-mail nem configuração de cron. O crontab continua vazio.
+
+## 18. Correções de interface e atualização do PostgreSQL de homologação — 19/12/2026
+
+- O aviso global de cookies agora diz explicitamente que o cookie de atribuição é usado quando um visitante chega por link de parceiro e que ele não é necessário para o afiliado acessar ou utilizar o painel. Cookies de análise continuam opcionais.
+- Removidos da tela administrativa os dois parágrafos informativos solicitados; alteração preservada no build local.
+- Build separado com `ASTRO_SITE_URL=https://partners-homologacao.alllogiconline.com.br` e `PUBLIC_HOMOLOGATION=true`; quatro páginas substituídas atomicamente após backup. A copy foi refinada em uma segunda publicação, com backup adicional `/home2/alllogiconline/backups/partners-homologacao-pre-ui-copy-clarification-20261219.tar.gz`. SHA-256 do pacote final: `61d3e9a6fd3b215334bba27c039761149dd635935161f5a60eaa7997525c46cc`.
+- Validação HTTP: quatro rotas 200, canonical de homologação, `noindex, follow`, texto do aviso presente e textos administrativos ausentes.
+- PostgreSQL isolado `homologacao_db` iniciado sem recriar o container preexistente. Backup custom-format validado antes das migrations.
+- As 18 migrations do Hub foram aplicadas em ordem no banco isolado. Teste integrado Asaas: 2/2 PASS; regressão Vitest: 336 PASS / 7 SKIP.
+- O container de homologação não tem labels Compose; portanto, `docker compose up` não deve ser usado para recriá-lo enquanto houver conflito de nome. O container existente foi iniciado diretamente. Não remover nem recriar `agilflex-asaas-test-postgres`.
+- A flag `PARTNERS_FINANCIAL_V2_ENABLED` permanece ausente. Nenhum webhook Asaas, cobrança, payout, e-mail real, deploy de produção, commit ou push foi executado.
+- Hash administrativo privado e conta sintética não foram instalados/criados porque a ferramenta bloqueou essas operações antes da execução. Não contornar o bloqueio por outro caminho. O login administrativo segue pendente.
+
+## 19. Padronização de nomenclatura — Afiliado (19/12/2026)
+
+- Nas quatro páginas Partners, a nomenclatura visível foi padronizada para “Afiliado/Afiliados”. Componentes compartilhados de cadastro, capacitação, cookie consent, SEO e FAQ foram atualizados.
+- Preservar “AllLogic Partners” como nome próprio. Não renomear classes, IDs, variáveis, rotas, APIs ou campos técnicos `partner-*` sem plano de migração compatível.
+- Build separado de homologação, com canonical no subdomínio e `noindex, follow`. Pacote publicado atomicamente nas quatro rotas; SHA-256 `80926a749a9dd0bc93f12e7e9b515bb4fb44333aff1a018d1cbdbde78c6cdc9b`.
+- Backup pré-publicação: `/home2/alllogiconline/backups/partners-homologacao-pre-affiliate-terminology-20261219.tar.gz`.
+- Validação HTTP das quatro rotas: 200; nenhuma ocorrência textual de “parceiro(s)” no HTML retornado.
+
+## 20. Cadastro sem senha, aprovação e troca obrigatória no primeiro acesso — fluxo histórico substituído em 20/12/2026
+
+- O formulário não coleta senha. `register` cria registro `pending_approval` com `password_hash = NULL`; a resposta não retorna código/ID/link.
+- Na aprovação, o backend gera senha provisória aleatória, grava somente o hash e define `must_change_password = 1`. A aprovação é confirmada antes da tentativa de envio do e-mail; se `mail()` falhar, o backend tenta reverter a conta para `pending_approval`, limpar a credencial e registrar auditoria.
+- O login retorna `mustChangePassword`. O painel deve exigir troca antes de carregar qualquer conteúdo autenticado.
+- No backend, a flag de sessão bloqueia toda ação autenticada, exceto `change-password` e `logout`. A flag só é removida depois do commit da alteração da senha.
+- O link é criado sob demanda pelo endpoint autenticado `generate-link`; não devolver o código em `register`, `me` ou `dashboard`.
+- Testes atuais: cadastro ativo sem expor código; reenvio neutro para e-mail inexistente; bloqueio de painel antes da troca; troca válida; senha antiga inválida; dashboard e link liberados somente após a troca.
+- Lint PHP 7.4, backup SQLite, testes HTTP e build isolado SEO-safe são pré-requisitos para publicação em homologação. Não publicar em produção sem autorização explícita.
+
+## 21. PHP CLI local para validação estática — 19/12/2026
+
+- PHP 8.3.6 foi disponibilizado em escopo de usuário no computador de desenvolvimento, sem `sudo` e sem instalação global: `~/.local/opt/php83/usr/bin/php8.3`. Os pacotes `.deb` extraídos estão em `~/.local/opt/php83`; cópias baixadas em `~/.cache/php83-debs`.
+- O binário pode ser chamado pelo caminho absoluto. Para carregar extensões extraídas, informar `-d extension_dir="$HOME/.local/opt/php83/usr/lib/php/20230831"` e `-d extension=nome.so` quando necessário.
+- `php -l` passou em todos os PHP de `public/api/` e nos três arquivos alterados da Etapa 61. A varredura tokenizer dos arquivos alterados não encontrou tokens de sintaxe PHP 8.0/8.1.
+- O runtime 8.3 serve para lint, não comprova compatibilidade com o PHP 7.4.33 do cPanel. Executar também `php -l` com o binário 7.4.33 real do servidor antes de publicar; não instalar nem alterar runtime do servidor como parte deste procedimento.
+
+
+## 22. Etapa 61 — validação local adicional e bloqueios antes da publicação (19/12/2026)
+
+- PHP CLI 8.3.6 local, instalado apenas em escopo do usuário; PDO, pdo_sqlite e sqlite3 foram carregados a partir dos pacotes extraídos.
+- Teste em SQLite :memory: do SQL de aprovação com placeholders nomeados: PASS; atualização única, status ativo, hash preenchido e flag de troca obrigatória ativada.
+- Lint PHP de todos os arquivos em public/api/: PASS.
+- Astro Check: 0 erros, 0 warnings e 10 hints; build padrão e build isolado de homologação: 19 páginas cada; quatro rotas Partners com canonical de homologação e noindex, follow.
+- Tracking tests: 6/6 PASS; git diff --check: PASS.
+- A mudança do PHP Selector para 8.0 foi feita pelo usuário. Não alterar novamente a versão global sem completar os testes da etapa atual.
+- O HTTP 200 das páginas não comprova a versão do runtime. Antes de considerar PHP 8.0 validado, confirmar a versão efetiva e executar lint/testes compatíveis no runtime do servidor.
+- O login administrativo continua bloqueado pela ausência de admin_password_hash; não há afiliado sintético. Portanto, o fluxo de aprovação e troca de senha ainda não foi exercitado por HTTP.
+- Não publicar a Etapa 61 até concluir backup SQLite, validação PHP 8.0, testes de regressão e verificação de e-mail controlado. Nenhuma publicação foi feita nesta complementação.
+
+
+## 23. Autoativação, reenvio de credenciais e publicação em homologação — 20/12/2026
+
+- Cadastro público autoativa a conta e envia senha provisória aleatória; must_change_password=1 impede o uso do painel e a exposição do código/link até a troca.
+- Se o envio inicial falhar, a conta é revertida para pending_approval, sem hash de senha, e a falha fica auditada.
+- A página pública oferece formulário “Não recebeu o e-mail de acesso?” para solicitar novo envio pelo e-mail cadastrado.
+- Endpoint resend-access: exige CSRF; limita a três solicitações por IP/e-mail por hora; responde de forma neutra para contas inexistentes/não elegíveis; só emite nova senha para contas ainda com troca obrigatória ou sem senha; não redefine senhas já escolhidas pelo afiliado.
+- Quando mail() aceita o reenvio, uma nova senha provisória substitui a anterior e a conta fica ativa com troca obrigatória. O evento é registrado na auditoria.
+- Build isolado de homologação: 19 páginas, canonical no subdomínio e noindex, follow.
+- Publicação restrita ao document root /home2/alllogiconline/partners-homologacao/public; produção, containers, Git remoto e pagamentos não foram tocados.
+- Backup pré-publicação: /home2/alllogiconline/backups/partners-homologacao-pre-autoapproval-resend-20261220-104032/; SQLite consistente com PRAGMA integrity_check=ok; SHA-256 SQLite 41dec988f116bc9d8ec0d2046d206f9b794da96755896660e774bbc3c73c7f519c; SHA-256 do arquivo público 02a27e634664f4dfa91a5b4fa9c26dfdbe82ed1fca02201169fd0c973c7f5196.
+- PHP 8.0.30 do servidor: lint PASS em affiliate.php, admin.php e partners-common.php.
+- Quatro rotas públicas: HTTP 200. CSRF de afiliado/admin: HTTP 200. partners-common.php e /api/data/: HTTP 403.
+- Reenvio testado via HTTP com endereço inexistente: resposta neutra ok=true, sem disparar e-mail. Integridade do SQLite após o teste: ok.
+- Canonical de homologação e noindex, follow confirmados na página de afiliados.
+- Nenhum e-mail real foi enviado durante o smoke de reenvio; o teste com o endereço QA real depende da solicitação pelo titular.
+
+
+### Ajuste final do limite de reenvio — 20/12/2026
+
+- Ajustado o endpoint para interromper o processamento na quarta solicitação por IP/e-mail dentro da janela de uma hora; portanto, no máximo três tentativas podem disparar envio.
+- Backup pré-substituição do endpoint: /home2/alllogiconline/backups/partners-homologacao-pre-resend-throttle-20261220-104425/.
+- SHA-256 SQLite: 000a4ab6ac90f72e77f1bd36744c597ad551b5c74a53f0acf9337cb08e785cb8.
+- SHA-256 do backup dos arquivos públicos: 6ff7c5147dc6343ebec26618adf233accdd9f5adce02a01b3fd6e147227696f2.
+- PHP 8.0.30 lint PASS após a substituição. Teste HTTP com quatro solicitações para e-mail inexistente confirmou registro de quatro tentativas e bloqueio ativo; nenhum e-mail foi enviado. SQLite integrity_check=ok.
+
+### Reenvio de credenciais — atualização 20/12/2026
+
+- A seção de cadastro aponta para `/reenvio-acesso-afiliado/`, página dedicada ao reenvio das instruções iniciais.
+- O formulário chama `affiliate.php?action=resend-access` com CSRF e resposta genérica contra enumeração de contas.
+- O endpoint só emite nova senha provisória para contas que ainda precisam concluir a troca inicial ou não possuem hash de senha. Não é recuperação de senha para afiliado que já concluiu a ativação.
+- O link do painel enviado por e-mail é determinado pelo host da requisição. Homologação deve enviar para o painel de homologação; produção, para o painel de produção. Nunca reutilizar credenciais de homologação em produção.

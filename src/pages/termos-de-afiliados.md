@@ -18,7 +18,7 @@ canonical: "https://alllogiconline.com.br/termos-de-afiliados/"
 
 O Programa de Afiliados AllLogic Online é uma iniciativa comercial destinada a pessoas físicas e jurídicas interessadas em divulgar produtos e serviços comercializados pela AllLogic Online, mediante remuneração por indicações e conversões qualificadas.
 
-O programa tem como objetivo ampliar o alcance comercial das soluções AllLogic Online por meio de uma rede de parceiros independentes, incentivando a divulgação responsável, transparente e ética.
+O programa tem como objetivo ampliar o alcance comercial das soluções AllLogic Online por meio de uma rede de afiliados independentes, incentivando a divulgação responsável, transparente e ética.
 
 A participação implica a aceitação integral destes Termos e Regras Operacionais.
 
@@ -27,7 +27,7 @@ A participação implica a aceitação integral destes Termos e Regras Operacion
 Para os efeitos deste documento:
 
 - **AllLogic Online:** empresa responsável pela administração do programa.
-- **Afiliado:** pessoa física ou jurídica cadastrada e aprovada.
+- **Afiliado:** pessoa física ou jurídica que concluiu o cadastro e teve a conta ativada no Programa AllLogic Partners.
 - **Cliente indicado:** pessoa que acessa os canais comerciais por meio de um link de afiliado.
 - **Link de afiliado:** endereço individualizado para identificação e rastreamento das indicações.
 - **Conversão:** operação comercial elegível para geração de comissão.
@@ -41,7 +41,7 @@ Para os efeitos deste documento:
 
 3.2. O interessado deverá fornecer informações verdadeiras e atualizadas.
 
-3.3. A participação dependerá da análise e aprovação cadastral.
+3.3. A participação é ativada automaticamente após o preenchimento do cadastro e a aceitação eletrônica destes Termos, observadas as condições de acesso inicial previstas na Seção 4.
 
 3.4. A AllLogic Online poderá solicitar informações adicionais para validação da identidade e dos dados cadastrais.
 
@@ -49,23 +49,23 @@ Para os efeitos deste documento:
 
 3.6. A participação não estabelece vínculo empregatício, sociedade, representação comercial, franquia ou exclusividade entre as partes.
 
-### 4. CADASTRO E APROVAÇÃO
+### 4. CADASTRO E ATIVAÇÃO AUTOMÁTICA
 
-4.1. O interessado deverá preencher o formulário oficial de cadastro.
+4.1. O interessado deverá preencher o formulário oficial de cadastro e aceitar eletronicamente estes Termos. A conclusão do cadastro ativa automaticamente a conta, sem necessidade de aprovação manual prévia.
 
-4.2. A AllLogic Online poderá analisar a adequação do perfil, os canais de divulgação e as informações apresentadas.
+4.2. Após o cadastro, o sistema enviará ao endereço de e-mail informado as credenciais de acesso, compostas pelo próprio e-mail como login e uma senha provisória gerada automaticamente.
 
-4.3. O acesso aos recursos do programa estará condicionado à aprovação cadastral.
+4.3. No primeiro acesso, o afiliado deverá obrigatoriamente substituir a senha provisória por uma senha própria. Até a conclusão dessa etapa, o acesso às funcionalidades do painel, ao código de afiliado e aos links individualizados permanecerá bloqueado.
 
-4.4. O afiliado será responsável pela segurança de suas credenciais.
+4.4. Após a troca obrigatória da senha, o painel liberará o código de afiliado e a funcionalidade de geração do link individualizado.
 
-4.5. Alterações nos dados cadastrais deverão ser atualizadas.
+4.5. O afiliado será responsável pela segurança de suas credenciais e deverá manter atualizados os dados cadastrais e o endereço de e-mail utilizado para acesso.
 
-4.6. A aceitação destes termos será obrigatória para a conclusão do cadastro.
+4.6. A ativação automática não impede verificações posteriores de identidade, elegibilidade, regularidade cadastral, canais e práticas de divulgação. A AllLogic Online poderá solicitar informações ou documentos adicionais e suspender ou encerrar contas em caso de dados falsos, fraude, violação destes Termos, risco à segurança ou outra irregularidade justificável.
 
 ### 5. FUNCIONAMENTO DOS LINKS DE AFILIADOS
 
-5.1. Após a aprovação, o afiliado poderá utilizar seus links individualizados.
+5.1. Após concluir a troca obrigatória da senha no primeiro acesso, o afiliado poderá gerar e utilizar seus links individualizados.
 
 5.2. As indicações deverão ocorrer por meio dos mecanismos oficiais de rastreamento.
 
@@ -320,7 +320,7 @@ III. Concorda com os direitos e obrigações estabelecidos.
 
 IV. Compromete-se a cumprir as regras de divulgação, rastreamento, comissionamento e conduta.
 
-V. Reconhece que sua participação depende da aprovação e manutenção de sua conta em situação regular.
+V. Reconhece que a conta é ativada automaticamente após o cadastro, que o acesso aos recursos de divulgação depende da troca obrigatória da senha provisória e que a manutenção da participação depende da permanência da conta em situação regular.
 
 A aceitação eletrônica deverá ser registrada pelo sistema, contendo:
 

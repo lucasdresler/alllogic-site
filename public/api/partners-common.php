@@ -76,11 +76,17 @@ function ap_bootstrap(bool $startSession = true): PDO {
         pix_type TEXT NOT NULL DEFAULT 'cpf',
         pix_key TEXT NOT NULL,
         password_hash TEXT,
+        must_change_password INTEGER NOT NULL DEFAULT 0,
         status TEXT NOT NULL DEFAULT 'active',
         terms_accepted_at TEXT,
         registered_at TEXT NOT NULL,
         updated_at TEXT NOT NULL
     )");
+    $affiliateColumns = $pdo->query('PRAGMA table_info(affiliates)')->fetchAll();
+    $affiliateColumnNames = array_column($affiliateColumns, 'name');
+    if (!in_array('must_change_password', $affiliateColumnNames, true)) {
+        $pdo->exec('ALTER TABLE affiliates ADD COLUMN must_change_password INTEGER NOT NULL DEFAULT 0');
+    }
     $pdo->exec("CREATE TABLE IF NOT EXISTS referral_clicks (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         affiliate_id INTEGER NOT NULL,
@@ -362,7 +368,9 @@ function ap_bootstrap(bool $startSession = true): PDO {
     $manualLeadColumnNames = array_column($manualLeadColumns, 'name');
     $manualLeadMigrations = [
         'company_cnpj' => 'ALTER TABLE affiliate_manual_leads ADD COLUMN company_cnpj TEXT',
+        'person_type' => "ALTER TABLE affiliate_manual_leads ADD COLUMN person_type TEXT NOT NULL DEFAULT 'pj'",
         'website' => 'ALTER TABLE affiliate_manual_leads ADD COLUMN website TEXT',
+        'professional_profile' => 'ALTER TABLE affiliate_manual_leads ADD COLUMN professional_profile TEXT',
         'contact_name' => 'ALTER TABLE affiliate_manual_leads ADD COLUMN contact_name TEXT',
         'product_interest' => 'ALTER TABLE affiliate_manual_leads ADD COLUMN product_interest TEXT',
         'lawful_basis_confirmed' => 'ALTER TABLE affiliate_manual_leads ADD COLUMN lawful_basis_confirmed INTEGER NOT NULL DEFAULT 0',

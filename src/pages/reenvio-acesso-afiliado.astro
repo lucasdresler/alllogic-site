@@ -1,0 +1,88 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+---
+<MainLayout title="Reenviar acesso ao Painel do Afiliado | AllLogic Online" description="Solicite novamente as instruções de acesso ao painel do AllLogic Partners." noindex={true}>
+  <main class="resend-page">
+    <div class="resend-shell">
+      <a class="resend-back" href="/afiliados/#cadastro">← Voltar ao cadastro de afiliados</a>
+      <header>
+        <span>ALLLOGIC PARTNERS</span>
+        <h1>Não recebeu o e-mail de acesso?</h1>
+        <p>Informe o mesmo endereço de e-mail utilizado no cadastro. Se houver uma conta elegível, enviaremos novamente as instruções para entrar no Painel do Afiliado.</p>
+      </header>
+      <form id="affiliate-resend-form" class="resend-card" novalidate>
+        <label for="affiliate-resend-email">E-mail utilizado no cadastro</label>
+        <input type="email" id="affiliate-resend-email" name="email" autocomplete="email" placeholder="seu@email.com" maxlength="190" required />
+        <div id="affiliate-resend-alert" class="resend-alert" hidden role="status" aria-live="polite"></div>
+        <button type="submit" id="btn-resend-affiliate">Reenviar instruções de acesso</button>
+      </form>
+      <p class="resend-help">Por segurança, a mensagem de confirmação será a mesma independentemente de o e-mail informado estar cadastrado. Verifique também a caixa de spam e as abas de promoções.</p>
+      <a class="resend-panel-link" href="/painel-afiliado/">Já recebeu suas credenciais? Acessar painel</a>
+    </div>
+  </main>
+</MainLayout>
+<script>
+  function initAffiliateResend() {
+    const form = document.getElementById("affiliate-resend-form") as HTMLFormElement | null;
+    const emailInput = document.getElementById("affiliate-resend-email") as HTMLInputElement | null;
+    const alertBox = document.getElementById("affiliate-resend-alert") as HTMLDivElement | null;
+    const button = document.getElementById("btn-resend-affiliate") as HTMLButtonElement | null;
+    if (!form || !emailInput || !alertBox || !button || form.dataset.initialized === "true") return;
+    form.dataset.initialized = "true";
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      alertBox.hidden = true;
+      if (!emailInput.validity.valid || !emailInput.value.trim()) {
+        alertBox.textContent = "Informe um endereço de e-mail válido.";
+        alertBox.hidden = false;
+        emailInput.focus();
+        return;
+      }
+      button.disabled = true;
+      button.textContent = "Solicitando reenvio...";
+      try {
+        const csrfResponse = await fetch("/api/affiliate.php?action=csrf", { credentials: "same-origin" });
+        const csrfData = await csrfResponse.json();
+        if (!csrfResponse.ok || !csrfData.csrf) throw new Error("Não foi possível iniciar uma sessão segura. Atualize a página e tente novamente.");
+        const response = await fetch("/api/affiliate.php?action=resend-access", {
+          method: "POST", credentials: "same-origin",
+          headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfData.csrf },
+          body: JSON.stringify({ email: emailInput.value.trim() }),
+        });
+        const data = await response.json();
+        if (!response.ok || !data.ok) throw new Error(data.error || "Não foi possível processar a solicitação. Tente novamente.");
+        alertBox.classList.add("is-success");
+        alertBox.textContent = "Se houver um cadastro elegível para esse e-mail, as instruções serão enviadas. Verifique também a caixa de spam e as abas de promoções.";
+        alertBox.hidden = false;
+        form.reset();
+      } catch (error) {
+        alertBox.classList.remove("is-success");
+        alertBox.textContent = error instanceof Error ? error.message : "Não foi possível solicitar o reenvio. Tente novamente.";
+        alertBox.hidden = false;
+      } finally {
+        button.disabled = false;
+        button.textContent = "Reenviar instruções de acesso";
+      }
+    });
+  }
+  initAffiliateResend();
+  document.addEventListener("astro:page-load", initAffiliateResend);
+</script>
+<style>
+  .resend-page { min-height: 65vh; padding: clamp(3rem, 7vw, 6rem) 1.25rem; background: var(--color-background, #f5f7fb); }
+  .resend-shell { max-width: 680px; margin: 0 auto; }
+  .resend-back, .resend-panel-link { color: var(--color-secondary, #2563a6); font-weight: 650; text-underline-offset: 3px; }
+  .resend-shell header { margin: 2.5rem 0 1.5rem; }
+  .resend-shell header span { color: var(--color-secondary, #2563a6); font-size: .78rem; font-weight: 800; letter-spacing: .12em; }
+  .resend-shell h1 { margin: .65rem 0; color: var(--color-primary, #10284b); font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.15; }
+  .resend-shell header p, .resend-help { color: var(--color-text-muted, #64748b); line-height: 1.6; }
+  .resend-card { display: flex; flex-direction: column; gap: .85rem; padding: clamp(1.25rem, 4vw, 2rem); background: #fff; border: 1px solid var(--color-border, #dbe2ea); border-radius: 16px; box-shadow: 0 12px 32px rgba(10,31,68,.08); }
+  .resend-card label { color: var(--color-primary, #10284b); font-size: .92rem; font-weight: 700; }
+  .resend-card input { width: 100%; padding: .9rem 1rem; border: 1px solid #cbd5e1; border-radius: 9px; font: inherit; }
+  .resend-card input:focus { outline: 3px solid rgba(37,99,166,.15); border-color: var(--color-secondary, #2563a6); }
+  .resend-card button { padding: .95rem 1.2rem; border: 0; border-radius: 9px; color: #fff; background: var(--color-accent, #c9a227); font: inherit; font-weight: 750; cursor: pointer; }
+  .resend-card button:disabled { opacity: .65; cursor: wait; }
+  .resend-alert { padding: .85rem 1rem; border-radius: 9px; color: #991b1b; background: #fef2f2; border: 1px solid #fecaca; line-height: 1.5; }
+  .resend-alert.is-success { color: #166534; background: #f0fdf4; border-color: #bbf7d0; }
+  .resend-help { margin: 1rem 0; font-size: .88rem; }
+</style>

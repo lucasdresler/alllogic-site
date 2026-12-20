@@ -9,15 +9,13 @@ import MainLayout from "../layouts/MainLayout.astro";
       <header class="admin-header">
         <span>ALLLOGIC PARTNERS · ADMINISTRAÇÃO</span>
         <h1>Gestão de afiliados</h1>
-        <p>Aprove cadastros e gerencie a situação das contas. Todas as alterações ficam registradas em auditoria.</p>
       </header>
       <div id="admin-message" class="admin-message" role="status" hidden></div>
       <form id="admin-login" class="admin-card admin-login" hidden>
         <h2>Acesso administrativo</h2>
         <label for="admin-password">Senha administrativa</label>
-        <input id="admin-password" type="password" autocomplete="current-password" required minlength="12" />
+        <input id="admin-password" type="password" autocomplete="current-password" required minlength="8" />
         <button type="submit">Entrar</button>
-        <p>O acesso depende de senha configurada no arquivo privado do servidor, fora de public_html.</p>
       </form>
       <section id="admin-dashboard" class="admin-card" hidden>
         <div class="admin-toolbar">
@@ -226,7 +224,7 @@ import MainLayout from "../layouts/MainLayout.astro";
     }
     for (const lead of data.leads) {
       const row = document.createElement("tr");
-      addLeadCell(row, lead.protocol, lead.company_name + (lead.company_cnpj ? " · CNPJ " + lead.company_cnpj : "") + (lead.website ? " · " + lead.website : ""));
+      addLeadCell(row, lead.protocol, (lead.person_type === "pf" ? "Pessoa Física · " : "Pessoa Jurídica · ") + lead.company_name + (lead.company_cnpj ? " · " + (lead.person_type === "pf" ? "CPF " : "CNPJ ") + lead.company_cnpj : "") + (lead.website ? " · Site: " + lead.website : "") + (lead.professional_profile ? " · Perfil: " + lead.professional_profile : ""));
       addLeadCell(row, lead.contact_name, [lead.normalized_email, lead.normalized_phone].filter(Boolean).join(" · "));
       addLeadCell(row, lead.affiliate_code, lead.affiliate_name);
       addLeadCell(row, lead.product_interest);

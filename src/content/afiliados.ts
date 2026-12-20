@@ -160,9 +160,9 @@ export interface AffiliatesContent {
 
 export const afiliadosContent: AffiliatesContent = {
   meta: {
-    title: "Programa de Afiliados e Parceiros | AllLogic Partners — Comissões Recorrentes",
+    title: "Programa de Afiliados | AllLogic Partners — Comissões Recorrentes",
     description:
-      "Seja parceiro oficial da AllLogic Online. Receba 20% recorrente em SaaS e hospedagem elegíveis, 20% pontual em sites e 10% em sistemas sob medida. Repasse via Pix após o fechamento mensal.",
+      "Seja afiliado oficial da AllLogic Online. Receba 20% recorrente em SaaS e hospedagem elegíveis, 20% pontual em sites e 10% em sistemas sob medida. Repasse via Pix após o fechamento mensal.",
   },
   hero: {
     badge: "AllLogic Partners",
@@ -267,7 +267,7 @@ export const afiliadosContent: AffiliatesContent = {
           name: "Criação de Sites e Landing Pages",
           type: "Desenvolvimento web de alta conversão",
           commission: "20% pontual",
-          example: "Exemplo ilustrativo: 20% sobre o valor elegível efetivamente recebido e liquidado pela AllLogic.",
+          example: "Exemplo ilustrativo: 20% sobre o valor elegível efetivamente recebido e liquidado pela AllLogic Online.",
         },
         {
           name: "Hospedagem Gerenciada cPanel",
@@ -325,7 +325,7 @@ export const afiliadosContent: AffiliatesContent = {
         icon: "clock",
         title: "Janela de Atribuição de 60 Dias",
         description:
-          "O cookie de indicação dura 60 dias a partir do último clique válido. Cada novo link de parceiro substitui o código anterior e reinicia essa janela.",
+          "O cookie de indicação dura 60 dias a partir do último clique válido. Cada novo link de afiliado substitui o código anterior e reinicia essa janela.",
       },
       {
         icon: "shield-check",
@@ -357,14 +357,14 @@ export const afiliadosContent: AffiliatesContent = {
     badge: "Para Quem é",
     title: "O programa perfeito para quem conecta empresas e pessoas à tecnologia",
     description:
-      "Profissionais autônomos, agências e criadores de conteúdo podem divulgar as soluções da AllLogic e encaminhar interessados aos canais oficiais.",
+      "Profissionais autônomos, agências e criadores de conteúdo podem divulgar as soluções da AllLogic Online e encaminhar interessados aos canais oficiais.",
     items: [
       {
         icon: "layout",
         title: "Agências Digitais & Gestores de Tráfego",
         subtitle: "Aumente a retenção e o ROI das suas campanhas",
         description:
-          "Apresente o Agillex Atende a empresas que recebem contatos por anúncios e desejam organizar e agilizar o atendimento pelo WhatsApp. Encaminhe os interessados à equipe AllLogic.",
+          "Apresente o Agillex Atende a empresas que recebem contatos por anúncios e desejam organizar e agilizar o atendimento pelo WhatsApp. Encaminhe os interessados à equipe AllLogic Online.",
       },
       {
         icon: "code",
@@ -390,10 +390,10 @@ export const afiliadosContent: AffiliatesContent = {
     ],
   },
   tutorials: {
-    badge: "Capacitação do Parceiro",
+    badge: "Capacitação do Afiliado",
     title: "Como Apresentar e Indicar Nossas Soluções",
     subtitle:
-      "Conheça os materiais oficiais, compartilhe informações sobre as soluções e encaminhe interessados aos canais da AllLogic. Preços, diagnóstico, propostas e negociações são conduzidos exclusivamente pela nossa equipe.",
+      "Conheça os materiais oficiais, compartilhe informações sobre as soluções e encaminhe interessados aos canais da AllLogic Online. Preços, diagnóstico, propostas e negociações são conduzidos exclusivamente pela nossa equipe.",
     tabs: {
       all: "Todos os Produtos & Serviços",
       saas: "Produtos SaaS (Recorrência)",
@@ -417,7 +417,7 @@ export const afiliadosContent: AffiliatesContent = {
           "Lembretes automáticos enviados no WhatsApp do cliente antes do horário marcado.",
           "Zero taxa abusiva de marketplace: a empresa é dona dos seus clientes e dados.",
         ],
-        pitchScript: "Oi [Nome]! Se sua empresa organiza horários pelo WhatsApp, vale conhecer o Agillex Agenda da AllLogic Online. A ferramenta oferece uma página de agendamento e recursos de confirmação. Consulte as informações oficiais e fale diretamente com a equipe AllLogic: [link]",
+        pitchScript: "Oi [Nome]! Se sua empresa organiza horários pelo WhatsApp, vale conhecer o Agillex Agenda da AllLogic Online. A ferramenta oferece uma página de agendamento e recursos de confirmação. Consulte as informações oficiais e fale diretamente com a equipe AllLogic Online: [link]",
         commissionSummary: "20% sobre cada pagamento elegível efetivamente recebido e liquidado enquanto o plano permanecer ativo, conforme os Termos.",
         demoUrl: "https://agenda.agillex.com.br/salao-premium",
         demoLabel: "Ver Demonstrações ao Vivo",
@@ -455,7 +455,7 @@ export const afiliadosContent: AffiliatesContent = {
           "Arquitetura multi-tenant pronta para matriz e filiais.",
           "Relatórios e métricas de conversão e receita em tempo real.",
         ],
-        pitchScript: "Oi [Nome]! A AllLogic Online oferece soluções para organizar atendimento, agenda e cobranças em um só ambiente. Se quiser conhecer os recursos e condições oficiais, fale diretamente com a equipe AllLogic: [link]",
+        pitchScript: "Oi [Nome]! A AllLogic Online oferece soluções para organizar atendimento, agenda e cobranças em um só ambiente. Se quiser conhecer os recursos e condições oficiais, fale diretamente com a equipe AllLogic Online: [link]",
         commissionSummary: "20% sobre cada pagamento elegível efetivamente recebido e liquidado; no plano anual, aplica-se a regra específica de pagamento à vista ou parcelado dos Termos.",
         detailsUrl: "/agillex-hub",
       },
@@ -581,7 +581,7 @@ export const afiliadosContent: AffiliatesContent = {
           "Sem vulnerabilidades de plugins pesados ou brechas de segurança.",
         ],
         pitchScript: "Oi [Nome]! Reparei no site da sua empresa e acho que dá para deixá-lo muito mais moderno e rápido no celular. A AllLogic Online desenvolve sites de altíssima performance que ajudam a passar muito mais credibilidade e converter visitantes em clientes. Quer ver alguns exemplos do portfólio deles? Dá uma olhada: [link]",
-        commissionSummary: "20% pontual sobre o valor elegível do projeto efetivamente recebido e liquidado pela AllLogic, conforme os Termos.",
+        commissionSummary: "20% pontual sobre o valor elegível do projeto efetivamente recebido e liquidado pela AllLogic Online, conforme os Termos.",
         detailsUrl: "/#portfolio",
       },
       {
@@ -599,7 +599,7 @@ export const afiliadosContent: AffiliatesContent = {
           "Código próprio, escalável e documentado.",
         ],
         pitchScript: "Oi [Nome]! Se sua equipe ainda perde horas preenchendo planilhas manuais ou se o software atual não atende o modelo do seu negócio, a AllLogic Online desenvolve sistemas sob medida e automações de processos. Eles fazem um diagnóstico técnico gratuito: [link]",
-        commissionSummary: "10% pontual sobre o valor elegível do projeto efetivamente recebido e liquidado pela AllLogic, conforme os Termos.",
+        commissionSummary: "10% pontual sobre o valor elegível do projeto efetivamente recebido e liquidado pela AllLogic Online, conforme os Termos.",
         detailsUrl: "/#diagnostico",
       },
     ],
@@ -633,15 +633,15 @@ export const afiliadosContent: AffiliatesContent = {
         },
       },
       termsNote:
-        "Ao se cadastrar, você concorda com os termos e regras operacionais do Programa de Parceiros AllLogic Online.",
+        "Ao se cadastrar, você concorda com os termos e regras operacionais do Programa de Afiliados AllLogic Online.",
     },
-    submitLabel: "Enviar solicitação de participação",
+    submitLabel: "Cadastrar-se no programa",
     submittingLabel: "Enviando solicitação...",
     success: {
-      badge: "Cadastro Recebido",
-      title: "Recebemos sua solicitação de parceria",
+      badge: "Cadastro Concluído",
+      title: "Seu cadastro foi concluído!",
       subtitle:
-        "A equipe AllLogic analisará os dados. O acesso ao painel e o link de divulgação serão liberados após a aprovação.",
+        "Sua conta é ativada automaticamente. Enviamos por e-mail o login e uma senha provisória; após alterá-la no primeiro acesso, seu código e link de divulgação serão liberados.",
       codeLabel: "Seu Código Exclusivo de Afiliado",
       linkLabel: "Seu Link Oficial de Indicação",
       copyLabel: "Copiar Link",
@@ -667,22 +667,22 @@ export const afiliadosContent: AffiliatesContent = {
       {
         question: "Quando preciso informar minha chave Pix?",
         answer:
-          "A chave Pix não é solicitada no formulário inicial. Depois da aprovação da sua participação, você poderá cadastrá-la no painel autenticado. Para cadastrar ou alterar a chave, será exigida sua senha atual e enviaremos um aviso de segurança ao e-mail da conta.",
+          "A chave Pix não é solicitada no formulário inicial. Depois de concluir o primeiro acesso e alterar a senha provisória, você poderá cadastrá-la no painel autenticado. Para cadastrar ou alterar a chave, será exigida sua senha atual e enviaremos um aviso de segurança ao e-mail da conta.",
       },
       {
         question: "Preciso ter empresa aberta (CNPJ) para receber?",
         answer:
-          "Aceitamos pessoas físicas maiores de 18 anos e pessoas jurídicas, mediante análise e aprovação cadastral. Poderemos solicitar dados e documentos de identificação, fiscais e de titularidade da chave de recebimento. As retenções legais aplicáveis dependem do enquadramento do afiliado.",
+          "Aceitamos pessoas físicas maiores de 18 anos e pessoas jurídicas. O cadastro é ativado automaticamente, sem prejuízo de verificações posteriores e da possibilidade de suspensão ou encerramento em caso de irregularidade. Poderemos solicitar dados e documentos de identificação, fiscais e de titularidade da chave de recebimento. As retenções legais aplicáveis dependem do enquadramento do afiliado.",
       },
       {
         question: "Como funciona a janela do cookie de 60 dias?",
         answer:
-          "Quando alguém acessa um link válido de parceiro, o código é gravado em um cookie com duração de 60 dias. Se acessar outro link de parceiro nesse período, o novo código substitui o anterior e reinicia a contagem. No checkout, vale a indicação do último clique válido.",
+          "Quando alguém acessa um link válido de afiliado, o código é gravado em um cookie com duração de 60 dias. Se acessar outro link de afiliado nesse período, o novo código substitui o anterior e reinicia a contagem. No checkout, vale a indicação do último clique válido.",
       },
       {
         question: "E se o cliente começar pelo teste gratuito de 14 dias?",
         answer:
-          "O trial gratuito de 14 dias não gera comissão. A comissão passa a ser devida somente após o primeiro pagamento elegível ser efetivamente recebido e liquidado pela AllLogic.",
+          "O trial gratuito de 14 dias não gera comissão. A comissão passa a ser devida somente após o primeiro pagamento elegível ser efetivamente recebido e liquidado pela AllLogic Online.",
       },
       {
         question: "Existe valor mínimo para saque?",
@@ -692,14 +692,14 @@ export const afiliadosContent: AffiliatesContent = {
       {
         question: "Eu preciso prestar suporte técnico ao cliente que indicar?",
         answer:
-          "Não. Sua atuação se limita a divulgar materiais oficiais e encaminhar interessados. A AllLogic conduz qualificação, diagnóstico, preços, escopo, prazos, propostas, negociação, contratação, cobrança e suporte. O afiliado não pode negociar condições, aceitar pedidos ou receber pagamentos em nome da empresa.",
+          "Não. Sua atuação se limita a divulgar materiais oficiais e encaminhar interessados. A AllLogic Online conduz qualificação, diagnóstico, preços, escopo, prazos, propostas, negociação, contratação, cobrança e suporte. O afiliado não pode negociar condições, aceitar pedidos ou receber pagamentos em nome da empresa.",
       },
     ],
   },
   cta: {
     title: "Comece a lucrar com o ecossistema da AllLogic Online hoje mesmo.",
     description:
-      "Solicite sua participação gratuitamente. Após análise e ativação, você poderá divulgar seu link de afiliado e encaminhar interessados à AllLogic.",
+      "Solicite sua participação gratuitamente. Após análise e ativação, você poderá divulgar seu link de afiliado e encaminhar interessados à AllLogic Online.",
     buttonLabel: "Cadastrar Gratuitamente",
     buttonHref: "#cadastro",
     note: "",

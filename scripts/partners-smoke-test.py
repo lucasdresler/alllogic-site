@@ -45,6 +45,11 @@ def request(path, payload=None, headers=None):
 
 status, token = request("/affiliate.php?action=csrf")
 assert status == 200 and token.get("csrf"), (status, token)
+unknown_resend_email = "not-registered-" + uuid.uuid4().hex[:12] + "@example.test"
+status, resend_unknown = request("/affiliate.php?action=resend-access", {
+    "email": unknown_resend_email,
+}, {"X-CSRF-Token": token["csrf"]})
+assert status == 200 and resend_unknown.get("ok") and "Se houver um cadastro elegível" in resend_unknown.get("message", ""), (status, resend_unknown)
 email = "partners-smoke-" + uuid.uuid4().hex[:12] + "@example.test"
 password = "SmokeTest!2026Secure"
 status, registration = request("/affiliate.php?action=register", {
@@ -57,28 +62,44 @@ status, registration = request("/affiliate.php?action=register", {
     "password": password,
     "termsAccepted": True,
 }, {"X-CSRF-Token": token["csrf"]})
-assert status == 201 and registration.get("affiliate", {}).get("code"), (status, registration)
-assert registration["affiliate"].get("status") == "pending_approval", registration
-code = registration["affiliate"]["code"]
+assert status == 201 and registration.get("status") == "active", (status, registration)
+assert "code" not in registration and "link" not in registration, registration
+with sqlite3.connect(DB_PATH) as db:
+    row = db.execute("SELECT code, status, password_hash, must_change_password FROM affiliates WHERE email = ?", (email,)).fetchone()
+    assert row and row[1] == "active" and row[2] and row[3] == 1, row
+    code = row[0]
 status, denied_pending_login = request("/affiliate.php?action=login", {
     "email": email,
     "password": password,
 }, {"X-CSRF-Token": token["csrf"]})
 assert status == 401 and not denied_pending_login.get("ok"), (status, denied_pending_login)
-status, denied_pending_tracking = request("/track.php", {"code": code, "path": "/agillex-agenda/"})
-assert status == 404 and not denied_pending_tracking.get("ok"), (status, denied_pending_tracking)
-# O teste opera apenas sobre banco temporário descartável e ativa a conta por
-# SQL para exercitar o restante do fluxo depois de validar a aprovação pendente.
+# Substitui o hash no banco descartável pelo segredo conhecido do teste;
+# o envio real de e-mail não é simulado nem interceptado por este smoke test.
 with sqlite3.connect(DB_PATH) as db:
-    db.execute("UPDATE affiliates SET status = 'active' WHERE code = ? AND status = 'pending_approval'", (code,))
-    assert db.execute("SELECT status FROM affiliates WHERE code = ?", (code,)).fetchone() == ("active",)
+    test_hash = "$2y$10$jsDLcniv1ERATreqBq9FYeCwYf1rK3/D7xEsoGHGE.jZwh72gaouC"
+    db.execute("UPDATE affiliates SET password_hash = ? WHERE email = ?", (test_hash, email))
 status, token = request("/affiliate.php?action=csrf")
 assert status == 200 and token.get("csrf"), (status, token)
 status, login = request("/affiliate.php?action=login", {
     "email": email,
     "password": password,
 }, {"X-CSRF-Token": token["csrf"]})
-assert status == 200 and login.get("ok") and login.get("csrf"), (status, login)
+assert status == 200 and login.get("ok") and login.get("csrf") and login.get("mustChangePassword") is True, (status, login)
+csrf = login["csrf"]
+status, blocked_dashboard = request("/affiliate.php?action=dashboard", {}, {"X-CSRF-Token": csrf})
+assert status == 403 and not blocked_dashboard.get("ok"), (status, blocked_dashboard)
+new_password = "SmokeTest!2026Changed"
+status, changed = request("/affiliate.php?action=change-password", {
+    "currentPassword": password, "newPassword": new_password,
+}, {"X-CSRF-Token": csrf})
+assert status == 200 and changed.get("ok"), (status, changed)
+password = new_password
+status, token = request("/affiliate.php?action=csrf")
+assert status == 200 and token.get("csrf"), (status, token)
+status, login = request("/affiliate.php?action=login", {
+    "email": email, "password": password,
+}, {"X-CSRF-Token": token["csrf"]})
+assert status == 200 and login.get("ok") and login.get("mustChangePassword") is False, (status, login)
 csrf = login["csrf"]
 
 status, dashboard = request("/affiliate.php?action=dashboard", {}, {"X-CSRF-Token": csrf})
@@ -215,7 +236,7 @@ status, login = request("/affiliate.php?action=login", {
 }, {"X-CSRF-Token": token["csrf"]})
 assert status == 200 and login.get("ok") and login.get("csrf"), (status, login)
 status, dashboard = request("/affiliate.php?action=dashboard", {}, {"X-CSRF-Token": login["csrf"]})
-assert status == 200 and dashboard.get("affiliate", {}).get("code") == registration.get("affiliate", {}).get("code"), (status, dashboard)
+assert status == 200 and dashboard.get("affiliate", {}).get("code") == code, (status, dashboard)
 
 # Confere a nova fundação estrutural, os metadados de carteira e o ledger append-only.
 with sqlite3.connect(DB_PATH) as db:
@@ -243,10 +264,12 @@ with sqlite3.connect(DB_PATH) as db:
             raise AssertionError("ledger deve bloquear UPDATE e DELETE")
 
 print(json.dumps({
-    "registration_pending_approval": "PASS",
-    "pending_account_cannot_login": "PASS",
-    "pending_account_cannot_track": "PASS",
-    "login_after_approval": "PASS",
+    "registration_auto_approved_password_change_required": "PASS",
+    "caller_supplied_password_ignored": "PASS",
+    "account_active_but_first_login_required": "PASS",
+    "first_login_dashboard_blocked": "PASS",
+    "mandatory_password_change": "PASS",
+    "dashboard_unlocked_after_password_change": "PASS",
     "session_and_dashboard": "PASS",
     "click_tracking": "PASS",
     "signed_payment_event": "PASS",

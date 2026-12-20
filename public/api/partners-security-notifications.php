@@ -57,7 +57,7 @@ function ap_affiliate_profile_update(PDO $pdo, array $affiliate, array $body): a
     }
 
     if ($pixKey === '' && (string)$securityState['pix_key'] !== '') {
-        throw new InvalidArgumentException('Para remover uma chave Pix já cadastrada, solicite atendimento à equipe AllLogic.');
+        throw new InvalidArgumentException('Para remover uma chave Pix já cadastrada, solicite atendimento à equipe AllLogic Online.');
     }
     if ($pixKey === '' && (string)$securityState['pix_key'] === '') {
         $pixType = (string)$securityState['pix_type'];

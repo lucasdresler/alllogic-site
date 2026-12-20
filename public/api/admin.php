@@ -56,7 +56,7 @@ try {
             $status = trim((string)($_GET['status'] ?? ''));
             $allowedLeadStatuses = ['', 'submitted', 'accepted', 'rejected', 'expired', 'converted'];
             if (!in_array($status, $allowedLeadStatuses, true)) ap_json(['ok' => false, 'error' => 'Filtro de leads inválido.'], 422);
-            $sql = "SELECT l.protocol, l.company_name, l.company_cnpj, l.website, l.contact_name,
+            $sql = "SELECT l.protocol, l.company_name, l.company_cnpj, l.website, l.professional_profile, l.contact_name, l.person_type,
                     l.normalized_email, l.normalized_phone, l.product_interest, l.status, l.submitted_at,
                     l.review_due_at, l.reviewed_at, l.protected_until, l.proposal_expires_at,
                     l.converted_at, l.conversion_reference, l.review_note, l.anonymized_at, a.code AS affiliate_code,
@@ -230,7 +230,7 @@ try {
         [$allowedStatuses, $newStatus] = $transitions[$operation];
         $pdo->beginTransaction();
         try {
-            $find = $pdo->prepare('SELECT id, status FROM affiliates WHERE code = :code LIMIT 1');
+            $find = $pdo->prepare('SELECT id, status, name, email FROM affiliates WHERE code = :code LIMIT 1');
             $find->execute([':code' => $code]);
             $affiliate = $find->fetch();
             if (!$affiliate) {
@@ -244,11 +244,31 @@ try {
             }
             $placeholders = implode(',', array_fill(0, count($allowedStatuses), '?'));
             $now = date('c');
-            $update = $pdo->prepare("UPDATE affiliates SET status = ?, updated_at = ?,
-                closed_at = CASE WHEN ? = 'closed' THEN ? ELSE closed_at END,
-                close_reason = CASE WHEN ? = 'closed' THEN ? ELSE close_reason END
-                WHERE id = ? AND status IN ({$placeholders})");
-            $update->execute(array_merge([$newStatus, $now, $newStatus, $now, $newStatus, $newStatus === 'closed' ? $note : null, $affiliate['id']], $allowedStatuses));
+            $temporaryPassword = null;
+            if ($operation === 'approve') {
+                $temporaryPassword = rtrim(strtr(base64_encode(random_bytes(18)), '+/', '-_'), '=');
+                $approveStatusParams = [];
+                $approveStatusPlaceholders = [];
+                foreach ($allowedStatuses as $index => $allowedStatus) {
+                    $parameter = ':approve_status_' . $index;
+                    $approveStatusPlaceholders[] = $parameter;
+                    $approveStatusParams[$parameter] = $allowedStatus;
+                }
+                $approvePlaceholders = implode(',', $approveStatusPlaceholders);
+                $update = $pdo->prepare("UPDATE affiliates SET status = 'active', password_hash = :password_hash,
+                    must_change_password = 1, updated_at = :updated
+                    WHERE id = :id AND status IN ({$approvePlaceholders})");
+                $update->execute(array_merge([
+                    ':password_hash' => password_hash($temporaryPassword, PASSWORD_DEFAULT),
+                    ':updated' => $now, ':id' => $affiliate['id'],
+                ], $approveStatusParams));
+            } else {
+                $update = $pdo->prepare("UPDATE affiliates SET status = ?, updated_at = ?,
+                    closed_at = CASE WHEN ? = 'closed' THEN ? ELSE closed_at END,
+                    close_reason = CASE WHEN ? = 'closed' THEN ? ELSE close_reason END
+                    WHERE id = ? AND status IN ({$placeholders})");
+                $update->execute(array_merge([$newStatus, $now, $newStatus, $now, $newStatus, $newStatus === 'closed' ? $note : null, $affiliate['id']], $allowedStatuses));
+            }
             if ($update->rowCount() !== 1) throw new RuntimeException('Alteração concorrente de status.');
             $audit = $pdo->prepare('INSERT INTO affiliate_admin_audit (affiliate_id, action, previous_status, new_status, operator, note, created_at) VALUES (:id, :action, :previous, :new, :operator, :note, :created)');
             $audit->execute([
@@ -257,6 +277,55 @@ try {
                 ':note' => $note, ':created' => date('c'),
             ]);
             $pdo->commit();
+            if ($operation === 'approve') {
+                $welcomeBody = implode("\n", [
+                    'Olá, ' . (string)$affiliate['name'] . '!',
+                    '',
+                    'Sua solicitação para participar do Programa de Afiliados AllLogic Partners foi aprovada.',
+                    'Acesse o Painel do Afiliado: https://alllogiconline.com.br/painel-afiliado/',
+                    '',
+                    'Login: ' . (string)$affiliate['email'],
+                    'Senha provisória: ' . $temporaryPassword,
+                    '',
+                    'Por segurança, no primeiro acesso será obrigatório cadastrar uma nova senha.',
+                    'Após entrar no painel, utilize o botão “Gerar meu link” para criar seu link exclusivo de indicação.',
+                    '',
+                    'Se não reconhece esta solicitação, entre em contato com contato@alllogiconline.com.br.',
+                    '',
+                    'AllLogic Online — Programa de Afiliados',
+                ]);
+                $welcomeHeaders = "From: AllLogic Online <contato@alllogiconline.com.br>\r\n" .
+                    "Content-Type: text/plain; charset=UTF-8\r\n" .
+                    "X-Auto-Response-Suppress: All\r\n";
+                $mailSent = false;
+                try {
+                    $mailSent = mail((string)$affiliate['email'], 'Bem-vindo ao Programa de Afiliados AllLogic Partners', $welcomeBody, $welcomeHeaders);
+                } catch (Throwable $mailError) {
+                    $mailSent = false;
+                }
+                if (!$mailSent) {
+                    try {
+                        $pdo->beginTransaction();
+                        $revert = $pdo->prepare("UPDATE affiliates SET status = 'pending_approval', password_hash = NULL, must_change_password = 0, updated_at = :updated WHERE id = :id AND status = 'active' AND must_change_password = 1");
+                        $revert->execute([':updated' => date('c'), ':id' => $affiliate['id']]);
+                        if ($revert->rowCount() === 1) {
+                            $failureAudit = $pdo->prepare('INSERT INTO affiliate_admin_audit (affiliate_id, action, previous_status, new_status, operator, note, created_at) VALUES (:id, :action, :previous, :new, :operator, :note, :created)');
+                            $failureAudit->execute([
+                                ':id' => $affiliate['id'], ':action' => 'approval_email_failed',
+                                ':previous' => 'active', ':new' => 'pending_approval',
+                                ':operator' => (string)($_SESSION['partners_admin_operator'] ?? 'admin-web'),
+                                ':note' => 'E-mail de boas-vindas não foi aceito pelo serviço de envio; aprovação revertida automaticamente.',
+                                ':created' => date('c'),
+                            ]);
+                        }
+                        $pdo->commit();
+                    } catch (Throwable $revertError) {
+                        if ($pdo->inTransaction()) $pdo->rollBack();
+                        error_log('AllLogic Partners: falha ao reverter aprovação sem e-mail.');
+                    }
+                    ap_json(['ok' => false, 'error' => 'Não foi possível encaminhar o e-mail de boas-vindas. A aprovação foi revertida quando possível; verifique o serviço de e-mail antes de tentar novamente.'], 503);
+                }
+            }
             ap_json(['ok' => true, 'code' => $code, 'previousStatus' => $previousStatus, 'status' => $newStatus, 'csrf' => ap_admin_csrf()]);
         } catch (Throwable $error) {
             if ($pdo->inTransaction()) $pdo->rollBack();

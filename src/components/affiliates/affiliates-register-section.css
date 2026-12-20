@@ -1,5 +1,6 @@
 .affiliates-register-login-link {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
   margin-top: 0.5rem;
   color: var(--color-secondary);
   font-size: 0.9rem;
