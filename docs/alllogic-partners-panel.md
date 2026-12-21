@@ -98,11 +98,11 @@ Base de cálculo: documento homologado `SGA/06-Comercial/parcerias/PROGRAMA-DE-P
 | Família Agillex SaaS | 20% recorrente por pagamento confirmado |
 | Hospedagem gerenciada cPanel | 20% recorrente por pagamento confirmado |
 | Criação de sites/landing pages | 20% pontual |
-| Sistemas sob medida/automações | 10% pontual |
+| Sistemas sob medida/automações | 15% pontual |
 
-O Hub envia eventos para os seis produtos da Família Agillex (Agenda, Atende, Hub/Combo, Cobrança, Reputação e GED) e para hospedagem gerenciada. Os seis produtos da Família Agillex recebem comissão SaaS de 20%; domínios não recebem comissão automática. Sites e sistemas sob medida exigirão origem de cobrança própria. VPS não foi incluída no cálculo porque a taxa não está definida no documento homologado do SGA.
+O Hub envia eventos para os seis produtos da Família Agillex (Agenda, Atende, Hub/Combo, Cobrança, Reputação e GED) e para hospedagem gerenciada. Os seis produtos da Família Agillex recebem comissão SaaS de 20%; domínios não recebem comissão automática. Sites e sistemas sob medida exigirão origem de cobrança própria. VPS e nuvem dedicada gerenciada: 20% recorrente mensal sobre cada mensalidade elegível efetivamente recebida e liquidada.
 
-**Harmonização local:** `src/content/termos.ts` foi atualizado em 16/12/2026 para refletir as taxas por categoria do SGA. Uma minuta anterior que indique 20% geral não deve ser reutilizada sem revisão. A alteração está apenas no ambiente local e ainda não foi publicada.
+**Harmonização publicada em 20/12/2026:** `src/content/termos.ts` e a rota `/termos-de-uso/` refletem a matriz homologada do SGA. Os Termos do Programa em `/termos-de-afiliados/` estão na versão 1.1. A página `/afiliados/` e os receptores financeiros PHP também foram atualizados em produção. Minutas anteriores com 20% geral ou 10% para Sistemas sob Medida não devem ser reutilizadas.
 
 ## Cadastros legados
 

@@ -12,7 +12,7 @@ require_once $apiDirectory . '/partners-common.php';
 require_once $apiDirectory . '/partners-finance.php';
 
 function usage(): void {
-    fwrite(STDERR, "Uso:\n  php register-manual-commission.php CODE CATEGORY PLAN_ID VALOR_RECEBIDO REFERENCIA_PAGAMENTO JUSTIFICATIVA\n\nCategorias permitidas: website (20%) e custom (10%).\nRegistre somente valores efetivamente recebidos e conciliados. Para parcelas, use uma referência exclusiva por recebimento.\n");
+    fwrite(STDERR, "Uso:\n  php register-manual-commission.php CODE CATEGORY PLAN_ID VALOR_RECEBIDO REFERENCIA_PAGAMENTO JUSTIFICATIVA\n\nCategorias permitidas: website (20%) e custom (15%).\nRegistre somente valores efetivamente recebidos e conciliados. Para parcelas, use uma referência exclusiva por recebimento.\n");
     exit(2);
 }
 
@@ -38,7 +38,7 @@ if (!preg_match('/^AL-(?:[A-F0-9]{8}|[0-9]{5})$/', $code) ||
 }
 
 $grossAmount = round((float)$rawAmount, 2);
-$rateBps = $category === 'custom' ? 1000 : 2000;
+$rateBps = $category === 'custom' ? 1500 : 2000;
 $commissionAmount = round($grossAmount * $rateBps / 10000, 2);
 if ($commissionAmount <= 0) {
     fwrite(STDERR, "O valor calculado da comissão é inferior a R$ 0,01.\n");

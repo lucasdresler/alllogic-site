@@ -36,10 +36,12 @@ function ap_partners_handle_financial_v2(PDO $pdo, array $body): array {
     if ($eventId === '' || strlen($eventId) > 255 || $paymentId === '' || strlen($paymentId) > 100 ||
         !preg_match('/^AL-(?:[A-F0-9]{8}|[0-9]{5})$/', $code) || $planId === '' || strlen($planId) > 100 ||
         !in_array($category, ['saas', 'hosting', 'website', 'custom'], true) ||
-        !in_array($cycle, ['monthly', 'yearly'], true) || $currency !== 'BRL' ||
-        $original <= 0 || $eligible <= 0 || $eligible > $original || $amount !== $eligible ||
-        !in_array($rate, [1000, 2000], true) ||
-        $rate !== ($category === 'custom' ? 1000 : 2000) ||
+        !in_array($cycle, ['monthly', 'yearly', 'one_time'], true) ||
+        (($category === 'saas' || $category === 'hosting') && $cycle === 'one_time') ||
+        (($category === 'website' || $category === 'custom') && $cycle !== 'one_time') ||
+        $currency !== 'BRL' || $original <= 0 || $eligible <= 0 || $eligible > $original || $amount !== $eligible ||
+        !in_array($rate, [1500, 2000], true) ||
+        $rate !== ($category === 'custom' ? 1500 : 2000) ||
         !preg_match('/^[a-f0-9]{64}$/', $sourceHash) || !preg_match('/^[a-f0-9]{64}$/', $installmentHash) ||
         $paidAt === '' || strtotime($paidAt) === false) {
         throw new InvalidArgumentException('Dados financeiros v2 inválidos.');

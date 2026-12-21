@@ -458,3 +458,36 @@ Nunca executar publicação ou rollback quando o backup estiver ausente ou invá
 
 
 
+
+
+## Registro de publicação — Atualização do AllLogic Partners (20/12/2026)
+
+**Escopo publicado:**
+- `/afiliados/`: Criação de Sites e Landing Pages com 20% pontual; Servidores VPS & Nuvem Dedicada gerenciada com 20% recorrente mensal; Sistemas sob Medida e Automação com 15% pontual.
+- `/termos-de-afiliados/`: matriz de comissões revisada, identificada como versão 1.1, atualizada em 20/12/2026.
+- `/termos-de-uso/`: seção 10 harmonizada com as mesmas regras comerciais.
+- `api/affiliate-event.php`: taxa de `custom` atualizada para 1500 bps (15%).
+- `api/partners-event-v2.php`: suporte a `one_time`, validação de modalidade por categoria e taxa de `custom` em 1500 bps.
+
+**Backups integrais de `public_html`, criados antes de cada conjunto de alterações e validados com `gzip -t` e `tar -tzf`:**
+
+| Backup | SHA-256 |
+|---|---|
+| `backups/public_html-pre-affiliates-commission-20261220-205320.tar.gz` | `076788817ea716e1563cd1f9e3f85872c3790f5ca71d5a9bfe7c46087cb860a7` |
+| `backups/public_html-pre-affiliates-terms-v1.1-20261220-205600.tar.gz` | `e55ce27760524aab54b327228a3265d62fb39c47ee6855bcfafd009f7f62ac93` |
+| `backups/public_html-pre-affiliates-terms-of-use-20261220-210000.tar.gz` | `71d0c208627c93f8d8284f8aae71005898487b6b6e0a0b7ad875eef53bb51e48` |
+
+**Validação técnica:**
+- Build Astro: 20 páginas geradas com sucesso.
+- PHP CLI do servidor cPanel: 8.0.30; extensões `PDO`, `pdo_sqlite` e `sqlite3` disponíveis.
+- Receptor financeiro v2: 27/27 testes isolados aprovados no PHP CLI do servidor.
+- Motor financeiro: 11/11 testes isolados aprovados no PHP CLI do servidor.
+- `php -l`: ambos os receptores publicados sem erros de sintaxe.
+- Rotas `/afiliados/`, `/termos-de-afiliados/` e `/termos-de-uso/`: HTTP 200.
+- CSS referenciado pelas páginas: HTTP 200.
+- `api/diagnosis.php` preservado, SHA-256 `58b5f20c99c8dad5ffa12c65402b5649c5ce165d3d089d14ade4fb9696f9d7ba`.
+- Staging temporário removido após validação.
+
+**Rollback:** cada backup contém a versão integral anterior de `public_html`. Para restaurar integralmente o estado anterior ao respectivo conjunto de alterações, extrair o backup correspondente em `/home2/alllogiconline`, após preservar evidências e confirmar o alvo. Para rollback pontual, os arquivos substituídos também podem ser extraídos seletivamente dos mesmos arquivos.
+
+**Limites da publicação:** não houve alteração do Agillex Hub, de bancos de dados, de cobranças, de registros financeiros, de segredos ou de configurações de serviços. Não houve commit ou push Git.

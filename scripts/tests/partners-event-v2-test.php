@@ -68,6 +68,41 @@ $db->commit();
 assertV2($duplicate['duplicate'] === true, 'segundo evento para mesmo paymentId deve ser duplicado');
 assertV2((int)$db->query('SELECT COUNT(*) FROM affiliate_financial_ledger')->fetchColumn() === 1, 'ledger não duplica crédito');
 
+// VPS/Nuvem Dedicada usa a categoria hosting e gera comissão recorrente mensal de 20%.
+$vpsDb = buildV2Db();
+$vps = validV2Payload();
+$vps['eventId'] = 'evt-vps-monthly';
+$vps['paymentId'] = 'pay-vps-monthly';
+$vps['subscriptionId'] = 'sub-vps-monthly';
+$vps['planId'] = 'vps_managed_monthly';
+$vps['category'] = 'hosting';
+$vps['billingCycle'] = 'monthly';
+$vpsDb->beginTransaction();
+ap_partners_handle_financial_v2($vpsDb, $vps);
+$vpsDb->commit();
+assertV2((int)$vpsDb->query('SELECT commission_rate_bps FROM affiliate_commissions')->fetchColumn() === 2000, 'VPS mensal aplica 20%');
+assertV2(abs((float)$vpsDb->query('SELECT amount FROM affiliate_financial_ledger')->fetchColumn() - 17.98) < 0.001, 'VPS mensal credita 20% da base elegível');
+
+// Categorias pontuais: Website 20% e custom 15%, sem recorrência.
+foreach ([['website', 2000, 20.00], ['custom', 1500, 15.00]] as [$category, $rateBps, $expected]) {
+    $pointDb = buildV2Db();
+    $point = validV2Payload();
+    $point['eventId'] = 'evt-point-' . $category;
+    $point['paymentId'] = 'pay-point-' . $category;
+    $point['subscriptionId'] = '';
+    $point['planId'] = $category . '_project';
+    $point['category'] = $category;
+    $point['billingCycle'] = 'one_time';
+    $point['originalAmount'] = 100.00;
+    $point['eligibleAmount'] = 100.00;
+    $point['amount'] = 100.00;
+    $point['commissionRateBps'] = $rateBps;
+    $pointDb->beginTransaction();
+    ap_partners_handle_financial_v2($pointDb, $point);
+    $pointDb->commit();
+    assertV2(abs((float)$pointDb->query('SELECT amount FROM affiliate_financial_ledger')->fetchColumn() - $expected) < 0.001, $category . ' pontual aplica taxa correta');
+}
+
 $invalid = validV2Payload();
 $invalid['eventId'] = 'evt-v2-invalid-rate';
 $invalid['commissionRateBps'] = 2500;

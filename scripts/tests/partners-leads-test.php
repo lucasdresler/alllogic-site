@@ -17,7 +17,7 @@ function leadDb(): PDO {
       submitted_at TEXT, reviewed_at TEXT, expires_at TEXT, protected_until TEXT,
       reviewer TEXT, review_note TEXT, converted_at TEXT, conversion_reference TEXT,
       created_at TEXT, updated_at TEXT, company_cnpj TEXT, website TEXT, contact_name TEXT,
-      product_interest TEXT, lawful_basis_confirmed INTEGER DEFAULT 0, review_due_at TEXT,
+      product_interest TEXT, lawful_basis_confirmed INTEGER DEFAULT 0, review_due_at TEXT, professional_profile TEXT, person_type TEXT,
       accepted_at TEXT, proposal_sent_at TEXT, proposal_expires_at TEXT,
       last_click_affiliate_id INTEGER, last_click_at TEXT, resolved_affiliate_id INTEGER,
       attribution_outcome TEXT DEFAULT 'pending_review', rejection_reason_code TEXT, affiliate_message TEXT, anonymized_at TEXT
@@ -205,6 +205,9 @@ leadAssert((int)$db->query("SELECT COUNT(*) FROM affiliate_manual_lead_notificat
 
 $retryInput = leadInput('RETRY');
 $retryInput['cnpj'] = '';
+$retryInput['personType'] = 'pf';
+$retryInput['document'] = '52998224725';
+$retryInput['professionalProfile'] = 'https://professional.example/perfil';
 $retryInput['website'] = 'https://retry-company.example';
 $retryLead = ap_lead_submission($db, 1, $retryInput);
 $retryNotificationId = (int)$db->query("SELECT id FROM affiliate_manual_lead_notifications WHERE lead_id = (SELECT id FROM affiliate_manual_leads WHERE protocol = " . $db->quote($retryLead['protocol']) . ") AND event_type='submitted'")->fetchColumn();

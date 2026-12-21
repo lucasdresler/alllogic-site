@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/MainLayout.astro
 title: "Termos e Regras Operacionais — Programa de Afiliados AllLogic Online"
-description: "Termos e Regras Operacionais oficiais do Programa de Afiliados AllLogic Online. Versão 1.0, publicada em 01/06/2026."
+description: "Termos e Regras Operacionais oficiais do Programa de Afiliados AllLogic Online. Versão 1.1, atualizada em 20/12/2026."
 canonical: "https://alllogiconline.com.br/termos-de-afiliados/"
 ---
 
@@ -9,8 +9,9 @@ canonical: "https://alllogiconline.com.br/termos-de-afiliados/"
 
 ## PROGRAMA DE AFILIADOS ALLLOGIC ONLINE
 
-**Versão:** 1.0  
-**Data de publicação:** 01/06/2026  
+**Versão:** 1.1
+
+**Data de atualização:** 20/12/2026
 **Responsável:** AllLogic Online  
 **Site:** https://alllogiconline.com.br/
 
@@ -79,9 +80,17 @@ Para os efeitos deste documento:
 
 ### 6. REGRAS DE COMISSIONAMENTO
 
-6.1. A comissão padrão do Programa de Afiliados AllLogic Online será de **20% (vinte por cento)** sobre a base de cálculo elegível de cada conversão validada.
+6.1. As comissões observarão a categoria do produto ou serviço e a modalidade da contratação, conforme a matriz abaixo:
 
-6.2. O percentual será aplicado às vendas, contratações ou outras operações comerciais expressamente elegíveis ao programa.
+| Categoria | Comissão | Modalidade |
+| --- | ---: | --- |
+| SaaS | **20% (vinte por cento)** | Recorrente, sobre cada pagamento elegível efetivamente recebido |
+| Hospedagem | **20% (vinte por cento)** | Recorrente, sobre cada pagamento elegível efetivamente recebido |
+| Servidores VPS e Nuvem Dedicada gerenciada | **20% (vinte por cento)** | Recorrente mensal, sobre cada mensalidade elegível efetivamente recebida e liquidada |
+| Website | **20% (vinte por cento)** | Pontual, uma única comissão pela contratação do projeto |
+| Sistemas sob Medida e Automação (aplicações e integrações empresariais) | **15% (quinze por cento)** | Pontual, uma única comissão pela contratação do projeto |
+
+6.2. As comissões pontuais de Website e de Sistemas sob Medida e Automação não se renovam nem geram créditos recorrentes por pagamentos posteriores, aditivos ou novas contratações, salvo previsão expressa em campanha ou condição comercial específica previamente comunicada. Uma nova contratação independente poderá constituir nova conversão elegível.
 
 6.3. A base de cálculo será o valor elegível efetivamente recebido pela AllLogic Online, observadas as condições comerciais aplicáveis e os eventuais descontos, cancelamentos, estornos e reembolsos.
 

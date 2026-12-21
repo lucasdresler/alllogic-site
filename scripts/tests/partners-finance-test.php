@@ -20,7 +20,7 @@ sameMoney(60.00, ap_finance_refund_delta(100, 100, 40), 'estorno integral increm
 mustThrow(static function (): void { ap_finance_refund_delta(100, 101, 0); }, InvalidArgumentException::class, 'estorno maior que cobrança');
 mustThrow(static function (): void { ap_finance_refund_delta(100, 20, 30); }, DomainException::class, 'regressão de total conciliado');
 sameMoney(5.00, ap_finance_commission_for_amount(25, 2000), 'comissão proporcional SaaS');
-sameMoney(2.50, ap_finance_commission_for_amount(25, 1000), 'comissão proporcional custom');
+sameMoney(3.75, ap_finance_commission_for_amount(25, 1500), 'comissão proporcional custom 15%');
 sameMoney(5.00, ap_finance_chargeback_reserve(100, 20, 0, 25), 'reserva parcial chargeback');
 sameMoney(0.00, ap_finance_chargeback_reserve(100, 20, 5, 25), 'reserva repetida idempotente');
 sameMoney(15.00, ap_finance_chargeback_reserve(100, 20, 5, 100), 'reserva cumulativa restante');

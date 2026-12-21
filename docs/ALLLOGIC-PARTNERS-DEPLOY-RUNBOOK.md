@@ -95,7 +95,7 @@ ALLLOGIC_PARTNERS_ADMIN_OPERATOR="operador-identificado" \
 php register-manual-commission.php AL-XXXXXXXX custom automacao 10000.00 REF-PAGAMENTO "Implantação recebida e conciliada"
 ~~~
 
-O script pede confirmação literal PAGO, calcula 20% para website e 10% para custom, rejeita referências duplicadas e grava trilha financeira. Registrar apenas o valor efetivamente recebido; em recebimentos parcelados, cada recebimento exige referência exclusiva.
+O script pede confirmação literal PAGO, calcula 20% para website e 15% para custom, rejeita referências duplicadas e grava trilha financeira. Registrar apenas o valor efetivamente recebido; em recebimentos parcelados, cada recebimento exige referência exclusiva.
 
 ## 4. Fechamento e pagamento Pix
 
@@ -159,7 +159,7 @@ Aplicar somente após pg_dump validado, conferência do banco/ambiente e execuç
 - Cookies de atribuição duram 60 dias e Last-Click substitui a indicação anterior.
 - Link de afiliado carrega ref até os dois hosts de checkout.
 - Uma cobrança Asaas gera no máximo uma comissão por paymentId, mesmo com eventos diferentes/duplicados.
-- SaaS e hospedagem calculam 20%; site 20% pontual; sistemas sob medida 10% pontual.
+- SaaS e hospedagem calculam 20%; site 20% pontual; sistemas sob medida 15% pontual.
 - Comissões são registradas somente após confirmação de recebimento.
 - Estorno integral reverte comissão pendente; estorno parcial/chargeback permanece bloqueado até política e razão de ajustes.
 - Nenhum pagamento é marcado como pago sem referência Pix e confirmação operacional.

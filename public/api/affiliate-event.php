@@ -61,7 +61,7 @@ try {
         ap_json(['ok' => false, 'error' => 'Dados financeiros inválidos.'], 422);
     }
 
-    $rateBps = $category === 'custom' ? 1000 : 2000;
+    $rateBps = $category === 'custom' ? 1500 : 2000;
     $grossAmount = round((float)$amount, 2);
     $commissionAmount = round($grossAmount * $rateBps / 10000, 2);
     $paidAt = trim((string)($body['paidAt'] ?? ''));

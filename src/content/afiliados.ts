@@ -162,7 +162,7 @@ export const afiliadosContent: AffiliatesContent = {
   meta: {
     title: "Programa de Afiliados | AllLogic Partners — Comissões Recorrentes",
     description:
-      "Seja afiliado oficial da AllLogic Online. Receba 20% recorrente em SaaS e hospedagem elegíveis, 20% pontual em sites e 10% em sistemas sob medida. Repasse via Pix após o fechamento mensal.",
+      "Seja afiliado oficial da AllLogic Online. Receba 20% recorrente em SaaS e hospedagem elegíveis, incluindo VPS e nuvem dedicada; 20% pontual em sites e 15% pontual em sistemas sob medida. Repasse via Pix após o fechamento mensal.",
   },
   hero: {
     badge: "AllLogic Partners",
@@ -189,7 +189,7 @@ export const afiliadosContent: AffiliatesContent = {
     badge: "Remuneração Transparente",
     title: "Comissões pensadas para o seu crescimento contínuo",
     description:
-      "Cada oferta tem uma regra transparente: 20% recorrente nas assinaturas SaaS e hospedagem gerenciada, 20% pontual em sites e 10% pontual em sistemas sob medida.",
+      "Cada oferta tem uma regra transparente: 20% recorrente nas assinaturas SaaS e hospedagem elegíveis, incluindo VPS e nuvem dedicada; 20% pontual em sites e landing pages; e 15% pontual em sistemas sob medida e automações.",
     categoryA: {
       title: "Categoria A: Soluções SaaS Recorrentes (Família Agillex)",
       subtitle: "20% recorrente em todos os seis produtos da Família Agillex: Agenda, Atende, Hub, Cobrança, Reputação e GED.",
@@ -261,7 +261,7 @@ export const afiliadosContent: AffiliatesContent = {
     },
     categoryB: {
       title: "Categoria B: Serviços de Engenharia sob Medida e Hospedagem",
-      subtitle: "Comissões pontuais e contínuas sobre contratos de infraestrutura e projetos digitais.",
+      subtitle: "Comissões recorrentes sobre infraestrutura gerenciada e pontuais sobre projetos digitais.",
       items: [
         {
           name: "Criação de Sites e Landing Pages",
@@ -278,8 +278,8 @@ export const afiliadosContent: AffiliatesContent = {
         {
           name: "Servidores VPS & Nuvem Dedicada",
           type: "Infraestrutura corporativa Linux/Docker gerenciada",
-          commission: "Condição sob consulta",
-          example: "Taxa pendente de homologação comercial; valide a condição antes da indicação.",
+          commission: "20% recorrente mensal",
+          example: "Exemplo ilustrativo: 20% sobre cada mensalidade elegível efetivamente recebida e liquidada.",
         },
         {
           name: "Sistemas sob Medida e Automação",
@@ -546,7 +546,7 @@ export const afiliadosContent: AffiliatesContent = {
           "Escalabilidade sob demanda sem interrupção dos serviços.",
         ],
         pitchScript: "Oi [Nome]! Se sua empresa tem um software ou sistema web e precisa de um servidor na nuvem confiável, sem dor de cabeça de configuração e manutenção, a AllLogic Online cuida de toda a infraestrutura VPS com backups diários e monitoramento 24h. Vale a pena conversar com os engenheiros deles: [link]",
-        commissionSummary: "Condição sob consulta; não há percentual homologado para esta oferta no SGA.",
+        commissionSummary: "20% recorrente mensal sobre cada mensalidade elegível efetivamente recebida e liquidada, enquanto o serviço permanecer ativo, conforme os Termos.",
         detailsUrl: "/dominios-e-hospedagem",
       },
       {
@@ -599,7 +599,7 @@ export const afiliadosContent: AffiliatesContent = {
           "Código próprio, escalável e documentado.",
         ],
         pitchScript: "Oi [Nome]! Se sua equipe ainda perde horas preenchendo planilhas manuais ou se o software atual não atende o modelo do seu negócio, a AllLogic Online desenvolve sistemas sob medida e automações de processos. Eles fazem um diagnóstico técnico gratuito: [link]",
-        commissionSummary: "10% pontual sobre o valor elegível do projeto efetivamente recebido e liquidado pela AllLogic Online, conforme os Termos.",
+        commissionSummary: "15% pontual sobre o valor elegível do projeto efetivamente recebido e liquidado pela AllLogic Online, conforme os Termos.",
         detailsUrl: "/#diagnostico",
       },
     ],
