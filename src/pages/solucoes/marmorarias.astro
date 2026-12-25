@@ -1,0 +1,455 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Section from "../../components/layout/Section.astro";
+import Container from "../../components/layout/Container.astro";
+import DiagnosisForm from "../../components/contact/DiagnosisForm.astro";
+
+const title = "Solução Pronta AllLogic Online para Marmorarias | Chave na Mão";
+const description =
+  "Entregamos pronto para sua marmoraria: Site/Catálogo (ou integração ao seu site atual), Agilex Atende 24/7 no WhatsApp, Agillex Agenda pós-marcenaria e Agillex Reputação no Google.";
+const canonical = "https://alllogiconline.com.br/solucoes/marmorarias/";
+const whatsappHref =
+  "https://wa.me/5511966381915?text=Ol%C3%A1!%20Quero%20agendar%20o%20Diagn%C3%B3stico%20Gratuito%20AllLogic%20Online%20para%20minha%20marmoraria.";
+
+const pains = [
+  {
+    title: "Orçamentos genéricos que esfriam no WhatsApp",
+    description:
+      "Enquanto você está na serra ou na rua, pedidos de 'quanto custa o metro?' ficam sem resposta rápida ou exigem 10 mensagens para coletar medidas, fotos, borda e cuba.",
+  },
+  {
+    title: "Viagens perdidas e erro de corte antes da marcenaria",
+    description:
+      "Clientes chamam para medir em obra crua ou sem cuba e cooktop definidos, gerando deslocamento improdutivo, furos trocados e prejuízo de chapa.",
+  },
+  {
+    title: "Cobranças diárias e ruído após o pagamento do sinal",
+    description:
+      "Sem comunicação clara dos marcos entre medição, corte e instalação, o cliente fica no escuro após pagar o sinal e transforma ansiedade em reclamação.",
+  },
+  {
+    title: "Site parado ou falta de vitrine que educa o cliente",
+    description:
+      "Sem site oficial — ou com um site que apenas joga o cliente direto para o WhatsApp sem triagem — pedidos chegam crus e críticas pontuais ficam expostas sem filtro no Google Maps.",
+  },
+];
+
+const pillars = [
+  {
+    title: "1. Site/Catálogo de Pedras ou Integração ao Seu Site Atual",
+    description:
+      "Já tem site? Conectamos seus botões e formulários diretamente à triagem e agenda sem refazer nada. Ainda não tem? Entregamos site rápido em Astro com domínio .com.br, hospedagem gerenciada e SEO local.",
+  },
+  {
+    title: "2. Agilex Atende (WhatsApp Oficial 24/7 com IA)",
+    description:
+      "IA humanizada com base RAG exclusiva da sua marmoraria: lê texto e áudios de voz naturais, coleta os 6 pontos técnicos do orçamento e transfere ao orçamentista em 1 clique.",
+  },
+  {
+    title: "3. Agillex Agenda (Trava Pós-Marcenaria + Google Calendar)",
+    description:
+      "Agendamento online sincronizado em tempo real com o Google Calendar dos medidores, trava de marcenaria montada com cuba/cooktop e lembretes que reduzem faltas em até 85%.",
+  },
+  {
+    title: "4. Agillex Reputação (Filtro e 5 Estrelas no Google)",
+    description:
+      "Disparo pós-instalação que retém pedidos de ajuste internamente para solução rápida e convida clientes satisfeitos a avaliarem no Google Meu Negócio, com respostas apoiadas por IA.",
+  },
+  {
+    title: "Onboarding Rápido + Validação Guiada em 15 Minutos",
+    description:
+      "Alinhamento inicial em 30 minutos com suas pedras, regiões atendidas e fotos reais de obras, seguido de 5 testes práticos no celular com você antes da entrada em produção.",
+  },
+  {
+    title: "Guia Executivo Marmoraria Sem Retrabalho",
+    description:
+      "Manual prático de operação da equipe com o Método das 5 Etapas, protocolo de comunicação pós-sinal e boas práticas de atendimento no WhatsApp Oficial.",
+  },
+];
+
+const faqs = [
+  {
+    question:
+      "Já uso sistema ou planilha (Gransoft, Sysmarm, Marmoprice, Marmorar.IA ou caderno). Preciso trocar tudo?",
+    answer:
+      "Não. Nossa solução não substitui ERP fiscal, controle de chapas, plano de corte ou emissão de NF-e/NFC-e. Ela atua na porta de entrada comercial e no relacionamento com o cliente (Site/Catálogo, WhatsApp IA, Agenda de Medição e Reputação Google), entregando fichas técnicas organizadas para você lançar normalmente no seu sistema atual.",
+  },
+  {
+    question: "O sistema calcula orçamento fechado de pedra ou chapa automaticamente?",
+    answer:
+      "Não — e isso é intencional para proteger sua margem. Preço de marmoraria depende de retalhos, aproveitamento de chapa, acabamento de borda, recortes e frete. O Agilex Atende coleta os 6 dados técnicos obrigatórios (ambiente, pedra, medidas/foto, borda e cuba/cooktop, status da marcenaria e localização) e encaminha tudo pronto para revisão e fechamento do seu orçamentista.",
+  },
+  {
+    question: "Como funciona a trava para evitar medição antes de a marcenaria estar montada?",
+    answer:
+      "Durante a triagem no WhatsApp, a IA verifica em que fase está a obra. Antes da montagem dos móveis planejados, o cliente recebe apenas orientação para estimativa inicial; a agenda de medição fina no Agillex Agenda só é liberada após confirmação de marcenaria instalada, com lembrete automático exigindo modelo exato de cuba e cooktop.",
+  },
+  {
+    question:
+      "Passo o dia na serra ou medindo obras e não tenho tempo nem conhecimento técnico para instalar nada. Como funciona?",
+    answer:
+      "Funciona no modelo 'Chave na Mão': você não instala software, não cria fluxo e não configura servidor. Em uma reunião inicial de 30 minutos levantamos suas pedras, acabamentos, áreas atendidas, prazos e fotos reais; a engenharia da AllLogic Online configura, integra e entrega a solução testada com você.",
+  },
+  {
+    question:
+      "E quanto aos clientes que perdem a paciência e ficam cobrando no WhatsApp depois de pagar o sinal?",
+    answer:
+      "O método estrutura marcos objetivos de comunicação pós-sinal (confirmação do pedido e prazo real, agendamento da medição, aviso de entrada em corte, confirmação de instalação 24h antes e entrega) e aciona o Agillex Reputação após a conclusão para captar qualquer ajuste internamente antes que vire reclamação pública.",
+  },
+  {
+    question:
+      "Já tenho site oficial, WhatsApp Business e Instagram. Esta solução ainda serve para minha marmoraria?",
+    answer:
+      "Sim. Se você já possui site, não precisa refazê-lo nem trocar de domínio: integramos o Agilex Atende, o Agillex Agenda (com trava pós-marcenaria) e o Agillex Reputação diretamente ao seu site e WhatsApp atuais para transformar visitas em fichas técnicas prontas e avaliações 5 estrelas no Google. E, se ainda não tiver site, entregamos um catálogo completo em domínio .com.br.",
+  },
+  {
+    question: "Essa automação gera risco de bloqueio no meu número de WhatsApp?",
+    answer:
+      "Não fazemos disparo em massa nem prospecção fria automática. A operação no WhatsApp Oficial é receptiva (responde clientes que chamam sua loja) e transacional (lembretes de medição e acompanhamento pós-entrega), seguindo rigorosamente as boas práticas da plataforma.",
+  },
+];
+
+const pageSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Solução Pronta AllLogic Online para Marmorarias",
+    provider: {
+      "@type": "Organization",
+      name: "AllLogic Online",
+      url: "https://alllogiconline.com.br",
+    },
+    description,
+    areaServed: "BR",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  },
+];
+---
+
+<MainLayout title={title} description={description} canonical={canonical} schema={pageSchema}>
+  <Section id="marmorarias-hero" spacing="lg">
+    <Container>
+      <div class="marm-hero">
+        <span class="marm-badge">Solução Gerenciada AllLogic Online • Para Marmorarias</span>
+        <h1 class="marm-title">
+          Sua marmoraria sem retrabalho, sem medição antes da marcenaria e com 5 estrelas no Google
+        </h1>
+        <p class="marm-subtitle">
+          Entregamos pronto ("Chave na Mão") — integrado ao seu site atual ou criando o seu Site/Catálogo de Pedras —
+          com <strong>Agillex Atende 24/7</strong> no WhatsApp Oficial + <strong>Agillex Agenda</strong> com trava
+          pós-marcenaria + <strong>Agillex Reputação</strong>, sem você instalar nada e sem trocar o seu ERP.
+        </p>
+
+        <div class="marm-actions">
+          <a href="#diagnostico-form" class="marm-btn marm-btn--primary">
+            Agendar Agora — Diagnóstico Gratuito
+          </a>
+          <a
+            href={whatsappHref}
+            class="marm-btn marm-btn--secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Falar no WhatsApp (11) 96638-1915
+          </a>
+        </div>
+
+        <p class="marm-note">
+          Sem venda de kit técnico para você instalar por conta própria: apresentamos a arquitetura ideal no
+          diagnóstico e entregamos tudo configurado pela engenharia AllLogic Online.
+        </p>
+      </div>
+    </Container>
+  </Section>
+
+  <Section id="marmorarias-dores" spacing="lg">
+    <Container>
+      <h2 class="marm-heading" data-scroll-reveal="up">Para quem é e quais problemas resolve</h2>
+      <div class="marm-grid">
+        {pains.map((item) => (
+          <article class="marm-card" data-scroll-reveal="up">
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <Section id="marmorarias-pilares" spacing="lg">
+    <Container>
+      <h2 class="marm-heading" data-scroll-reveal="up">O que entregamos configurado na prática</h2>
+      <div class="marm-grid">
+        {pillars.map((item) => (
+          <article class="marm-card" data-scroll-reveal="up">
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <Section id="marmorarias-compromisso" spacing="md">
+    <Container>
+      <div data-scroll-reveal="up">
+        <div class="marm-guarantee">
+          <h2>Compromisso de Entrega Transparente e Zero Aprisionamento</h2>
+          <p>
+            Você não toca em código, servidor ou configuração técnica: nossa equipe entrega a operação pronta e conduz com
+            você um roteiro de 5 testes ao vivo pelo celular em 15 minutos antes do Go-Live. Além disso, declaramos nossos
+            limites com transparência: a solução não substitui seu ERP fiscal/plano de corte e não calcula orçamento
+            fechado automático de chapa ou m² sem revisão humana do seu orçamentista.
+          </p>
+          <div class="marm-actions marm-actions--center">
+            <a href="#diagnostico-form" class="marm-btn marm-btn--primary">
+              Solicitar Diagnóstico Sob Medida
+            </a>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <Section id="marmorarias-faq" spacing="lg">
+    <Container>
+      <h2 class="marm-heading" data-scroll-reveal="up">Perguntas Frequentes</h2>
+      <div class="marm-faq">
+        {faqs.map((item) => (
+          <details class="marm-faq-item" data-scroll-reveal="up">
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <Section id="marmorarias-diagnostico-intro" spacing="sm">
+    <Container>
+      <div class="marm-form-header" data-scroll-reveal="up">
+        <h2>Agende seu Diagnóstico Gratuito para Marmorarias</h2>
+        <p>
+          Preencha abaixo para alinharmos uma reunião prática de 30 minutos (ou chame direto no WhatsApp{" "}
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer">(11) 96638-1915</a>).
+        </p>
+      </div>
+    </Container>
+  </Section>
+
+  <DiagnosisForm />
+</MainLayout>
+
+<style>
+  .marm-hero {
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 20px 0 8px;
+  }
+
+  .marm-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-primary, #1f6fff);
+    background: rgba(31, 111, 255, 0.1);
+    border: 1px solid rgba(31, 111, 255, 0.25);
+    margin-bottom: 18px;
+  }
+
+  .marm-title {
+    font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+    line-height: 1.15;
+    margin: 0 0 18px;
+    color: var(--color-text);
+  }
+
+  .marm-subtitle {
+    font-size: 1.12rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    margin: 0 auto 28px;
+    max-width: 740px;
+  }
+
+  .marm-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .marm-actions--center {
+    margin-top: 22px;
+  }
+
+  .marm-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 26px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
+  .marm-btn--primary {
+    background: #16a34a;
+    color: #ffffff;
+    box-shadow: 0 10px 24px rgba(22, 163, 74, 0.24);
+  }
+
+  .marm-btn--primary:hover {
+    transform: translateY(-2px);
+    background: #15803d;
+    box-shadow: 0 14px 28px rgba(22, 163, 74, 0.34);
+  }
+
+  .marm-btn--secondary {
+    background: transparent;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+  }
+
+  .marm-btn--secondary:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-primary, #1f6fff);
+    background: rgba(31, 111, 255, 0.06);
+  }
+
+  .marm-note {
+    margin: 16px auto 0;
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+    max-width: 680px;
+  }
+
+  .marm-heading {
+    font-size: 1.65rem;
+    margin: 0 0 24px;
+    color: var(--color-text);
+  }
+
+  .marm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .marm-card {
+    background: var(--color-surface, #ffffff);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 22px;
+    transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+  }
+
+  .marm-card:hover {
+    transform: translateY(-5px);
+    border-color: #16a34a;
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12);
+  }
+
+  .marm-card h3 {
+    margin: 0 0 8px;
+    font-size: 1.08rem;
+    color: var(--color-text);
+  }
+
+  .marm-card p {
+    margin: 0;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+  }
+
+  .marm-guarantee {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+    margin: 0 auto;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    padding: 30px 26px;
+    text-align: center;
+    background: var(--color-surface, #ffffff);
+    transform-origin: center center;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+  }
+
+  .marm-guarantee:hover {
+    transform: scale(1.3);
+    z-index: 20;
+    border-color: var(--color-primary, #1f6fff);
+    box-shadow: 0 22px 46px rgba(15, 23, 42, 0.18);
+  }
+
+  .marm-guarantee h2 {
+    margin: 0 0 12px;
+    font-size: 1.5rem;
+  }
+
+  .marm-guarantee p {
+    margin: 0 auto;
+    max-width: 760px;
+    color: var(--color-text-muted);
+  }
+
+  .marm-faq {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .marm-faq-item {
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    background: var(--color-surface, #ffffff);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .marm-faq-item:hover {
+    border-color: var(--color-primary, #1f6fff);
+    transform: translateX(3px);
+  }
+
+  .marm-faq-item summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .marm-faq-item p {
+    margin: 10px 0 0;
+    color: var(--color-text-muted);
+  }
+
+  .marm-form-header {
+    max-width: 680px;
+  }
+
+  .marm-form-header h2 {
+    margin: 0 0 8px;
+    font-size: 1.65rem;
+  }
+
+  .marm-form-header p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+</style>
