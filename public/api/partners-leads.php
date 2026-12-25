@@ -22,6 +22,93 @@ function ap_lead_webhook_secret(): string {
     return '';
 }
 
+function ap_lead_hub_sync_url(): string {
+    $url = getenv('ALLLOGIC_HUB_MANUAL_LEAD_URL') ?: '';
+    if ($url !== '') return $url;
+    $privateConfig = dirname(__DIR__, 2) . '/partners-config.php';
+    if (is_file($privateConfig)) {
+        $config = require $privateConfig;
+        if (is_array($config) && !empty($config['hub_manual_lead_url'])) return (string)$config['hub_manual_lead_url'];
+    }
+    return 'https://hub.agillex.com.br/api/partners/manual-lead';
+}
+
+function ap_lead_sync_to_hub(PDO $pdo, int $leadId): array {
+    $secret = ap_lead_webhook_secret();
+    $endpoint = ap_lead_hub_sync_url();
+    if ($secret === '' || $endpoint === '' || !function_exists('curl_init')) {
+        return ['synced' => false, 'reason' => 'missing_config_or_curl'];
+    }
+    $stmt = $pdo->prepare("SELECT l.id, l.protocol, l.company_name, l.contact_name, l.normalized_email, l.normalized_phone,
+        l.product_interest, l.professional_profile, l.protected_until, l.affiliate_id,
+        a.code AS affiliate_code, a.name AS affiliate_name, a.email AS affiliate_email
+        FROM affiliate_manual_leads l
+        JOIN affiliates a ON a.id = l.affiliate_id
+        WHERE l.id = :id AND l.status = 'accepted'
+        LIMIT 1");
+    $stmt->execute([':id' => $leadId]);
+    $row = $stmt->fetch();
+    if (!$row) {
+        return ['synced' => false, 'reason' => 'lead_not_found_or_not_accepted'];
+    }
+
+    $payload = json_encode([
+        'protocol' => (string)$row['protocol'],
+        'companyName' => (string)($row['company_name'] ?? ''),
+        'contactName' => (string)($row['contact_name'] ?? ''),
+        'email' => (string)($row['normalized_email'] ?? ''),
+        'phone' => (string)($row['normalized_phone'] ?? ''),
+        'productInterest' => (string)($row['product_interest'] ?? ''),
+        'businessActivity' => (string)($row['professional_profile'] ?? ''),
+        'affiliateCode' => (string)($row['affiliate_code'] ?? ''),
+        'affiliateName' => (string)($row['affiliate_name'] ?? ''),
+        'affiliateEmail' => (string)($row['affiliate_email'] ?? ''),
+        'protectedUntil' => (string)($row['protected_until'] ?? ''),
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
+    if ($payload === false) {
+        return ['synced' => false, 'reason' => 'json_encode_failed'];
+    }
+
+    $timestamp = (string)time();
+    $signature = hash_hmac('sha256', $timestamp . '.' . $payload, $secret);
+    $ch = curl_init($endpoint);
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => 8,
+        CURLOPT_CONNECTTIMEOUT => 4,
+        CURLOPT_HTTPHEADER => [
+            'Content-Type: application/json',
+            'X-AllLogic-Timestamp: ' . $timestamp,
+            'X-AllLogic-Signature: ' . $signature,
+            'User-Agent: AllLogicPartners/1.0',
+        ],
+        CURLOPT_POSTFIELDS => $payload,
+    ]);
+    $respBody = curl_exec($ch);
+    $httpCode = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $curlErr = curl_error($ch);
+    curl_close($ch);
+
+    $decoded = is_string($respBody) ? json_decode($respBody, true) : null;
+    $ok = $httpCode >= 200 && $httpCode < 300 && is_array($decoded) && !empty($decoded['ok']);
+
+    ap_lead_audit($pdo, [
+        'lead_id' => (int)$row['id'],
+        'affiliate_id' => (int)$row['affiliate_id'],
+        'action' => $ok ? 'hub_crm_sync' : 'hub_crm_sync_failed',
+        'previous_status' => 'accepted',
+        'new_status' => 'accepted',
+        'operator' => 'system-hub-sync',
+        'note' => $ok ? 'Indicação sincronizada com o CRM do Agillex Hub.' : ('Falha ao sincronizar com Hub (HTTP ' . $httpCode . ')'),
+        'metadata' => ['http_code' => $httpCode, 'hub_lead_id' => $decoded['leadId'] ?? null, 'error' => $curlErr ?: ($decoded['error'] ?? null)],
+        'created_at' => ap_lead_now()->format(DATE_ATOM),
+    ]);
+
+    return ['synced' => $ok, 'httpCode' => $httpCode, 'hubLeadId' => $decoded['leadId'] ?? null];
+}
+
 function ap_lead_click_proof(string $code, string $clickedAt): ?string {
     $secret = ap_lead_webhook_secret();
     if ($secret === '' || !preg_match('/^AL-(?:[A-F0-9]{8}|[0-9]{5})$/', $code)) return null;
@@ -235,7 +322,7 @@ function ap_lead_notification_process(PDO $pdo, int $limit = 50, ?callable $send
             $result['claimed']++;
 
             $read = $pdo->prepare("SELECT n.event_type, n.attempts, n.max_attempts,
-                    l.protocol, l.review_due_at, l.protected_until, a.email
+                    l.protocol, l.review_due_at, l.protected_until, a.email, a.name AS affiliate_name
                 FROM affiliate_manual_lead_notifications n
                 JOIN affiliate_manual_leads l ON l.id = n.lead_id
                 JOIN affiliates a ON a.id = n.affiliate_id
@@ -252,23 +339,64 @@ function ap_lead_notification_process(PDO $pdo, int $limit = 50, ?callable $send
 
             $protocol = (string)$row['protocol'];
             $event = (string)$row['event_type'];
+            $affiliateName = trim((string)($row['affiliate_name'] ?? '')) ?: 'Afiliado(a)';
+            $panelUrl = 'https://alllogiconline.com.br/painel-afiliado/';
+            $formatBrDate = static function (?string $iso): string {
+                if (!$iso) return '';
+                try {
+                    return (new DateTimeImmutable($iso))->setTimezone(new DateTimeZone('America/Sao_Paulo'))->format('d/m/Y \à\s H:i');
+                } catch (Throwable $e) {
+                    return (string)$iso;
+                }
+            };
+            $reviewDueBr = $formatBrDate((string)($row['review_due_at'] ?? ''));
+            $protectedUntilBr = $formatBrDate((string)($row['protected_until'] ?? ''));
+            $buildEmail = static function (string $intro) use ($affiliateName, $panelUrl): string {
+                return implode("\n", [
+                    'Olá, ' . $affiliateName . '!',
+                    '',
+                    $intro,
+                    '',
+                    'Acompanhe a situação pelo Painel do Afiliado: ' . $panelUrl,
+                    '',
+                    'Em caso de dúvidas, entre em contato com contato@alllogiconline.com.br.',
+                    '',
+                    'https://alllogiconline.com.br',
+                    '(11) 96638-1915',
+                    'AllLogic Online — Programa de Afiliados',
+                ]);
+            };
             $messages = [
-                'submitted' => ['Indicacao recebida - AllLogic Partners',
-                    "Recebemos sua indicacao. Protocolo: {$protocol}. Prazo estimado para resposta: {$row['review_due_at']}. Acompanhe a situacao pelo painel do afiliado."],
-                'accepted' => ['Indicacao aprovada - AllLogic Partners',
-                    "Sua indicacao {$protocol} foi aprovada. A protecao permanece ate {$row['protected_until']}. Acompanhe a evolucao pelo painel."],
-                'rejected' => ['Atualizacao da indicacao - AllLogic Partners',
-                    "A indicacao {$protocol} foi analisada e nao foi aprovada conforme os criterios do programa. Consulte o painel para ver a situacao atual. Motivos internos e dados de CRM nao sao enviados por e-mail."],
-                'expired' => ['Protecao encerrada - AllLogic Partners',
-                    "O periodo de protecao da indicacao {$protocol} foi encerrado. Consulte o painel para acompanhar o historico."],
-                'converted' => ['Conversao confirmada - AllLogic Partners',
-                    "A conversao da indicacao {$protocol} foi confirmada. Consulte o painel para acompanhar o historico e os efeitos financeiros aplicaveis."],
+                'submitted' => [
+                    'Indicação recebida — Programa de Afiliados AllLogic Partners',
+                    $buildEmail("Recebemos a sua indicação comercial.\nProtocolo: {$protocol}\nPrazo estimado para resposta: {$reviewDueBr}"),
+                ],
+                'accepted' => [
+                    'Indicação aprovada — Programa de Afiliados AllLogic Partners',
+                    $buildEmail("Sua indicação {$protocol} foi aprovada e está protegida até {$protectedUntilBr}."),
+                ],
+                'rejected' => [
+                    'Atualização da indicação — Programa de Afiliados AllLogic Partners',
+                    $buildEmail("A indicação {$protocol} foi analisada e não pôde ser aprovada conforme os critérios do programa. Consulte o painel para ver a situação atual."),
+                ],
+                'expired' => [
+                    'Proteção encerrada — Programa de Afiliados AllLogic Partners',
+                    $buildEmail("O período de proteção da indicação {$protocol} foi encerrado."),
+                ],
+                'converted' => [
+                    'Conversão confirmada — Programa de Afiliados AllLogic Partners',
+                    $buildEmail("A conversão da indicação {$protocol} foi confirmada e já pode ser acompanhada no histórico do painel."),
+                ],
             ];
-            [$subject, $body] = $messages[$event] ?? ['Atualizacao AllLogic Partners', "Ha uma atualizacao para a indicacao {$protocol}. Consulte o painel."];
-            $headers = "From: contato@alllogiconline.com.br\r\n"
+            [$subject, $body] = $messages[$event] ?? [
+                'Atualização — Programa de Afiliados AllLogic Partners',
+                $buildEmail("Há uma atualização para a indicação {$protocol}."),
+            ];
+            $headers = "From: AllLogic Online <contato@alllogiconline.com.br>\r\n"
                 . "Reply-To: contato@alllogiconline.com.br\r\n"
                 . "MIME-Version: 1.0\r\n"
-                . "Content-Type: text/plain; charset=UTF-8";
+                . "Content-Type: text/plain; charset=UTF-8\r\n"
+                . "X-Auto-Response-Suppress: All";
             $sent = false;
             try {
                 $sent = (bool)$sender((string)$row['email'], $subject, $body, $headers);
@@ -353,26 +481,48 @@ function ap_lead_submission(PDO $pdo, int $affiliateId, array $body): array {
     $document = preg_replace('/\D+/', '', (string)($body['document'] ?? $body['cnpj'] ?? ''));
     $cnpj = $personType === 'pj' ? $document : '';
     $website = strtolower(trim((string)($body['website'] ?? '')));
-    $professionalProfile = strtolower(trim((string)($body['professionalProfile'] ?? '')));
+    $professionalProfile = trim((string)($body['businessSector'] ?? $body['professionalProfile'] ?? ''));
     $contact = trim((string)($body['contactName'] ?? ''));
     $email = strtolower(trim((string)($body['email'] ?? '')));
     $phone = ap_lead_normalize_phone((string)($body['phone'] ?? ''));
     $interest = trim((string)($body['productInterest'] ?? ''));
     $lawfulBasis = ($body['lawfulBasisConfirmed'] ?? false) === true;
 
-    $validPersonType = in_array($personType, ['pf', 'pj'], true);
-    $validDocument = $document !== '' &&
-        (($personType === 'pj' && ap_lead_valid_cnpj($document)) ||
-        ($personType === 'pf' && ap_lead_valid_cpf($document)));
-    $validBusinessIdentity = $personType === 'pf' || $cnpj !== '';
-    if (!$validPersonType || $company === '' || strlen($company) > 180 || $contact === '' || strlen($contact) > 140 ||
-        !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 190 ||
-        strlen($phone) < 10 || strlen($phone) > 13 ||
-        $interest === '' || strlen($interest) > 500 || !$validBusinessIdentity || !$validDocument ||
-        ($website && (strlen($website) > 255 || !preg_match('/^(?:https?:\/\/)?[a-z0-9][a-z0-9.-]*\.[a-z]{2,}(?:\/[^\s]*)?$/i', $website))) ||
-        ($professionalProfile && (strlen($professionalProfile) > 255 || !preg_match('/^https?:\/\//i', $professionalProfile))) ||
-        !$lawfulBasis) {
-        throw new InvalidArgumentException('Informe nome e CPF/CNPJ válido obrigatório, site quando disponível, perfil profissional para PF quando disponível, contato profissional, e-mail, telefone, interesse e confirme a base legítima para compartilhar os dados.');
+    if (!in_array($personType, ['pf', 'pj'], true)) {
+        throw new InvalidArgumentException('Tipo de indicado inválido.');
+    }
+    if ($company === '' || strlen($company) > 180) {
+        throw new InvalidArgumentException($personType === 'pf' ? 'Informe o nome completo.' : 'Informe a razão social / nome comercial.');
+    }
+    if ($personType === 'pf' && !ap_lead_valid_cpf($document)) {
+        throw new InvalidArgumentException('O CPF informado é inválido. Confira os dígitos e tente novamente.');
+    }
+    if ($personType === 'pj' && !ap_lead_valid_cnpj($document)) {
+        throw new InvalidArgumentException('O CNPJ informado é inválido. Confira os dígitos e tente novamente.');
+    }
+    if ($professionalProfile === '' || strlen($professionalProfile) > 255) {
+        throw new InvalidArgumentException('Informe o ramo de atividade.');
+    }
+    if ($website && (strlen($website) > 255 || !preg_match('/^(?:https?:\/\/)?[a-z0-9][a-z0-9.-]*\.[a-z]{2,}(?:\/[^\s]*)?$/i', $website))) {
+        throw new InvalidArgumentException('Informe uma URL válida para o site (ex.: https://empresa.com.br).');
+    }
+    if ($personType === 'pj' && ($contact === '' || strlen($contact) > 140)) {
+        throw new InvalidArgumentException('Informe o nome do contato.');
+    }
+    if ($contact === '' || strlen($contact) > 140) {
+        throw new InvalidArgumentException('Informe o nome.');
+    }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 190) {
+        throw new InvalidArgumentException('Informe um e-mail válido.');
+    }
+    if (strlen($phone) < 10 || strlen($phone) > 13) {
+        throw new InvalidArgumentException('Informe um telefone válido com DDD.');
+    }
+    if ($interest === '' || strlen($interest) > 500) {
+        throw new InvalidArgumentException('Informe o produto ou solução de interesse.');
+    }
+    if (!$lawfulBasis) {
+        throw new InvalidArgumentException('Confirme a base legítima para compartilhar os dados.');
     }
 
     $duplicate = $pdo->prepare("SELECT protocol FROM affiliate_manual_leads
@@ -507,7 +657,8 @@ function ap_lead_review(PDO $pdo, string $protocol, string $decision, string $no
         ap_lead_notification_enqueue($pdo, (int)$lead['id'], (int)$lead['affiliate_id'],
             $status === 'accepted' ? 'accepted' : 'rejected', $nowText);
         $pdo->commit();
-        return ['protocol' => $protocol, 'status' => $status, 'attributionOutcome' => $outcome, 'protectedUntil' => $protectedUntil];
+        $hubSync = $status === 'accepted' ? ap_lead_sync_to_hub($pdo, (int)$lead['id']) : null;
+        return ['protocol' => $protocol, 'status' => $status, 'attributionOutcome' => $outcome, 'protectedUntil' => $protectedUntil, 'hubSync' => $hubSync];
     } catch (Throwable $error) {
         if ($pdo->inTransaction()) $pdo->rollBack();
         throw $error;

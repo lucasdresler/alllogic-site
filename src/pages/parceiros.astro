@@ -1,0 +1,392 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Section from "../components/layout/Section.astro";
+import Container from "../components/layout/Container.astro";
+import "../components/affiliates/affiliates-commission-section.css";
+import "../components/affiliates/affiliates-register-section.css";
+
+const partnerSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Parceiros & Agências White Label — AllLogic Online",
+    serviceType: "Programa de Revenda White Label SaaS",
+    description:
+      "Revenda os 6 produtos da Família Agillex com a sua própria marca, logotipo, cor e Painel SaaS & MRR exclusivo, com descontos de 22% a 30% sobre a tabela oficial.",
+    provider: {
+      "@type": "Organization",
+      name: "AllLogic Online",
+      url: "https://alllogiconline.com.br",
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: "https://alllogiconline.com.br" },
+      { "@type": "ListItem", position: 2, name: "Parceiros White Label", item: "https://alllogiconline.com.br/parceiros/" },
+    ],
+  },
+];
+
+const productsExample = [
+  { name: "Agillex Agenda Starter", official: "R$ 49,90", tier1: "R$ 38,92", tier2: "R$ 34,93" },
+  { name: "Agillex Agenda Pro", official: "R$ 99,90", tier1: "R$ 77,92", tier2: "R$ 69,93" },
+  { name: "Agillex Atende Starter", official: "R$ 99,90", tier1: "R$ 77,92", tier2: "R$ 69,93" },
+  { name: "Agillex Atende Pro", official: "R$ 179,90", tier1: "R$ 140,32", tier2: "R$ 125,93" },
+  { name: "Agillex Hub Pro (Combo)", official: "R$ 249,90", tier1: "R$ 194,92", tier2: "R$ 174,93" },
+];
+
+const ufs = [
+  "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS",
+  "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC",
+  "SP", "SE", "TO",
+];
+---
+
+<MainLayout
+  title="Parceiros & Agências White Label | AllLogic Online"
+  description="Revenda os 6 produtos da Família Agillex com a sua marca e Painel SaaS & MRR exclusivo, com 22% a 30% de desconto no atacado."
+  schema={partnerSchema}
+>
+  <Section spacing="lg">
+    <Container>
+      <div style="max-width: 860px; margin: 0 auto; text-align: center; padding-top: 24px;" data-scroll-reveal="fade">
+        <span style="display: inline-block; padding: 6px 14px; border-radius: 99px; background: rgba(37, 99, 235, 0.12); color: #2563EB; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 16px;">
+          Programa para Agências &amp; Revendedores White Label
+        </span>
+        <h1 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.15; margin-bottom: 18px; color: #0F172A;">
+          Sua própria plataforma SaaS com a sua marca, sem desenvolver do zero.
+        </h1>
+        <p style="font-size: 1.08rem; line-height: 1.65; color: #475569; margin-bottom: 28px;">
+          Com o programa <strong>Parceiros White Label AllLogic</strong>, agências, consultorias e integradores disponibilizam os 6 produtos da Família Agillex com <strong>marca própria</strong>, gerenciam toda a carteira no <strong>Painel SaaS &amp; MRR</strong> e operam com descontos progressivos de <strong>22% a 30%</strong> sobre a tabela oficial.
+        </p>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <a href="#aplicacao-parceiro" style="padding: 13px 24px; border-radius: 10px; background: #2563EB; color: #fff; font-weight: 700; text-decoration: none;">
+            Quero ser Parceiro White Label
+          </a>
+          <a href="/afiliados/" style="padding: 13px 24px; border-radius: 10px; background: #F1F5F9; color: #0F172A; font-weight: 600; text-decoration: none; border: 1px solid #CBD5E1;">
+            Prefiro apenas indicar (Afiliados)
+          </a>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <Section spacing="md">
+    <Container>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 40px;">
+        <div class="card-interactive" data-scroll-reveal="left" style="padding: 24px; border-radius: 16px; background: #F8FAFC; border: 1px solid #E2E8F0;">
+          <div style="font-size: 0.78rem; font-weight: 700; color: #64748B; text-transform: uppercase; margin-bottom: 8px;">Modelo Afiliado</div>
+          <h2 style="font-size: 1.25rem; font-weight: 700; color: #0F172A; margin-bottom: 10px;">AllLogic Partners (Indicação)</h2>
+          <ul style="color: #475569; font-size: 0.92rem; line-height: 1.7; padding-left: 18px; margin: 0;">
+            <li><strong>15% recorrente</strong> em SaaS Família Agillex</li>
+            <li>Você apenas indica via link personalizado</li>
+            <li>A AllLogic fatura, cobra e presta todo o suporte</li>
+            <li>Marca exibida ao cliente: Agillex / AllLogic Online</li>
+          </ul>
+        </div>
+
+        <div class="card-interactive" data-scroll-reveal="right" style="padding: 24px; border-radius: 16px; background: #EFF6FF; border: 2px solid #2563EB;">
+          <div style="font-size: 0.78rem; font-weight: 700; color: #2563EB; text-transform: uppercase; margin-bottom: 8px;">Modelo Revenda / Agência</div>
+          <h2 style="font-size: 1.25rem; font-weight: 700; color: #0F172A; margin-bottom: 10px;">Parceiro White Label</h2>
+          <ul style="color: #1E293B; font-size: 0.92rem; line-height: 1.7; padding-left: 18px; margin: 0;">
+            <li><strong>22% de desconto</strong> (1 a 9 clientes ativos)</li>
+            <li><strong>30% de desconto</strong> (10+ clientes ativos)</li>
+            <li><strong>Painel SaaS &amp; MRR</strong> exclusivo para sua carteira</li>
+            <li><strong>Marca própria</strong> (nome, logo, cor e CNAME) + você define seu preço final</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="partner-discount-card" data-scroll-reveal="up" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 28px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);">
+        <h2 style="font-size: 1.4rem; font-weight: 800; color: #0F172A; margin-bottom: 6px;">
+          Tabela de Descontos Progressivos no Atacado
+        </h2>
+        <p style="color: #475569; font-size: 0.94rem; margin-bottom: 20px;">
+          Quanto maior a sua carteira ativa, menor o custo por sub-conta. Você pode revender pelo preço oficial ou agregar sua consultoria/implantação.
+        </p>
+
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem;">
+            <thead>
+              <tr style="background: #F8FAFC; border-bottom: 2px solid #E2E8F0; color: #475569; font-size: 0.8rem; text-transform: uppercase;">
+                <th style="padding: 12px 14px;">Produto / Plano</th>
+                <th style="padding: 12px 14px;">Tabela Oficial</th>
+                <th style="padding: 12px 14px; color: #2563EB;">1 a 9 clientes (22% OFF)</th>
+                <th style="padding: 12px 14px; color: #059669;">10+ clientes (30% OFF)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                productsExample.map((item) => (
+                  <tr style="border-bottom: 1px solid #E2E8F0;">
+                    <td style="padding: 12px 14px; font-weight: 600; color: #0F172A;">{item.name}</td>
+                    <td style="padding: 12px 14px; color: #64748B;">{item.official}/mês</td>
+                    <td style="padding: 12px 14px; font-weight: 700; color: #2563EB;">{item.tier1}/mês</td>
+                    <td style="padding: 12px 14px; font-weight: 700; color: #059669;">{item.tier2}/mês</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <Section id="aplicacao-parceiro" background="surface" spacing="lg">
+    <Container>
+      <div class="affiliates-section-header" data-scroll-reveal="fade">
+        <p class="affiliates-eyebrow">Adesão Empresarial (PJ)</p>
+        <h2>Solicitar Habilitação de Parceiro White Label</h2>
+        <p class="affiliates-section-desc">
+          Preencha os dados cadastrais da sua empresa para liberarmos seu acesso ao <strong>Painel SaaS &amp; MRR</strong> e às configurações de marca própria.
+        </p>
+      </div>
+
+      <div class="affiliates-register" data-scroll-reveal="up">
+        <div class="affiliates-register-card">
+          <form id="partner-apply-form" class="affiliates-register-form">
+          <!-- 1. Dados da Empresa (PJ) -->
+          <div class="affiliates-form-block">
+            <h3 class="affiliates-form-section-title">Dados da Empresa (PJ)</h3>
+            <div class="affiliates-form-row">
+              <div class="affiliates-form-group">
+                <label for="partner-pj-name" class="affiliates-form-label">Razão Social *</label>
+                <input type="text" id="partner-pj-name" class="affiliates-form-input" placeholder="Ex: Silva Consultoria Digital Ltda" required />
+              </div>
+              <div class="affiliates-form-group">
+                <label for="partner-pj-trade" class="affiliates-form-label">Nome Fantasia</label>
+                <input type="text" id="partner-pj-trade" class="affiliates-form-input" placeholder="Ex: Silva Digital" />
+              </div>
+            </div>
+
+            <div class="affiliates-form-row">
+              <div class="affiliates-form-group">
+                <label for="partner-pj-cnpj" class="affiliates-form-label">CNPJ *</label>
+                <input type="text" id="partner-pj-cnpj" class="affiliates-form-input" placeholder="00.000.000/0000-00" maxlength="18" inputmode="numeric" required />
+              </div>
+              <div class="affiliates-form-group">
+                <label for="partner-pj-regime" class="affiliates-form-label">Regime Tributário *</label>
+                <select id="partner-pj-regime" class="affiliates-form-select" required>
+                  <option value="">Selecione...</option>
+                  <option value="MEI">MEI</option>
+                  <option value="Simples Nacional">Simples Nacional</option>
+                  <option value="Lucro Presumido">Lucro Presumido</option>
+                  <option value="Lucro Real">Lucro Real</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="affiliates-form-row">
+              <div class="affiliates-form-group">
+                <label for="partner-pj-im" class="affiliates-form-label">Inscrição Municipal (CCM)</label>
+                <input type="text" id="partner-pj-im" class="affiliates-form-input" placeholder="Opcional ou Isento" maxlength="60" />
+              </div>
+              <div class="affiliates-form-group">
+                <label for="partner-pj-rep-name" class="affiliates-form-label">Nome do Responsável *</label>
+                <input type="text" id="partner-pj-rep-name" class="affiliates-form-input" placeholder="Nome completo do sócio/responsável" required />
+              </div>
+            </div>
+
+            <div class="affiliates-form-group">
+              <label for="partner-pj-rep-cpf" class="affiliates-form-label">CPF do Responsável *</label>
+              <input type="text" id="partner-pj-rep-cpf" class="affiliates-form-input" placeholder="000.000.000-00" maxlength="14" inputmode="numeric" required />
+            </div>
+          </div>
+
+          <!-- 2. Contato e Operação White Label -->
+          <div class="affiliates-form-block">
+            <h3 class="affiliates-form-section-title">Contato e Operação White Label</h3>
+            <div class="affiliates-form-row">
+              <div class="affiliates-form-group">
+                <label for="partner-email" class="affiliates-form-label">E-mail Corporativo *</label>
+                <input type="email" id="partner-email" class="affiliates-form-input" placeholder="contato@suaagencia.com.br" required />
+              </div>
+              <div class="affiliates-form-group">
+                <label for="partner-phone" class="affiliates-form-label">WhatsApp de Contato *</label>
+                <input type="tel" id="partner-phone" class="affiliates-form-input" placeholder="(11) 99999-9999" maxlength="15" required />
+              </div>
+            </div>
+
+            <div class="affiliates-form-row">
+              <div class="affiliates-form-group">
+                <label for="partner-model" class="affiliates-form-label">Modelo de Atuação *</label>
+                <select id="partner-model" class="affiliates-form-select" required>
+                  <option value="">Selecione...</option>
+                  <option value="Agência de Marketing / Tráfego">Agência de Marketing / Tráfego</option>
+                  <option value="Software House / TI">Software House / TI</option>
+                  <option value="Consultoria Empresarial">Consultoria Empresarial</option>
+                  <option value="Integrador de Automação / IA">Integrador de Automação / IA</option>
+                  <option value="Outro">Outro</option>
+                </select>
+              </div>
+              <div class="affiliates-form-group">
+                <label for="partner-clients" class="affiliates-form-label">Carteira Estimada *</label>
+                <select id="partner-clients" class="affiliates-form-select" required>
+                  <option value="1 a 9 clientes (22% OFF)">1 a 9 clientes (22% OFF)</option>
+                  <option value="10+ clientes (30% OFF)">10+ clientes (30% OFF)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="affiliates-form-row">
+              <div class="affiliates-form-group">
+                <label for="partner-website" class="affiliates-form-label">Site da Empresa (opcional)</label>
+                <input type="url" id="partner-website" class="affiliates-form-input" placeholder="https://suaagencia.com.br" />
+              </div>
+              <div class="affiliates-form-group">
+                <label for="partner-domain" class="affiliates-form-label">Domínio Desejado para o Painel (opcional)</label>
+                <input type="text" id="partner-domain" class="affiliates-form-input" placeholder="Ex: app.suaagencia.com.br" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Endereço Comercial -->
+          <div class="affiliates-form-block">
+            <h3 class="affiliates-form-section-title">Endereço Comercial</h3>
+            <div class="affiliates-form-row affiliates-form-row--cep">
+              <div class="affiliates-form-group">
+                <label for="partner-zip" class="affiliates-form-label">CEP *</label>
+                <input type="text" id="partner-zip" class="affiliates-form-input" placeholder="00000-000" maxlength="9" inputmode="numeric" required />
+              </div>
+              <div class="affiliates-form-group">
+                <label for="partner-street" class="affiliates-form-label">Logradouro *</label>
+                <input type="text" id="partner-street" class="affiliates-form-input" placeholder="Rua, Avenida, Alameda..." required />
+              </div>
+            </div>
+
+            <div class="affiliates-form-row">
+              <div class="affiliates-form-group">
+                <label for="partner-number" class="affiliates-form-label">Número *</label>
+                <input type="text" id="partner-number" class="affiliates-form-input" placeholder="Ex: 123 ou S/N" maxlength="30" required />
+              </div>
+              <div class="affiliates-form-group">
+                <label for="partner-complement" class="affiliates-form-label">Complemento</label>
+                <input type="text" id="partner-complement" class="affiliates-form-input" placeholder="Sala, Conjunto, Bloco..." maxlength="100" />
+              </div>
+            </div>
+
+            <div class="affiliates-form-row affiliates-form-row--3">
+              <div class="affiliates-form-group">
+                <label for="partner-neighborhood" class="affiliates-form-label">Bairro *</label>
+                <input type="text" id="partner-neighborhood" class="affiliates-form-input" placeholder="Bairro" required />
+              </div>
+              <div class="affiliates-form-group">
+                <label for="partner-city" class="affiliates-form-label">Cidade *</label>
+                <input type="text" id="partner-city" class="affiliates-form-input" placeholder="Cidade" required />
+              </div>
+              <div class="affiliates-form-group">
+                <label for="partner-state" class="affiliates-form-label">UF *</label>
+                <select id="partner-state" class="affiliates-form-select" required>
+                  <option value="">UF</option>
+                  {ufs.map((uf) => <option value={uf}>{uf}</option>)}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="affiliates-register-btn">
+            <span>Enviar Solicitação de Parceria White Label</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </form>
+        </div>
+      </div>
+    </Container>
+  </Section>
+</MainLayout>
+
+<style>
+  .partner-discount-card {
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+    transform-origin: center center;
+  }
+
+  @media (hover: hover) {
+    .partner-discount-card:hover {
+      transform: scale(1.3);
+      position: relative;
+      z-index: 20;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16) !important;
+    }
+  }
+</style>
+
+<script>
+  const onlyDigits = (v: string) => v.replace(/\D/g, "");
+  const maskCpf = (v: string) =>
+    onlyDigits(v).slice(0, 11).replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+  const maskCnpj = (v: string) =>
+    onlyDigits(v).slice(0, 14).replace(/^(\d{2})(\d)/, "$1.$2").replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3").replace(/\.(\d{3})(\d)/, ".$1/$2").replace(/(\d{4})(\d)/, "$1-$2");
+  const maskPhone = (v: string) => {
+    const d = onlyDigits(v).slice(0, 11);
+    if (d.length <= 2) return d;
+    if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+    if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+    return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+  };
+  const maskCep = (v: string) => onlyDigits(v).slice(0, 8).replace(/^(\d{5})(\d)/, "$1-$2");
+
+  const cnpjEl = document.getElementById("partner-pj-cnpj") as HTMLInputElement | null;
+  const cpfEl = document.getElementById("partner-pj-rep-cpf") as HTMLInputElement | null;
+  const phoneEl = document.getElementById("partner-phone") as HTMLInputElement | null;
+  const zipEl = document.getElementById("partner-zip") as HTMLInputElement | null;
+
+  cnpjEl?.addEventListener("input", () => { cnpjEl.value = maskCnpj(cnpjEl.value); });
+  cpfEl?.addEventListener("input", () => { cpfEl.value = maskCpf(cpfEl.value); });
+  phoneEl?.addEventListener("input", () => { phoneEl.value = maskPhone(phoneEl.value); });
+  zipEl?.addEventListener("input", async () => {
+    zipEl.value = maskCep(zipEl.value);
+    const digits = onlyDigits(zipEl.value);
+    if (digits.length === 8) {
+      try {
+        const res = await fetch(`https://viacep.com.br/ws/${digits}/json/`);
+        const data = await res.json();
+        if (!data.erro) {
+          const setIfEmpty = (id: string, val?: string) => {
+            const el = document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null;
+            if (el && val && !el.value) el.value = val;
+          };
+          setIfEmpty("partner-street", data.logradouro);
+          setIfEmpty("partner-neighborhood", data.bairro);
+          setIfEmpty("partner-city", data.localidade);
+          setIfEmpty("partner-state", data.uf);
+        }
+      } catch {
+        // Preenchimento manual permanece disponível
+      }
+    }
+  });
+
+  const form = document.getElementById("partner-apply-form") as HTMLFormElement | null;
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null)?.value.trim() || "";
+      const msg = [
+        "Olá! Solicito habilitação como Parceiro White Label da AllLogic Online.",
+        "",
+        `Razão Social: ${val("partner-pj-name")}`,
+        val("partner-pj-trade") ? `Nome Fantasia: ${val("partner-pj-trade")}` : "",
+        `CNPJ: ${val("partner-pj-cnpj")}`,
+        `Regime Tributário: ${val("partner-pj-regime")}`,
+        val("partner-pj-im") ? `Inscrição Municipal: ${val("partner-pj-im")}` : "",
+        `Responsável: ${val("partner-pj-rep-name")} (CPF: ${val("partner-pj-rep-cpf")})`,
+        `E-mail: ${val("partner-email")}`,
+        `WhatsApp: ${val("partner-phone")}`,
+        `Modelo de Atuação: ${val("partner-model")}`,
+        `Carteira Estimada: ${val("partner-clients")}`,
+        val("partner-website") ? `Site: ${val("partner-website")}` : "",
+        val("partner-domain") ? `Domínio Painel: ${val("partner-domain")}` : "",
+        `Endereço: ${val("partner-street")}, ${val("partner-number")}${val("partner-complement") ? ` - ${val("partner-complement")}` : ""} - ${val("partner-neighborhood")}, ${val("partner-city")}/${val("partner-state")} (CEP ${val("partner-zip")})`,
+      ]
+        .filter(Boolean)
+        .join("\n");
+      window.open(`https://wa.me/5511966381915?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    });
+  }
+</script>

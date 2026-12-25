@@ -44,8 +44,9 @@ async function run({ search = '', cookie = '', anchors = [] } = {}) {
 {
   const hub = new FakeElement('https://hub.agillex.com.br/checkout?modulo=agenda');
   const hosting = new FakeElement('https://hub.alllogiconline.com.br/checkout?modulo=hospedagem');
+  const agillexSite = new FakeElement('https://agillex.com.br/#planos');
   const unrelated = new FakeElement('https://example.com/checkout');
-  const state = await run({ search: '?ref=AL-A1B2C3D4', anchors: [hub, hosting, unrelated] });
+  const state = await run({ search: '?ref=AL-A1B2C3D4', anchors: [hub, hosting, agillexSite, unrelated] });
   assert.match(state.cookie(), /alllogic_partner_ref_client=AL-A1B2C3D4/);
   assert.match(state.cookie(), /alllogic_partner_ref_client_clicked_at=2026-12-17T20%3A00%3A00-03%3A00/);
   assert.match(state.cookie(), /alllogic_partner_ref_client_click_proof=/);
@@ -55,6 +56,8 @@ async function run({ search = '', cookie = '', anchors = [] } = {}) {
   assert.equal(new URL(hub.href).searchParams.get('ref_at'), '2026-12-17T20:00:00-03:00');
   assert.equal(new URL(hub.href).searchParams.get('ref_proof'), 'a'.repeat(64));
   assert.equal(new URL(hosting.href).searchParams.get('ref'), 'AL-A1B2C3D4');
+  assert.equal(new URL(agillexSite.href).searchParams.get('ref'), 'AL-A1B2C3D4');
+  assert.equal(new URL(agillexSite.href).searchParams.get('ref_proof'), 'a'.repeat(64));
   assert.equal(new URL(unrelated.href).searchParams.has('ref'), false);
   const dynamic = new FakeElement('https://hub.agillex.com.br/checkout?modulo=combo');
   state.listeners.click.callback({ target: dynamic });

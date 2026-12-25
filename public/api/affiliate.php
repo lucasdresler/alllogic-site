@@ -20,16 +20,88 @@ try {
 
     if ($action === 'register') {
         ap_require_csrf();
+        $personType = (string)($body['personType'] ?? 'pf');
         $name = trim((string)($body['name'] ?? ''));
         $email = strtolower(trim((string)($body['email'] ?? '')));
         $phone = preg_replace('/\D+/', '', (string)($body['phone'] ?? ''));
-        $personType = (string)($body['personType'] ?? 'pf');
+        $documentNumber = preg_replace('/\D+/', '', (string)($body['documentNumber'] ?? ''));
+        $birthDate = trim((string)($body['birthDate'] ?? ''));
+        $pisNit = preg_replace('/\D+/', '', (string)($body['pisNit'] ?? ''));
+        $tradeName = trim((string)($body['tradeName'] ?? ''));
+        $taxRegime = trim((string)($body['taxRegime'] ?? ''));
+        $municipalRegistration = trim((string)($body['municipalRegistration'] ?? ''));
+        $legalRepName = trim((string)($body['legalRepName'] ?? ''));
+        $legalRepCpf = preg_replace('/\D+/', '', (string)($body['legalRepCpf'] ?? ''));
+        $promotionChannel = trim((string)($body['promotionChannel'] ?? ''));
+        $websiteUrl = trim((string)($body['websiteUrl'] ?? ''));
+        $addressZip = preg_replace('/\D+/', '', (string)($body['addressZip'] ?? ''));
+        $addressStreet = trim((string)($body['addressStreet'] ?? ''));
+        $addressNumber = trim((string)($body['addressNumber'] ?? ''));
+        $addressComplement = trim((string)($body['addressComplement'] ?? ''));
+        $addressNeighborhood = trim((string)($body['addressNeighborhood'] ?? ''));
+        $addressCity = trim((string)($body['addressCity'] ?? ''));
+        $addressState = strtoupper(trim((string)($body['addressState'] ?? '')));
         $terms = ($body['termsAccepted'] ?? false) === true;
 
-        if ($name === '' || strlen($name) > 180 || !filter_var($email, FILTER_VALIDATE_EMAIL) ||
-            strlen($email) > 190 || strlen($phone) < 10 || strlen($phone) > 13 ||
-            !in_array($personType, ['pf', 'pj'], true) || !$terms) {
-            ap_json(['ok' => false, 'error' => 'Confira os dados obrigatórios e aceite os termos do programa.'], 422);
+        $allowedChannels = ['consultoria', 'site_blog', 'redes_sociais', 'trafego_pago', 'outro'];
+        $allowedTaxRegimes = ['mei', 'simples_nacional', 'lucro_presumido', 'lucro_real'];
+        $allowedStates = ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
+
+        if (!in_array($personType, ['pf', 'pj'], true) ||
+            $name === '' || strlen($name) > 180 ||
+            !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 190 ||
+            strlen($phone) < 10 || strlen($phone) > 13 ||
+            !in_array($promotionChannel, $allowedChannels, true) ||
+            strlen($websiteUrl) > 255 ||
+            strlen($addressZip) !== 8 ||
+            $addressStreet === '' || strlen($addressStreet) > 180 ||
+            $addressNumber === '' || strlen($addressNumber) > 30 ||
+            strlen($addressComplement) > 100 ||
+            $addressNeighborhood === '' || strlen($addressNeighborhood) > 120 ||
+            $addressCity === '' || strlen($addressCity) > 120 ||
+            !in_array($addressState, $allowedStates, true) ||
+            !$terms) {
+            ap_json(['ok' => false, 'error' => 'Confira todos os campos obrigatórios de contato, divulgação, endereço e aceite os termos.'], 422);
+        }
+
+        if ($websiteUrl !== '' && !preg_match('/^https?:\/\/.+/i', $websiteUrl)) {
+            ap_json(['ok' => false, 'error' => 'Informe uma URL válida iniciada por http:// ou https:// para o site/perfil.'], 422);
+        }
+
+        if ($personType === 'pf') {
+            if (!ap_lead_valid_cpf($documentNumber)) {
+                ap_json(['ok' => false, 'error' => 'Informe um CPF válido.'], 422);
+            }
+            if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $birthDate)) {
+                ap_json(['ok' => false, 'error' => 'Informe uma data de nascimento válida.'], 422);
+            }
+            $birthDt = DateTimeImmutable::createFromFormat('!Y-m-d', $birthDate);
+            if (!$birthDt || $birthDt->format('Y-m-d') !== $birthDate || $birthDt > (new DateTimeImmutable('today'))->modify('-18 years')) {
+                ap_json(['ok' => false, 'error' => 'É necessário ter pelo menos 18 anos completos para se cadastrar.'], 422);
+            }
+            if ($pisNit !== '' && strlen($pisNit) !== 11) {
+                ap_json(['ok' => false, 'error' => 'PIS/NIT/NIS deve conter 11 dígitos quando informado.'], 422);
+            }
+            $tradeName = '';
+            $taxRegime = '';
+            $municipalRegistration = '';
+            $legalRepName = '';
+            $legalRepCpf = '';
+        } else {
+            if (!ap_lead_valid_cnpj($documentNumber)) {
+                ap_json(['ok' => false, 'error' => 'Informe um CNPJ válido.'], 422);
+            }
+            if (!in_array($taxRegime, $allowedTaxRegimes, true)) {
+                ap_json(['ok' => false, 'error' => 'Selecione o regime tributário da empresa.'], 422);
+            }
+            if (strlen($tradeName) > 180 || strlen($municipalRegistration) > 60) {
+                ap_json(['ok' => false, 'error' => 'Nome fantasia ou inscrição municipal excede o limite permitido.'], 422);
+            }
+            if ($legalRepName === '' || strlen($legalRepName) > 180 || !ap_lead_valid_cpf($legalRepCpf)) {
+                ap_json(['ok' => false, 'error' => 'Informe o nome e um CPF válido para o responsável pela empresa.'], 422);
+            }
+            $birthDate = '';
+            $pisNit = '';
         }
 
         $registrationIp = (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
@@ -59,6 +131,10 @@ try {
         $exists->execute([':email' => $email]);
         if ($exists->fetch()) ap_json(['ok' => false, 'error' => 'Este e-mail já possui cadastro. Use a opção de acesso ao painel.'], 409);
 
+        $docExists = $pdo->prepare("SELECT id FROM affiliates WHERE document_number = :doc AND document_number <> '' LIMIT 1");
+        $docExists->execute([':doc' => $documentNumber]);
+        if ($docExists->fetch()) ap_json(['ok' => false, 'error' => 'Este CPF/CNPJ já possui cadastro no programa. Use a opção de acesso ao painel.'], 409);
+
         do {
             $code = 'AL-' . strtoupper(bin2hex(random_bytes(4)));
             $check = $pdo->prepare('SELECT id FROM affiliates WHERE code = :code');
@@ -70,12 +146,24 @@ try {
         $pdo->beginTransaction();
         try {
             $insert = $pdo->prepare("INSERT INTO affiliates
-                (code, name, email, phone, person_type, pix_type, pix_key, password_hash, must_change_password, status, terms_accepted_at, registered_at, updated_at)
-                VALUES (:code, :name, :email, :phone, :person_type, 'cpf', '', :password_hash, 1, 'active', :terms_at, :registered_at, :updated_at)");
+                (code, name, email, phone, person_type, pix_type, pix_key, password_hash, must_change_password, status, terms_accepted_at, registered_at, updated_at,
+                 document_number, birth_date, pis_nit, trade_name, tax_regime, municipal_registration, legal_rep_name, legal_rep_cpf,
+                 promotion_channel, website_url, address_zip, address_street, address_number, address_complement, address_neighborhood, address_city, address_state)
+                VALUES (:code, :name, :email, :phone, :person_type, :pix_type, '', :password_hash, 1, 'active', :terms_at, :registered_at, :updated_at,
+                 :document_number, :birth_date, :pis_nit, :trade_name, :tax_regime, :municipal_registration, :legal_rep_name, :legal_rep_cpf,
+                 :promotion_channel, :website_url, :address_zip, :address_street, :address_number, :address_complement, :address_neighborhood, :address_city, :address_state)");
             $insert->execute([
                 ':code' => $code, ':name' => $name, ':email' => $email, ':phone' => $phone,
-                ':person_type' => $personType, ':password_hash' => password_hash($temporaryPassword, PASSWORD_DEFAULT),
+                ':person_type' => $personType, ':pix_type' => $personType === 'pj' ? 'cnpj' : 'cpf',
+                ':password_hash' => password_hash($temporaryPassword, PASSWORD_DEFAULT),
                 ':terms_at' => $now, ':registered_at' => $now, ':updated_at' => $now,
+                ':document_number' => $documentNumber, ':birth_date' => $birthDate, ':pis_nit' => $pisNit,
+                ':trade_name' => $tradeName, ':tax_regime' => $taxRegime, ':municipal_registration' => $municipalRegistration,
+                ':legal_rep_name' => $legalRepName, ':legal_rep_cpf' => $legalRepCpf,
+                ':promotion_channel' => $promotionChannel, ':website_url' => $websiteUrl,
+                ':address_zip' => $addressZip, ':address_street' => $addressStreet, ':address_number' => $addressNumber,
+                ':address_complement' => $addressComplement, ':address_neighborhood' => $addressNeighborhood,
+                ':address_city' => $addressCity, ':address_state' => $addressState,
             ]);
             $affiliateId = (int)$pdo->lastInsertId();
             $audit = $pdo->prepare('INSERT INTO affiliate_admin_audit (affiliate_id, action, previous_status, new_status, operator, note, created_at) VALUES (:id, :action, :previous, :new, :operator, :note, :created)');
@@ -94,17 +182,17 @@ try {
         $welcomeBody = implode("\n", [
             'Olá, ' . $name . '!',
             '',
-            'Seu cadastro no Programa de Afiliados AllLogic Partners foi concluído e sua conta está ativa.',
-            'Acesse o Painel do Afiliado: ' . $affiliatePanelUrl,
+            'Ficamos muito felizes com seu cadastro no Programa de Afiliados AllLogic Partners. Para concluir e ativar sua conta de afiliado, acesse o Painel do Afiliado: ' . $affiliatePanelUrl,
             '',
             'Login: ' . $email,
             'Senha provisória: ' . $temporaryPassword,
             '',
             'No primeiro acesso, será obrigatório cadastrar uma nova senha. Até concluir essa etapa, o painel e seu código/link de divulgação permanecerão bloqueados.',
-            'Depois de alterar a senha, seu código de afiliado e o link exclusivo estarão disponíveis no painel.',
             '',
             'Se não reconhece este cadastro, entre em contato com contato@alllogiconline.com.br.',
             '',
+            'https://alllogiconline.com.br',
+            '(11) 96638-1915',
             'AllLogic Online — Programa de Afiliados',
         ]);
         $welcomeHeaders = "From: AllLogic Online <contato@alllogiconline.com.br>\r\n" .
@@ -112,7 +200,7 @@ try {
             "X-Auto-Response-Suppress: All\r\n";
         $mailSent = false;
         try {
-            $mailSent = mail($email, 'Seu acesso ao AllLogic Partners', $welcomeBody, $welcomeHeaders);
+            $mailSent = mail($email, 'Seu acesso ao Programa de Afiliados AllLogic Partners', $welcomeBody, $welcomeHeaders);
         } catch (Throwable $mailError) {
             $mailSent = false;
         }
@@ -366,6 +454,57 @@ try {
         ap_json(['ok' => true, 'leads' => $stmt->fetchAll(), 'csrf' => ap_csrf()]);
     }
 
+    if ($action === 'withdrawal-request') {
+        ap_require_csrf();
+        $affiliate = ap_current($pdo);
+        $affiliateId = (int)$affiliate['id'];
+        $pixKey = trim((string)($affiliate['pix_key'] ?? ''));
+        if ($pixKey === '') {
+            ap_json(['ok' => false, 'error' => 'Cadastre sua chave Pix em "Meus dados de recebimento" antes de solicitar um saque.'], 422);
+        }
+        $openStmt = $pdo->prepare("SELECT id FROM affiliate_withdrawal_requests WHERE affiliate_id = :id AND status = 'requested' LIMIT 1");
+        $openStmt->execute([':id' => $affiliateId]);
+        if ($openStmt->fetch()) {
+            ap_json(['ok' => false, 'error' => 'Você já possui uma solicitação de saque em análise.'], 409);
+        }
+        $totals = ap_partners_commission_dashboard_summary($pdo, $affiliateId);
+        $available = round((float)($totals['pending_commission'] ?? 0), 2);
+        $isClosed = (string)($affiliate['status'] ?? '') === 'closed';
+        $minRequired = $isClosed ? 0.01 : 100.00;
+        if ($available < $minRequired) {
+            ap_json(['ok' => false, 'error' => $isClosed ? 'Não há saldo positivo disponível para saque.' : 'O valor mínimo para solicitar saque é de R$ 100,00 em saldo disponível.'], 422);
+        }
+        $now = date('c');
+        $last4 = strlen($pixKey) > 4 ? substr($pixKey, -4) : $pixKey;
+        $pdo->beginTransaction();
+        try {
+            $ins = $pdo->prepare("INSERT INTO affiliate_withdrawal_requests (affiliate_id, amount, pix_type, pix_key_last4, status, requested_at) VALUES (:id, :amount, :pix_type, :last4, 'requested', :requested_at)");
+            $ins->execute([
+                ':id' => $affiliateId,
+                ':amount' => $available,
+                ':pix_type' => (string)($affiliate['pix_type'] ?? 'cpf'),
+                ':last4' => $last4,
+                ':requested_at' => $now,
+            ]);
+            $requestId = (int)$pdo->lastInsertId();
+            $audit = $pdo->prepare('INSERT INTO affiliate_admin_audit (affiliate_id, action, previous_status, new_status, operator, note, created_at) VALUES (:id, :action, :previous, :new, :operator, :note, :created)');
+            $audit->execute([
+                ':id' => $affiliateId,
+                ':action' => 'withdrawal_requested',
+                ':previous' => (string)$affiliate['status'],
+                ':new' => (string)$affiliate['status'],
+                ':operator' => 'affiliate-self-service',
+                ':note' => 'Solicitação de saque #' . $requestId . ' no valor de R$ ' . number_format($available, 2, ',', '.'),
+                ':created' => $now,
+            ]);
+            $pdo->commit();
+        } catch (Throwable $err) {
+            if ($pdo->inTransaction()) $pdo->rollBack();
+            throw $err;
+        }
+        ap_json(['ok' => true, 'requestId' => $requestId, 'amount' => $available]);
+    }
+
     if ($action === 'dashboard') {
         $affiliate = ap_current($pdo);
         $clicks = $pdo->prepare('SELECT COUNT(*) FROM referral_clicks WHERE affiliate_id = :id');
@@ -394,6 +533,17 @@ try {
             LEFT JOIN affiliate_payout_transfers t ON t.id = pi.transfer_id
             WHERE c.affiliate_id = :id ORDER BY c.paid_at DESC, c.id DESC LIMIT 10");
         $recentCommissions->execute([':id' => $affiliate['id']]);
+        $withdrawalsStmt = $pdo->prepare('SELECT id, amount, pix_type, pix_key_last4, status, transfer_reference, note, requested_at, reviewed_at FROM affiliate_withdrawal_requests WHERE affiliate_id = :id ORDER BY id DESC LIMIT 20');
+        $withdrawalsStmt->execute([':id' => $affiliate['id']]);
+        $withdrawalRequests = $withdrawalsStmt->fetchAll();
+        $hasOpenWithdrawal = false;
+        foreach ($withdrawalRequests as $wr) {
+            if (($wr['status'] ?? '') === 'requested') { $hasOpenWithdrawal = true; break; }
+        }
+        $availableAmount = (float)($totals['pending_commission'] ?? 0);
+        $hasPix = trim((string)($affiliate['pix_key'] ?? '')) !== '';
+        $isClosed = (string)($affiliate['status'] ?? '') === 'closed';
+        $canRequestWithdrawal = $hasPix && !$hasOpenWithdrawal && ($isClosed ? $availableAmount > 0.009 : $availableAmount >= 100.00);
         unset($affiliate['code']);
         ap_json(['ok' => true, 'affiliate' => $affiliate, 'metrics' => [
             'clicks' => (int)$clicks->fetchColumn(),
@@ -406,7 +556,10 @@ try {
             'negativePendingBalance' => (float)($totals['negative_pending_balance'] ?? 0),
             'reversedConversions' => (int)($totals['reversed_conversions'] ?? 0),
         ], 'recentClicks' => $recent->fetchAll(), 'recentCommissions' => $recentCommissions->fetchAll(),
-        'notice' => 'Os valores disponíveis são calculados pelo ledger financeiro. Somente a parcela reservada por chargeback fica retida; o saldo incontroverso permanece elegível ao payout. Estornos e débitos confirmados reduzem o saldo. Saldos negativos de compensação são amortizados por créditos futuros, sem juros e sem expiração. O painel ainda não realiza solicitação ou processamento de saques.']);
+        'withdrawalRequests' => $withdrawalRequests,
+        'canRequestWithdrawal' => $canRequestWithdrawal,
+        'hasOpenWithdrawal' => $hasOpenWithdrawal,
+        'notice' => 'Seu saldo disponível é calculado automaticamente com base nos pagamentos confirmados. Se houver alguma contestação (chargeback), apenas o valor contestado fica retido temporariamente — o restante do saldo continua livre. Estornos ou cancelamentos reduzem o saldo (e, se ficar negativo, é descontado aos poucos das próximas comissões, sem juros). Quando atingir o mínimo de R$ 100,00 (ou no encerramento da conta) e sua chave Pix estiver cadastrada, você já pode solicitar o saque por aqui.']);
     }
 
     ap_json(['ok' => false, 'error' => 'Ação não encontrada.'], 404);

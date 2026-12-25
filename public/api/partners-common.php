@@ -87,6 +87,30 @@ function ap_bootstrap(bool $startSession = true): PDO {
     if (!in_array('must_change_password', $affiliateColumnNames, true)) {
         $pdo->exec('ALTER TABLE affiliates ADD COLUMN must_change_password INTEGER NOT NULL DEFAULT 0');
     }
+    $extraAffiliateColumns = [
+        'document_number' => "TEXT NOT NULL DEFAULT ''",
+        'birth_date' => "TEXT NOT NULL DEFAULT ''",
+        'pis_nit' => "TEXT NOT NULL DEFAULT ''",
+        'trade_name' => "TEXT NOT NULL DEFAULT ''",
+        'tax_regime' => "TEXT NOT NULL DEFAULT ''",
+        'municipal_registration' => "TEXT NOT NULL DEFAULT ''",
+        'legal_rep_name' => "TEXT NOT NULL DEFAULT ''",
+        'legal_rep_cpf' => "TEXT NOT NULL DEFAULT ''",
+        'promotion_channel' => "TEXT NOT NULL DEFAULT ''",
+        'website_url' => "TEXT NOT NULL DEFAULT ''",
+        'address_zip' => "TEXT NOT NULL DEFAULT ''",
+        'address_street' => "TEXT NOT NULL DEFAULT ''",
+        'address_number' => "TEXT NOT NULL DEFAULT ''",
+        'address_complement' => "TEXT NOT NULL DEFAULT ''",
+        'address_neighborhood' => "TEXT NOT NULL DEFAULT ''",
+        'address_city' => "TEXT NOT NULL DEFAULT ''",
+        'address_state' => "TEXT NOT NULL DEFAULT ''",
+    ];
+    foreach ($extraAffiliateColumns as $col => $definition) {
+        if (!in_array($col, $affiliateColumnNames, true)) {
+            $pdo->exec("ALTER TABLE affiliates ADD COLUMN {$col} {$definition}");
+        }
+    }
     $pdo->exec("CREATE TABLE IF NOT EXISTS referral_clicks (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         affiliate_id INTEGER NOT NULL,
@@ -176,6 +200,21 @@ function ap_bootstrap(bool $startSession = true): PDO {
     )");
     $pdo->exec('CREATE INDEX IF NOT EXISTS idx_payout_transfers_batch ON affiliate_payout_transfers(payout_id, paid_at)');
     $pdo->exec('CREATE INDEX IF NOT EXISTS idx_payout_items_commission ON affiliate_payout_items(commission_id, id)');
+    $pdo->exec("CREATE TABLE IF NOT EXISTS affiliate_withdrawal_requests (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        affiliate_id INTEGER NOT NULL,
+        amount NUMERIC NOT NULL CHECK (amount > 0),
+        pix_type TEXT NOT NULL,
+        pix_key_last4 TEXT NOT NULL DEFAULT '',
+        status TEXT NOT NULL DEFAULT 'requested',
+        transfer_reference TEXT NOT NULL DEFAULT '',
+        note TEXT NOT NULL DEFAULT '',
+        requested_at TEXT NOT NULL,
+        reviewed_at TEXT,
+        reviewed_by TEXT NOT NULL DEFAULT '',
+        FOREIGN KEY (affiliate_id) REFERENCES affiliates(id)
+    )");
+    $pdo->exec('CREATE INDEX IF NOT EXISTS idx_withdrawal_requests_affiliate ON affiliate_withdrawal_requests(affiliate_id, requested_at)');
     $pdo->exec("CREATE TRIGGER IF NOT EXISTS trg_payout_transfers_no_update
         BEFORE UPDATE ON affiliate_payout_transfers BEGIN SELECT RAISE(ABORT, 'affiliate_payout_transfers is append-only'); END");
     $pdo->exec("CREATE TRIGGER IF NOT EXISTS trg_payout_transfers_no_delete

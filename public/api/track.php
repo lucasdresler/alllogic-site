@@ -4,6 +4,18 @@ require_once __DIR__ . '/partners-common.php';
 require_once __DIR__ . '/partners-leads.php';
 
 try {
+    $origin = (string)($_SERVER['HTTP_ORIGIN'] ?? '');
+    if (in_array($origin, ['https://agillex.com.br', 'https://www.agillex.com.br'], true)) {
+        header('Access-Control-Allow-Origin: ' . $origin);
+        header('Access-Control-Allow-Methods: POST, OPTIONS');
+        header('Access-Control-Allow-Headers: Content-Type');
+        header('Access-Control-Max-Age: 600');
+        header('Vary: Origin');
+    }
+    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
+        http_response_code(in_array($origin, ['https://agillex.com.br', 'https://www.agillex.com.br'], true) ? 204 : 403);
+        exit;
+    }
     $pdo = ap_bootstrap(false);
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') ap_json(['ok' => false], 405);
     $body = ap_body();

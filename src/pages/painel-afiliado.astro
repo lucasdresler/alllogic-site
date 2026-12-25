@@ -81,33 +81,50 @@ import MainLayout from "../layouts/MainLayout.astro";
           <h2>Registrar indicação comercial</h2>
           <p class="partner-settings-help">Registre o potencial cliente antes de qualquer proposta. A proposta é preparada e enviada exclusivamente pela equipe AllLogic Online. Você pode indicar empresas (PJ) ou profissionais e trabalhadores autônomos (PF). Informe apenas dados profissionais necessários e tenha base legítima para compartilhá-los.</p>
           <form id="partner-lead-form" class="partner-settings-form">
-            <label for="lead-person-type">Tipo de indicado</label>
-            <select id="lead-person-type" name="personType" required>
-              <option value="pj">Pessoa Jurídica (empresa)</option>
-              <option value="pf">Pessoa Física (profissional/autônomo)</option>
-            </select>
-            <label for="lead-company" id="lead-name-label">Razão social / nome comercial</label>
-            <input id="lead-company" name="companyName" maxlength="180" required />
-            <label for="lead-document" id="lead-document-label">CNPJ *</label>
-            <input id="lead-document" name="document" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00" required />
-            <label for="lead-website">Site</label>
-            <input id="lead-website" name="website" type="url" maxlength="255" placeholder="https://empresa.com.br" />
-            <div id="lead-profile-wrap" hidden>
-              <label for="lead-professional-profile">Perfil profissional</label>
-              <input id="lead-professional-profile" name="professionalProfile" type="url" maxlength="255" placeholder="https://instagram.com/perfil" />
+            <div class="partner-field">
+              <label for="lead-person-type">Tipo de indicado</label>
+              <select id="lead-person-type" name="personType" required>
+                <option value="pj">Pessoa Jurídica (empresa)</option>
+                <option value="pf">Pessoa Física (profissional/autônomo)</option>
+              </select>
             </div>
-            <label for="lead-contact">Nome do contato profissional</label>
-            <input id="lead-contact" name="contactName" maxlength="140" required />
-            <label for="lead-email">E-mail profissional</label>
-            <input id="lead-email" name="email" type="email" maxlength="190" required />
-            <label for="lead-phone">Telefone profissional com DDD</label>
-            <input id="lead-phone" name="phone" type="tel" maxlength="20" required />
-            <label for="lead-interest">Produto / solução de interesse</label>
-            <input id="lead-interest" name="productInterest" maxlength="500" required placeholder="Ex.: Agillex Agenda, CRM, hospedagem gerenciada" />
+            <div class="partner-field">
+              <label for="lead-company" id="lead-name-label">Razão social / nome comercial *</label>
+              <input id="lead-company" name="companyName" maxlength="180" required />
+            </div>
+            <div class="partner-field">
+              <label for="lead-document" id="lead-document-label">CNPJ *</label>
+              <input id="lead-document" name="document" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00" required />
+            </div>
+            <div class="partner-field" id="lead-profile-wrap">
+              <label for="lead-professional-profile">Ramo de atividade *</label>
+              <input id="lead-professional-profile" name="professionalProfile" type="text" maxlength="255" placeholder="Ex.: Clínica odontológica, Barbearia, Contabilidade" required />
+            </div>
+            <div class="partner-field">
+              <label for="lead-website">Site (opcional)</label>
+              <input id="lead-website" name="website" type="url" maxlength="255" placeholder="https://empresa.com.br" />
+            </div>
+            <div class="partner-field" id="lead-contact-wrap">
+              <label for="lead-contact">Contato *</label>
+              <input id="lead-contact" name="contactName" maxlength="140" required />
+            </div>
+            <div class="partner-field">
+              <label for="lead-email">E-mail *</label>
+              <input id="lead-email" name="email" type="email" maxlength="190" required />
+            </div>
+            <div class="partner-field">
+              <label for="lead-phone">Telefone *</label>
+              <input id="lead-phone" name="phone" type="tel" maxlength="20" required />
+            </div>
+            <div class="partner-field partner-field--full">
+              <label for="lead-interest">Produto / solução de interesse *</label>
+              <input id="lead-interest" name="productInterest" maxlength="500" required placeholder="Ex.: Agillex Agenda, CRM, hospedagem gerenciada" />
+            </div>
             <label class="partner-lead-consent" for="lead-lawful-basis">
               <input id="lead-lawful-basis" type="checkbox" required />
               Confirmo que tenho base legítima e autorização adequada para compartilhar estes dados profissionais com a AllLogic Online.
             </label>
+            <div id="partner-lead-alert" class="partner-alert partner-field--full" hidden role="alert"></div>
             <button type="submit">Registrar indicação e gerar protocolo</button>
           </form>
         </section>
@@ -155,9 +172,19 @@ import MainLayout from "../layouts/MainLayout.astro";
           <div id="partner-commissions"><p>Nenhuma comissão registrada até o momento.</p></div>
         </section>
 
+        <section class="partner-card partner-activity">
+          <h2>Saques e solicitações</h2>
+          <p id="partner-withdrawal-help" class="partner-settings-help">Quando seu saldo disponível atingir R$ 100,00 e sua chave Pix estiver cadastrada, você pode solicitar o saque por aqui. O repasse é processado no próximo ciclo de pagamento (dia 10 após o fechamento mensal).</p>
+          <div class="partner-withdrawal-bar">
+            <button id="btn-request-withdrawal" type="button" class="partner-withdrawal-btn" disabled>Solicitar saque</button>
+            <span id="partner-withdrawal-status" class="partner-settings-help"></span>
+          </div>
+          <div id="partner-withdrawals"><p>Nenhuma solicitação de saque registrada.</p></div>
+        </section>
+
         <section class="partner-card partner-notice">
           <strong>Transparência dos dados</strong>
-          <p id="partner-notice">Os cliques são registrados pelo site. O saldo disponível é líquido e não inclui comissões retidas por disputa. Reservas, estornos e débitos aparecem na atividade financeira. O painel ainda não processa saques.</p>
+          <p id="partner-notice">Seu saldo disponível é calculado automaticamente com base nos pagamentos confirmados. Se houver alguma contestação (chargeback), apenas o valor contestado fica retido temporariamente — o restante do saldo continua livre. Estornos ou cancelamentos reduzem o saldo (e, se ficar negativo, é descontado aos poucos das próximas comissões, sem juros).</p>
         </section>
       </div>
     </div>
@@ -176,13 +203,20 @@ import MainLayout from "../layouts/MainLayout.astro";
   function updateLeadPersonFields() {
     if (!leadPersonType) return;
     const isPf = leadPersonType.value === "pf";
-    (document.getElementById("lead-name-label") as HTMLLabelElement).textContent = isPf ? "Nome completo do profissional" : "Razão social / nome comercial";
+    (document.getElementById("lead-name-label") as HTMLLabelElement).textContent = isPf ? "Nome completo *" : "Razão social / nome comercial *";
     (document.getElementById("lead-document-label") as HTMLLabelElement).textContent = isPf ? "CPF *" : "CNPJ *";
     const documentInput = document.getElementById("lead-document") as HTMLInputElement;
     documentInput.placeholder = isPf ? "000.000.000-00" : "00.000.000/0000-00";
     documentInput.maxLength = isPf ? 14 : 18;
     documentInput.required = true;
-    (document.getElementById("lead-profile-wrap") as HTMLDivElement).hidden = !isPf;
+    const contactWrap = document.getElementById("lead-contact-wrap") as HTMLDivElement | null;
+    const contactInput = document.getElementById("lead-contact") as HTMLInputElement | null;
+    if (contactWrap && contactInput) {
+      contactWrap.hidden = isPf;
+      contactInput.disabled = isPf;
+      contactInput.required = !isPf;
+      if (isPf) contactInput.value = "";
+    }
     (document.getElementById("lead-website") as HTMLInputElement).placeholder = isPf ? "https://site.com.br" : "https://empresa.com.br";
   }
   leadPersonType?.addEventListener("change", updateLeadPersonFields);
@@ -193,6 +227,7 @@ import MainLayout from "../layouts/MainLayout.astro";
     message.textContent = text;
     message.hidden = false;
     message.classList.toggle("is-error", error);
+    message.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
   async function request(action: string, body: Record<string, unknown> = {}) {
@@ -275,8 +310,48 @@ import MainLayout from "../layouts/MainLayout.astro";
     }
     const negativeBalance = Number(data.metrics.negativePendingBalance || 0);
     document.getElementById("partner-notice")!.textContent = data.notice + (negativeBalance > 0
-      ? " Há saldo negativo de " + money(negativeBalance) + " aguardando conciliação; esse valor não está disponível para pagamento."
+      ? " Há saldo negativo de " + money(negativeBalance) + " aguardando compensação; esse valor não está disponível para saque."
       : "");
+
+    const withdrawalBtn = document.getElementById("btn-request-withdrawal") as HTMLButtonElement | null;
+    const withdrawalStatus = document.getElementById("partner-withdrawal-status") as HTMLSpanElement | null;
+    const withdrawalsBox = document.getElementById("partner-withdrawals") as HTMLDivElement | null;
+    if (withdrawalBtn && withdrawalStatus) {
+      withdrawalBtn.disabled = !data.canRequestWithdrawal;
+      if (data.hasOpenWithdrawal) {
+        withdrawalStatus.textContent = "Você já possui uma solicitação de saque em análise.";
+      } else if (!data.affiliate.pix_key) {
+        withdrawalStatus.textContent = "Cadastre sua chave Pix acima para habilitar solicitações de saque.";
+      } else if (!data.canRequestWithdrawal) {
+        withdrawalStatus.textContent = "Saldo mínimo de R$ 100,00 ainda não atingido.";
+      } else {
+        withdrawalStatus.textContent = "Saldo elegível para saque: " + money(data.metrics.pendingCommission) + ".";
+      }
+    }
+    if (withdrawalsBox) {
+      const list = Array.isArray(data.withdrawalRequests) ? data.withdrawalRequests : [];
+      if (!list.length) {
+        const empty = document.createElement("p");
+        empty.textContent = "Nenhuma solicitação de saque registrada.";
+        withdrawalsBox.replaceChildren(empty);
+      } else {
+        const ul = document.createElement("ul");
+        const wLabels: Record<string, string> = { requested: "Em análise", paid: "Pago", rejected: "Recusado" };
+        list.forEach((w: any) => {
+          const li = document.createElement("li");
+          const parts = [
+            `Solicitação #${w.id} — ${money(w.amount)}`,
+            `Situação: ${wLabels[w.status] || w.status}`,
+            w.requested_at ? `em ${new Date(w.requested_at).toLocaleDateString("pt-BR")}` : "",
+            w.transfer_reference ? `Ref. Pix: ${w.transfer_reference}` : "",
+            w.note ? `Obs.: ${w.note}` : "",
+          ].filter(Boolean);
+          li.textContent = parts.join(" · ");
+          ul.appendChild(li);
+        });
+        withdrawalsBox.replaceChildren(ul);
+      }
+    }
   }
 
   async function loadLeads() {
@@ -403,10 +478,64 @@ import MainLayout from "../layouts/MainLayout.astro";
     }
   });
 
-  document.getElementById("partner-lead-form")?.addEventListener("submit", async (event) => {
+  function isValidCpfClient(raw: string): boolean {
+    const d = raw.replace(/\D/g, "");
+    if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+    for (let t = 9; t < 11; t++) {
+      let sum = 0;
+      for (let i = 0; i < t; i++) sum += Number(d[i]) * ((t + 1) - i);
+      const digit = ((10 * sum) % 11) % 10;
+      if (Number(d[t]) !== digit) return false;
+    }
+    return true;
+  }
+
+  function isValidCnpjClient(raw: string): boolean {
+    const d = raw.replace(/\D/g, "");
+    if (d.length !== 14 || /^(\d)\1{13}$/.test(d)) return false;
+    const calc = (base: string, weights: number[]) => {
+      let sum = 0;
+      for (let i = 0; i < weights.length; i++) sum += Number(base[i]) * weights[i];
+      const rem = sum % 11;
+      return rem < 2 ? 0 : 11 - rem;
+    };
+    const w1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+    const w2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+    const d1 = calc(d.slice(0, 12), w1);
+    const d2 = calc(d.slice(0, 12) + String(d1), w2);
+    return Number(d[12]) === d1 && Number(d[13]) === d2;
+  }
+
+  const leadFormEl = document.getElementById("partner-lead-form") as HTMLFormElement | null;
+  leadFormEl?.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select").forEach((el) => {
+    el.addEventListener("input", () => el.setCustomValidity(""));
+    el.addEventListener("change", () => el.setCustomValidity(""));
+  });
+
+  leadFormEl?.addEventListener("submit", async (event) => {
     event.preventDefault();
     const form = event.currentTarget as HTMLFormElement;
     const button = form.querySelector("button")!;
+    const leadAlert = document.getElementById("partner-lead-alert") as HTMLDivElement | null;
+    if (leadAlert) leadAlert.hidden = true;
+
+    const personTypeVal = (document.getElementById("lead-person-type") as HTMLSelectElement).value;
+    const docEl = document.getElementById("lead-document") as HTMLInputElement;
+    if (personTypeVal === "pf" && !isValidCpfClient(docEl.value)) {
+      docEl.setCustomValidity("O CPF informado é inválido. Confira os dígitos e tente novamente.");
+      docEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      docEl.focus();
+      docEl.reportValidity();
+      return;
+    }
+    if (personTypeVal === "pj" && !isValidCnpjClient(docEl.value)) {
+      docEl.setCustomValidity("O CNPJ informado é inválido. Confira os dígitos e tente novamente.");
+      docEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      docEl.focus();
+      docEl.reportValidity();
+      return;
+    }
+
     button.disabled = true;
     try {
       const result = await request("lead-submit", {
@@ -425,11 +554,57 @@ import MainLayout from "../layouts/MainLayout.astro";
       });
       form.reset();
       updateLeadPersonFields();
-      showMessage("Indicação registrada. Protocolo: " + result.lead.protocol + ". Guarde esse número.");
+      if (leadAlert) {
+        leadAlert.textContent = "Indicação registrada. Protocolo: " + result.lead.protocol + ". Guarde esse número.";
+        leadAlert.classList.remove("is-error");
+        leadAlert.hidden = false;
+        leadAlert.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
       await loadLeads();
     } catch (error) {
-      showMessage(error instanceof Error ? error.message : "Não foi possível registrar a indicação.", true);
+      const errMsg = error instanceof Error ? error.message : "Não foi possível registrar a indicação.";
+      const lower = errMsg.toLowerCase();
+      let fieldId = "";
+      if (lower.includes("cpf") || lower.includes("cnpj")) fieldId = "lead-document";
+      else if (lower.includes("ramo de atividade")) fieldId = "lead-professional-profile";
+      else if (lower.includes("site") || lower.includes("url")) fieldId = "lead-website";
+      else if (lower.includes("contato")) fieldId = "lead-contact";
+      else if (lower.includes("e-mail")) fieldId = "lead-email";
+      else if (lower.includes("telefone")) fieldId = "lead-phone";
+      else if (lower.includes("produto") || lower.includes("interesse")) fieldId = "lead-interest";
+      else if (lower.includes("base legítima")) fieldId = "lead-lawful-basis";
+      else if (lower.includes("nome") || lower.includes("razão social")) fieldId = "lead-company";
+
+      const targetField = fieldId ? document.getElementById(fieldId) as HTMLInputElement | null : null;
+      if (targetField && !targetField.disabled) {
+        targetField.setCustomValidity(errMsg);
+        targetField.scrollIntoView({ behavior: "smooth", block: "center" });
+        targetField.focus();
+        targetField.reportValidity();
+      } else if (leadAlert) {
+        leadAlert.textContent = errMsg;
+        leadAlert.classList.add("is-error");
+        leadAlert.hidden = false;
+        leadAlert.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        showMessage(errMsg, true);
+      }
     } finally { button.disabled = false; }
+  });
+
+  document.getElementById("btn-request-withdrawal")?.addEventListener("click", async () => {
+    const btn = document.getElementById("btn-request-withdrawal") as HTMLButtonElement;
+    if (!window.confirm("Confirmar solicitação de saque do saldo disponível para sua chave Pix cadastrada?")) return;
+    btn.disabled = true;
+    try {
+      const res = await request("withdrawal-request");
+      const formattedAmount = Number(res.amount || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      showMessage(`Solicitação de saque #${res.requestId} (${formattedAmount}) registrada com sucesso.`);
+      await loadDashboard();
+    } catch (error) {
+      showMessage(error instanceof Error ? error.message : "Não foi possível solicitar o saque.", true);
+      btn.disabled = false;
+    }
   });
 
   document.getElementById("partner-profile-form")?.addEventListener("submit", async (event) => {
@@ -557,11 +732,17 @@ import MainLayout from "../layouts/MainLayout.astro";
   .partner-pending { font-size: 1rem !important; color: #64748b; }
   .partner-activity h2, .partner-settings h2 { margin-top: 0; }
   .partner-settings { margin-top: 1rem; }
-  .partner-settings-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem 1rem; }
-  .partner-settings-form label { align-self: end; font-weight: 650; }
+  .partner-settings-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem 1rem; }
+  .partner-field { display: flex; flex-direction: column; gap: .35rem; }
+  .partner-field[hidden] { display: none !important; }
+  .partner-field--full { grid-column: 1 / -1; }
+  .partner-settings-form label { font-weight: 650; }
   .partner-settings-form input, .partner-settings-form select { width: 100%; min-height: 44px; padding: .65rem .8rem; border: 1px solid #cbd5e1; border-radius: 9px; font: inherit; }
   .partner-settings-form button { grid-column: 1 / -1; justify-self: start; min-height: 42px; padding: .65rem 1rem; border: 0; border-radius: 9px; background: #1e477e; color: #fff; font-weight: 700; cursor: pointer; }
   .partner-settings-form button:disabled { opacity: .6; cursor: wait; }
+  .partner-withdrawal-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-bottom: .8rem; }
+  .partner-withdrawal-btn { min-height: 42px; padding: .65rem 1.1rem; border: 0; border-radius: 9px; background: #0f766e; color: #fff; font-weight: 700; cursor: pointer; }
+  .partner-withdrawal-btn:disabled { opacity: .55; cursor: not-allowed; }
   .partner-settings-help { color: #64748b; font-size: .9rem; line-height: 1.55; }
   .partner-lead-consent { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: .65rem; font-weight: 500 !important; line-height: 1.5; }
   .partner-lead-consent input { width: 18px; min-height: 18px; margin-top: .2rem; flex: 0 0 auto; }

@@ -59,6 +59,36 @@ import MainLayout from "../layouts/MainLayout.astro";
             </table>
           </div>
         </section>
+
+        <section class="admin-leads">
+          <h2>Solicitações de saque</h2>
+          <p class="admin-footnote">Após realizar a transferência Pix manualmente para o afiliado, registre a referência do pagamento para concluir a solicitação.</p>
+          <div class="admin-table-wrap">
+            <table class="admin-leads-table">
+              <thead><tr><th>ID / Data</th><th>Afiliado</th><th>Valor / Pix</th><th>Situação</th><th>Ações</th></tr></thead>
+              <tbody id="admin-withdrawals"><tr><td colspan="5">Carregando...</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="admin-leads">
+          <h2>Alterar senha do administrador</h2>
+          <form id="admin-change-password-form" class="admin-password-form">
+            <div>
+              <label for="admin-current-password">Senha atual</label>
+              <input id="admin-current-password" type="password" autocomplete="current-password" required />
+            </div>
+            <div>
+              <label for="admin-new-password">Nova senha (mínimo 10 caracteres)</label>
+              <input id="admin-new-password" type="password" autocomplete="new-password" minlength="10" required />
+            </div>
+            <div>
+              <label for="admin-confirm-password">Confirmar nova senha</label>
+              <input id="admin-confirm-password" type="password" autocomplete="new-password" minlength="10" required />
+            </div>
+            <button type="submit">Atualizar senha do administrador</button>
+          </form>
+        </section>
       </section>
     </div>
   </main>
@@ -99,6 +129,11 @@ import MainLayout from "../layouts/MainLayout.astro";
   .admin-leads-table{min-width:1100px}
   .admin-lead-detail{display:block;color:#64748b;font-size:.78rem;margin-top:.25rem;overflow-wrap:anywhere}
   .admin-lead-actions{display:flex;gap:.35rem;flex-wrap:wrap}
+  .admin-password-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem 1rem;background:#fff;border:1px solid #d7e1ef;border-radius:14px;padding:1.2rem;margin-top:.75rem}
+  .admin-password-form label{display:block;font-weight:650;margin-bottom:.35rem;font-size:.9rem}
+  .admin-password-form input{width:100%;min-height:42px;padding:.55rem .75rem;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+  .admin-password-form button{grid-column:1/-1;justify-self:start;min-height:42px;padding:.6rem 1.1rem;border:0;border-radius:8px;background:#1e477e;color:#fff;font-weight:700;cursor:pointer}
+  @media (max-width:760px){.admin-password-form{grid-template-columns:1fr}}
   [hidden]{display:none!important}
   @media(max-width:640px){.admin-page{padding:2rem .75rem 3rem}.admin-card{padding:1rem}.admin-toolbar{align-items:stretch}.admin-toolbar label{width:100%}.admin-toolbar select{flex:1}}
 </style>
@@ -171,7 +206,29 @@ import MainLayout from "../layouts/MainLayout.astro";
     }
     for (const affiliate of data.affiliates) {
       const row = document.createElement("tr");
-      for (const value of [affiliate.code, affiliate.name, affiliate.email, affiliate.phone]) {
+      const codeCell = document.createElement("td");
+      codeCell.textContent = String(affiliate.code || "—");
+      row.appendChild(codeCell);
+
+      const nameCell = document.createElement("td");
+      nameCell.textContent = String(affiliate.name || "—");
+      const docLabel = affiliate.document_number
+        ? `${affiliate.person_type === "pj" ? "CNPJ" : "CPF"} ${affiliate.document_number}`
+        : (affiliate.person_type === "pj" ? "PJ" : "PF");
+      const locationLabel = affiliate.address_city && affiliate.address_state
+        ? `${affiliate.address_city}/${affiliate.address_state}`
+        : "";
+      const detailParts = [docLabel, affiliate.trade_name || "", locationLabel, affiliate.promotion_channel || ""].filter(Boolean);
+      if (detailParts.length) {
+        const small = document.createElement("small");
+        small.style.display = "block";
+        small.style.color = "#475569";
+        small.textContent = detailParts.join(" · ");
+        nameCell.appendChild(small);
+      }
+      row.appendChild(nameCell);
+
+      for (const value of [affiliate.email, affiliate.phone]) {
         const cell = document.createElement("td"); cell.textContent = String(value || "—"); row.appendChild(cell);
       }
       const statusCell = document.createElement("td"); const status = document.createElement("span");
@@ -193,6 +250,70 @@ import MainLayout from "../layouts/MainLayout.astro";
     }
     dashboard.hidden = false; loginForm.hidden = true;
     await loadManualLeads();
+    await loadWithdrawals();
+  }
+
+  const withdrawalTbody = document.getElementById("admin-withdrawals") as HTMLTableSectionElement;
+
+  async function loadWithdrawals() {
+    if (!withdrawalTbody) return;
+    const response = await fetch(endpoint + "?action=withdrawal-list", { credentials: "same-origin", cache: "no-store" });
+    const data = await response.json();
+    if (!response.ok || !data.ok) return;
+    if (data.csrf) csrf = data.csrf;
+    withdrawalTbody.replaceChildren();
+    if (!data.withdrawals?.length) {
+      const row = document.createElement("tr"); const cell = document.createElement("td");
+      cell.colSpan = 5; cell.textContent = "Nenhuma solicitação de saque registrada."; row.appendChild(cell); withdrawalTbody.appendChild(row); return;
+    }
+    const wLabels: Record<string, string> = { requested: "Em análise", paid: "Pago", rejected: "Recusado" };
+    for (const w of data.withdrawals) {
+      const row = document.createElement("tr");
+      addLeadCell(row, `#${w.id}`, w.requested_at ? new Date(w.requested_at).toLocaleString("pt-BR") : "");
+      addLeadCell(row, `${w.affiliate_code} — ${w.affiliate_name}`, `${w.affiliate_email}${w.document_number ? " · " + w.document_number : ""}`);
+      const amt = Number(w.amount || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+      addLeadCell(row, amt, `Pix ${String(w.pix_type || "").toUpperCase()} (final ${w.pix_key_last4 || "****"})`);
+      const statusDetail = [w.transfer_reference ? `Ref.: ${w.transfer_reference}` : "", w.note || ""].filter(Boolean).join(" · ");
+      addLeadCell(row, wLabels[w.status] || w.status, statusDetail);
+      const actionsCell = document.createElement("td");
+      const actions = document.createElement("div"); actions.className = "admin-actions";
+      if (w.status === "requested") {
+        const payBtn = document.createElement("button");
+        payBtn.type = "button";
+        payBtn.textContent = "Marcar como pago";
+        payBtn.addEventListener("click", async () => {
+          const ref = window.prompt(`Informe a referência/comprovante Pix do pagamento do saque #${w.id}:`);
+          if (!ref || !ref.trim()) return;
+          try {
+            await post("withdrawal-resolve", { id: w.id, operation: "approve_paid", transferReference: ref.trim(), note: "" });
+            notify(`Saque #${w.id} marcado como pago.`);
+            await loadWithdrawals();
+          } catch (err) { notify(err instanceof Error ? err.message : "Erro ao atualizar saque.", true); }
+        });
+        const rejBtn = document.createElement("button");
+        rejBtn.type = "button";
+        rejBtn.className = "danger";
+        rejBtn.textContent = "Recusar";
+        rejBtn.addEventListener("click", async () => {
+          const reason = window.prompt(`Informe a justificativa para recusar o saque #${w.id}:`);
+          if (!reason || reason.trim().length < 5) return;
+          try {
+            await post("withdrawal-resolve", { id: w.id, operation: "reject", transferReference: "", note: reason.trim() });
+            notify(`Saque #${w.id} recusado.`);
+            await loadWithdrawals();
+          } catch (err) { notify(err instanceof Error ? err.message : "Erro ao recusar saque.", true); }
+        });
+        actions.appendChild(payBtn);
+        actions.appendChild(rejBtn);
+      } else {
+        const done = document.createElement("small");
+        done.textContent = w.reviewed_at ? new Date(w.reviewed_at).toLocaleDateString("pt-BR") : "Concluído";
+        actions.appendChild(done);
+      }
+      actionsCell.appendChild(actions);
+      row.appendChild(actionsCell);
+      withdrawalTbody.appendChild(row);
+    }
   }
 
   const leadTbody = document.getElementById("admin-leads") as HTMLTableSectionElement;
@@ -340,6 +461,25 @@ import MainLayout from "../layouts/MainLayout.astro";
   document.getElementById("admin-logout")?.addEventListener("click", async () => {
     try { await post("logout"); dashboard.hidden = true; loginForm.hidden = false; notify("Sessão encerrada."); await getCsrf(); }
     catch (error) { notify(error instanceof Error ? error.message : "Falha ao sair.", true); }
+  });
+
+  document.getElementById("admin-change-password-form")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget as HTMLFormElement;
+    const currentPassword = (document.getElementById("admin-current-password") as HTMLInputElement).value;
+    const newPassword = (document.getElementById("admin-new-password") as HTMLInputElement).value;
+    const confirmPassword = (document.getElementById("admin-confirm-password") as HTMLInputElement).value;
+    if (newPassword !== confirmPassword) {
+      notify("A confirmação não corresponde à nova senha.", true);
+      return;
+    }
+    try {
+      await post("change-password", { currentPassword, newPassword });
+      form.reset();
+      notify("Senha do administrador atualizada com sucesso.");
+    } catch (error) {
+      notify(error instanceof Error ? error.message : "Erro ao atualizar senha.", true);
+    }
   });
 
   getCsrf().then(loadAffiliates).catch((error) => { loginForm.hidden = false; notify(error.message, true); });

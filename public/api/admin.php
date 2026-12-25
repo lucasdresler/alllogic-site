@@ -73,15 +73,25 @@ try {
             }
             ap_json(['ok' => true, 'leads' => $stmt->fetchAll(), 'csrf' => ap_admin_csrf()]);
         }
+        if ($action === 'withdrawal-list') {
+            ap_admin_require_auth();
+            $stmt = $pdo->query("SELECT w.id, w.amount, w.pix_type, w.pix_key_last4, w.status, w.transfer_reference, w.note, w.requested_at, w.reviewed_at,
+                    a.code AS affiliate_code, a.name AS affiliate_name, a.email AS affiliate_email, a.document_number
+                FROM affiliate_withdrawal_requests w
+                JOIN affiliates a ON a.id = w.affiliate_id
+                ORDER BY CASE WHEN w.status = 'requested' THEN 0 ELSE 1 END, w.id DESC LIMIT 200");
+            ap_json(['ok' => true, 'withdrawals' => $stmt->fetchAll(), 'csrf' => ap_admin_csrf()]);
+        }
         if ($action === 'list') {
             ap_admin_require_auth();
             $status = trim((string)($_GET['status'] ?? ''));
             $allowed = ['', 'pending_approval', 'active', 'suspended', 'rejected', 'legacy_pending', 'closed'];
             if (!in_array($status, $allowed, true)) ap_json(['ok' => false, 'error' => 'Filtro inválido.'], 422);
+            $cols = 'code, name, email, phone, person_type, document_number, trade_name, tax_regime, promotion_channel, website_url, address_city, address_state, status, registered_at';
             if ($status === '') {
-                $stmt = $pdo->query('SELECT code, name, email, phone, person_type, status, registered_at FROM affiliates ORDER BY registered_at DESC LIMIT 500');
+                $stmt = $pdo->query("SELECT {$cols} FROM affiliates ORDER BY registered_at DESC LIMIT 500");
             } else {
-                $stmt = $pdo->prepare('SELECT code, name, email, phone, person_type, status, registered_at FROM affiliates WHERE status = :status ORDER BY registered_at DESC LIMIT 500');
+                $stmt = $pdo->prepare("SELECT {$cols} FROM affiliates WHERE status = :status ORDER BY registered_at DESC LIMIT 500");
                 $stmt->execute([':status' => $status]);
             }
             ap_json(['ok' => true, 'affiliates' => $stmt->fetchAll(), 'csrf' => ap_admin_csrf()]);
@@ -125,6 +135,37 @@ try {
     }
 
     ap_admin_require_auth();
+
+    if ($action === 'change-password') {
+        if (getenv('ALLLOGIC_PARTNERS_ADMIN_PASSWORD_HASH')) {
+            ap_json(['ok' => false, 'error' => 'A senha administrativa é gerenciada por variável de ambiente neste servidor.'], 409);
+        }
+        $currentPassword = (string)($body['currentPassword'] ?? '');
+        $newPassword = (string)($body['newPassword'] ?? '');
+        $hash = (string)$config['admin_password_hash'];
+        if ($hash === '' || !password_verify($currentPassword, $hash)) {
+            ap_json(['ok' => false, 'error' => 'A senha atual está incorreta.'], 401);
+        }
+        if (strlen($newPassword) < 10 || strlen($newPassword) > 200) {
+            ap_json(['ok' => false, 'error' => 'A nova senha deve ter entre 10 e 200 caracteres.'], 422);
+        }
+        $privateConfig = dirname(__DIR__, 2) . '/partners-config.php';
+        if (!is_file($privateConfig)) {
+            ap_json(['ok' => false, 'error' => 'Arquivo de configuração privada não encontrado.'], 500);
+        }
+        $loaded = require $privateConfig;
+        if (!is_array($loaded)) {
+            ap_json(['ok' => false, 'error' => 'Configuração privada inválida.'], 500);
+        }
+        $loaded['admin_password_hash'] = password_hash($newPassword, PASSWORD_DEFAULT);
+        $exported = "<?php\nreturn " . var_export($loaded, true) . ";\n";
+        if (file_put_contents($privateConfig, $exported, LOCK_EX) === false) {
+            ap_json(['ok' => false, 'error' => 'Não foi possível salvar a nova senha no servidor.'], 500);
+        }
+        @chmod($privateConfig, 0600);
+        session_regenerate_id(true);
+        ap_json(['ok' => true, 'csrf' => ap_admin_csrf()]);
+    }
 
     if ($action === 'logout') {
         $_SESSION = [];
@@ -331,6 +372,59 @@ try {
             if ($pdo->inTransaction()) $pdo->rollBack();
             throw $error;
         }
+    }
+
+    if ($action === 'withdrawal-resolve') {
+        ap_admin_require_auth();
+        $id = (int)($body['id'] ?? 0);
+        $operation = trim((string)($body['operation'] ?? ''));
+        $transferReference = trim((string)($body['transferReference'] ?? ''));
+        $note = trim((string)($body['note'] ?? ''));
+        if ($id <= 0 || !in_array($operation, ['approve_paid', 'reject'], true)) {
+            ap_json(['ok' => false, 'error' => 'Dados da solicitação inválidos.'], 422);
+        }
+        if ($operation === 'approve_paid' && $transferReference === '') {
+            ap_json(['ok' => false, 'error' => 'Informe a referência da transferência Pix para marcar como pago.'], 422);
+        }
+        if ($operation === 'reject' && strlen($note) < 5) {
+            ap_json(['ok' => false, 'error' => 'Informe uma justificativa para recusar a solicitação.'], 422);
+        }
+        $stmt = $pdo->prepare('SELECT * FROM affiliate_withdrawal_requests WHERE id = :id LIMIT 1');
+        $stmt->execute([':id' => $id]);
+        $reqRow = $stmt->fetch();
+        if (!$reqRow || ($reqRow['status'] ?? '') !== 'requested') {
+            ap_json(['ok' => false, 'error' => 'Solicitação de saque não encontrada ou já processada.'], 409);
+        }
+        $newStatus = $operation === 'approve_paid' ? 'paid' : 'rejected';
+        $now = date('c');
+        $operator = (string)($_SESSION['partners_admin_operator'] ?? 'admin-web');
+        $pdo->beginTransaction();
+        try {
+            $upd = $pdo->prepare("UPDATE affiliate_withdrawal_requests SET status = :status, transfer_reference = :ref, note = :note, reviewed_at = :reviewed, reviewed_by = :operator WHERE id = :id AND status = 'requested'");
+            $upd->execute([
+                ':status' => $newStatus,
+                ':ref' => $transferReference,
+                ':note' => $note,
+                ':reviewed' => $now,
+                ':operator' => $operator,
+                ':id' => $id,
+            ]);
+            $audit = $pdo->prepare('INSERT INTO affiliate_admin_audit (affiliate_id, action, previous_status, new_status, operator, note, created_at) VALUES (:id, :action, :previous, :new, :operator, :note, :created)');
+            $audit->execute([
+                ':id' => (int)$reqRow['affiliate_id'],
+                ':action' => $operation === 'approve_paid' ? 'withdrawal_paid' : 'withdrawal_rejected',
+                ':previous' => 'requested',
+                ':new' => $newStatus,
+                ':operator' => $operator,
+                ':note' => $operation === 'approve_paid' ? ('Saque #' . $id . ' pago. Ref Pix: ' . $transferReference) : ('Saque #' . $id . ' recusado: ' . $note),
+                ':created' => $now,
+            ]);
+            $pdo->commit();
+        } catch (Throwable $err) {
+            if ($pdo->inTransaction()) $pdo->rollBack();
+            throw $err;
+        }
+        ap_json(['ok' => true, 'id' => $id, 'status' => $newStatus, 'csrf' => ap_admin_csrf()]);
     }
 
     ap_json(['ok' => false, 'error' => 'Ação não encontrada.'], 404);

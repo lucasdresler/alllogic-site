@@ -87,7 +87,7 @@ export const termosContent = {
     {
       title: "9. Preços, Faturamento e Inadimplência",
       paragraphs: [
-        "As assinaturas SaaS são cobradas de forma recorrente e pré-paga, com faturamento automático via Pix, Cartão de Crédito ou Boleto Bancário conforme o plano selecionado.",
+        "As assinaturas SaaS, planos de Hospedagem cPanel e Servidores VPS & Nuvem Dedicada são cobrados de forma recorrente e pré-paga, com faturamento automático via Pix, Cartão de Crédito ou Boleto Bancário conforme o plano selecionado. Serviços de infraestrutura (Hospedagem cPanel e Servidores VPS & Nuvem Dedicada) não possuem período de teste gratuito de 14 dias, aplicando-se a garantia legal de arrependimento de 7 dias nos termos do CDC (ressalvada a taxa de registro de domínio quando aplicável).",
         "Em caso de atraso no pagamento superior a 10 (dez) dias corridos, o acesso aos recursos da plataforma poderá ser temporariamente suspenso até a regularização financeira. Permanecendo a inadimplência por mais de 30 (trinta) dias, a conta poderá ser cancelada.",
       ],
     },
@@ -98,14 +98,25 @@ export const termosContent = {
       ],
       items: [
         "Adesão Gratuita e Sem Vínculo Empregatício: a afiliação é 100% gratuita, de natureza estritamente comercial autônoma, sem exclusividade e sem qualquer vínculo trabalhista ou de subordinação;",
-        "Comissões por Categoria: 20% recorrente sobre cada pagamento confirmado das assinaturas SaaS dos seis produtos da Família Agillex (Agillex Agenda, Agillex Atende, Agillex Hub, Agillex Cobrança, Agillex Reputação e Agillex GED), enquanto a assinatura permanecer ativa; 20% recorrente sobre pagamentos confirmados de hospedagem gerenciada cPanel; 20% pontual sobre contratos de criação e desenvolvimento de sites e landing pages; e 15% pontual sobre a implantação de sistemas sob medida e automações de processos; 20% recorrente mensal sobre cada mensalidade elegível de servidores VPS e nuvem dedicada gerenciada, efetivamente recebida e liquidada enquanto o serviço permanecer ativo. Registro e renovação de domínios e ofertas não contempladas expressamente não geram comissão até homologação comercial específica;",
+        "Comissões por Categoria: 15% recorrente sobre cada pagamento confirmado das assinaturas SaaS dos seis produtos da Família Agillex (Agillex Agenda, Agillex Atende, Agillex Hub, Agillex Cobrança, Agillex Reputação e Agillex GED), enquanto a assinatura permanecer ativa; 12% recorrente sobre pagamentos confirmados de hospedagem gerenciada cPanel, servidores VPS e nuvem dedicada gerenciada, efetivamente recebidos e liquidados enquanto o serviço permanecer ativo; e 10% pontual sobre contratos de criação e desenvolvimento de sites, landing pages, sistemas sob medida e automações de processos. Registro e renovação de domínios e ofertas não contempladas expressamente não geram comissão até homologação comercial específica;",
         "Atribuição e Teste Gratuito: as indicações são rastreadas por link personalizado durante 60 (sessenta) dias, segundo o critério de último clique válido (Last-Click). O cliente que iniciar o teste gratuito de 14 dias permanece vinculado ao parceiro, mas a comissão SaaS somente é apurada após a confirmação do primeiro pagamento;",
         "Fechamento e Liquidação via Pix: o ciclo de comissões fecha no último dia útil de cada mês. O pagamento é realizado no dia 10 do mês seguinte ou no primeiro dia útil subsequente, via Pix na chave cadastrada pelo parceiro. O saldo mínimo para repasse é de R$ 100,00; valores inferiores acumulam automaticamente para os ciclos seguintes, sem expiração;",
         "Código de Conduta e Proteção da Marca: é terminantemente proibida a prática de SPAM (disparos em massa não solicitados), auto-indicação fraudulenta ou a compra de anúncios patrocinados em mecanismos de busca (como Google Ads) com correspondência exata dos nomes institucionais 'AllLogic Online', 'Agillex Hub', 'Agillex Agenda' ou 'Agillex Atende'. O descumprimento comprovado enseja o cancelamento sumário da afiliação e a retenção de comissões originadas de conduta ilícita.",
       ],
     },
     {
-      title: "11. Legislação Aplicável e Foro de Eleição",
+      title: "11. Programa de Parceiros & Agências White Label",
+      paragraphs: [
+        "Agências, software houses e consultorias habilitadas pelo portal alllogiconline.com.br/parceiros/ podem revender as soluções SaaS da Família Agillex sob modelo White Label, mediante acesso ao Painel SaaS & MRR e personalização de marca:",
+      ],
+      items: [
+        "Descontos Progressivos no Atacado: 22% (vinte e dois por cento) de desconto sobre a tabela oficial para carteiras de 1 a 9 clientes ativos e 30% (trinta por cento) de desconto para carteiras com 10 ou mais clientes ativos;",
+        "Autonomia Comercial e Suporte N1: o Parceiro White Label define o preço cobrado de seus próprios clientes, realiza o faturamento direto à sua carteira e presta o atendimento de primeiro nível (N1), contando com a infraestrutura e sustentação técnica da AllLogic Online;",
+        "Marca e Domínio Próprio: o Parceiro é integralmente responsável pela titularidade e licitude do nome comercial, logotipo e domínio customizado (CNAME) configurados em seu painel, isentando a AllLogic Online de reclamações de propriedade intelectual de terceiros.",
+      ],
+    },
+    {
+      title: "12. Legislação Aplicável e Foro de Eleição",
       paragraphs: [
         "O presente instrumento é regido pelas leis da República Federativa do Brasil.",
         "Para a resolução de quaisquer controvérsias decorrentes destes Termos que não possam ser dirimidas de forma amigável, fica eleito com exclusividade o Foro da Comarca da Capital do Estado de São Paulo, com renúncia a qualquer outro por mais privilegiado que seja.",

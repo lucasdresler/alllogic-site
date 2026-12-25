@@ -11,8 +11,10 @@ canonical: "https://alllogiconline.com.br/termos-de-afiliados/"
 
 **Versão:** 1.1
 
-**Data de atualização:** 20/12/2026
-**Responsável:** AllLogic Online  
+**Data de atualização:** 22/12/2026  
+**Responsável:** Wellington Lucas Lima Dresler - ME (AllLogic Online)  
+**CNPJ:** 08.784.339/0001-38  
+**Endereço:** Rua Feitiço da Vila, 425, Bloco 6B, Apartamento 01, Chácara Santa Maria, São Paulo/SP, CEP 05879-000  
 **Site:** https://alllogiconline.com.br/
 
 ### 1. APRESENTAÇÃO E OBJETIVO
@@ -40,7 +42,7 @@ Para os efeitos deste documento:
 
 3.1. Poderão participar pessoas físicas maiores de 18 anos e pessoas jurídicas legalmente constituídas.
 
-3.2. O interessado deverá fornecer informações verdadeiras e atualizadas.
+3.2. O interessado deverá fornecer informações cadastrais, comerciais e fiscais verdadeiras e atualizadas (incluindo CPF ou CNPJ válidos, endereço completo, dados do responsável legal e regime tributário quando pessoa jurídica, e PIS/NIT/NIS quando aplicável).
 
 3.3. A participação é ativada automaticamente após o preenchimento do cadastro e a aceitação eletrônica destes Termos, observadas as condições de acesso inicial previstas na Seção 4.
 
@@ -84,11 +86,11 @@ Para os efeitos deste documento:
 
 | Categoria | Comissão | Modalidade |
 | --- | ---: | --- |
-| SaaS | **20% (vinte por cento)** | Recorrente, sobre cada pagamento elegível efetivamente recebido |
-| Hospedagem | **20% (vinte por cento)** | Recorrente, sobre cada pagamento elegível efetivamente recebido |
-| Servidores VPS e Nuvem Dedicada gerenciada | **20% (vinte por cento)** | Recorrente mensal, sobre cada mensalidade elegível efetivamente recebida e liquidada |
-| Website | **20% (vinte por cento)** | Pontual, uma única comissão pela contratação do projeto |
-| Sistemas sob Medida e Automação (aplicações e integrações empresariais) | **15% (quinze por cento)** | Pontual, uma única comissão pela contratação do projeto |
+| SaaS | **15% (quinze por cento)** | Recorrente, sobre cada pagamento elegível efetivamente recebido |
+| Hospedagem | **12% (doze por cento)** | Recorrente, sobre cada pagamento elegível efetivamente recebido |
+| Servidores VPS e Nuvem Dedicada gerenciada | **12% (doze por cento)** | Recorrente mensal, sobre cada mensalidade elegível efetivamente recebida e liquidada |
+| Website | **10% (dez por cento)** | Pontual, uma única comissão pela contratação do projeto |
+| Sistemas sob Medida e Automação (aplicações e integrações empresariais) | **10% (dez por cento)** | Pontual, uma única comissão pela contratação do projeto |
 
 6.2. As comissões pontuais de Website e de Sistemas sob Medida e Automação não se renovam nem geram créditos recorrentes por pagamentos posteriores, aditivos ou novas contratações, salvo previsão expressa em campanha ou condição comercial específica previamente comunicada. Uma nova contratação independente poderá constituir nova conversão elegível.
 
@@ -123,6 +125,11 @@ Para os efeitos deste documento:
 
 7.7. O afiliado poderá solicitar esclarecimentos sobre conversões recusadas, respeitados os limites de segurança e confidencialidade.
 
+7.8. **Registro manual de indicações (fora do link):** quando o cliente iniciar negociação consultiva sem utilizar o link de afiliado, o afiliado deverá registrar a indicação manualmente no Painel do Afiliado **antes** do envio de proposta comercial ou contratação, informando os dados do prospecto (PJ ou PF) e do contato autorizado. A AllLogic Online analisará a elegibilidade em até **2 (dois) dias úteis** e emitirá protocolo:
+- Não são elegíveis empresas ou pessoas que já sejam clientes ativos, leads ativos no CRM ou oportunidades documentadas nos **90 (noventa) dias** anteriores;
+- O lead manual aceito fica protegido por **60 (sessenta) dias corridos** a partir da confirmação (prorrogável por até **30 dias** caso haja proposta formal enviada dentro da janela);
+- Havendo clique válido de outro afiliado anterior ao registro manual, prevalece a atribuição anterior (Last-Click); após o protocolo aceito, cliques posteriores de outros afiliados não substituem a proteção manual.
+
 ### 8. APURAÇÃO E PAGAMENTO DAS COMISSÕES
 
 8.1. O valor mínimo para solicitação de pagamento será de **R$ 100,00 (cem reais)** em comissões aprovadas.
@@ -135,7 +142,7 @@ Para os efeitos deste documento:
 
 8.5. O pagamento dependerá da validação cadastral e das informações necessárias para recebimento.
 
-8.6. O afiliado deverá fornecer dados bancários ou de pagamento corretos.
+8.6. O afiliado deverá fornecer dados bancários ou chave Pix corretos e de titularidade exclusiva do mesmo CPF ou CNPJ cadastrado no programa, não sendo realizados repasses para contas de terceiros.
 
 8.7. Caso o saldo aprovado não alcance o mínimo de R$ 100,00, o valor permanecerá acumulado para o próximo período de pagamento.
 
@@ -244,6 +251,8 @@ XII. Transferir ou comercializar contas de afiliados sem autorização.
 14.4. O encerramento não elimina obrigações financeiras já constituídas nem direitos relativos a comissões válidas anteriormente aprovadas.
 
 14.5. Valores legítimos pendentes deverão ser tratados conforme as condições de pagamento e a legislação aplicável.
+
+14.6. Após o encerramento ou desligamento da participação no programa, o afiliado **não terá direito** a comissões sobre novas indicações nem sobre **renovações ou mensalidades futuras** de clientes anteriormente indicados, permanecendo resguardadas apenas as comissões válidas já constituídas e aprovadas até a data do encerramento, nos termos do item 14.4.
 
 ### 15. RESPONSABILIDADES DA ALLLOGIC ONLINE
 

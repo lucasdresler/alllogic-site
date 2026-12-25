@@ -28,13 +28,15 @@
     clickProof = readCookie("alllogic_partner_ref_client_click_proof");
   }
 
+  const isTrackedHost = (hostname) => hostname === "hub.agillex.com.br" ||
+    hostname === "hub.alllogiconline.com.br" ||
+    hostname === "agillex.com.br" ||
+    hostname === "www.agillex.com.br";
   const decorateLink = (anchor) => {
     if (!anchor || !anchor.href) return;
     try {
       const url = new URL(anchor.href, window.location.href);
-      const isHub = url.hostname === "hub.agillex.com.br" ||
-        url.hostname === "hub.alllogiconline.com.br";
-      if (isHub) {
+      if (isTrackedHost(url.hostname)) {
         url.searchParams.set("ref", code);
         if (clickedAt && clickProof) {
           url.searchParams.set("ref_at", clickedAt);
@@ -54,12 +56,12 @@
     const target = event.target;
     const anchor = target instanceof Element ? target.closest("a[href]") : null;
     if (!anchor) return;
-    let isHub = false;
+    let isTarget = false;
     try {
       const url = new URL(anchor.href, window.location.href);
-      isHub = url.hostname === "hub.agillex.com.br" || url.hostname === "hub.alllogiconline.com.br";
+      isTarget = isTrackedHost(url.hostname);
     } catch (_) {}
-    if (isHub && trackingPending) {
+    if (isTarget && trackingPending) {
       event.preventDefault();
       trackingPromise.finally(() => {
         decorateLink(anchor);

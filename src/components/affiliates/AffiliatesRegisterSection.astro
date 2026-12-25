@@ -5,6 +5,10 @@ import { afiliadosContent } from "../../content/afiliados";
 import "./affiliates-register-section.css";
 
 const { register } = afiliadosContent;
+const ufs = [
+  "AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG",
+  "PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"
+];
 ---
 
 <Section id="cadastro" background="surface" spacing="lg">
@@ -19,57 +23,319 @@ const { register } = afiliadosContent;
 
     <div class="affiliates-register" data-scroll-reveal="up">
       <div class="affiliates-register-card">
-        <!-- Formulário de Cadastro -->
+        <!-- Formulário Completo de Cadastro -->
         <form id="affiliate-register-form" class="affiliates-register-form" novalidate>
+          <!-- 1. Tipo de Pessoa (Primeiro Campo) -->
           <div class="affiliates-form-group">
-            <label for="affiliate-name" class="affiliates-form-label">{register.fields.name.label} *</label>
-            <input
-              type="text"
-              id="affiliate-name"
-              name="name"
-              class="affiliates-form-input"
-              placeholder={register.fields.name.placeholder}
-              required
-            />
+            <label for="affiliate-person-type" class="affiliates-form-label">Tipo de Pessoa *</label>
+            <select id="affiliate-person-type" name="personType" class="affiliates-form-select" required>
+              <option value="pf">Pessoa Física (CPF)</option>
+              <option value="pj">Pessoa Jurídica (CNPJ)</option>
+            </select>
           </div>
 
-          <div class="affiliates-form-row">
+          <!-- 2A. Bloco Pessoa Física (CPF) -->
+          <div id="affiliate-pf-fields" class="affiliates-form-block">
+            <h3 class="affiliates-form-section-title">Dados da Pessoa Física</h3>
             <div class="affiliates-form-group">
-              <label for="affiliate-email" class="affiliates-form-label">{register.fields.email.label} *</label>
+              <label for="affiliate-pf-name" class="affiliates-form-label">Nome Completo *</label>
               <input
-                type="email"
-                id="affiliate-email"
-                name="email"
+                type="text"
+                id="affiliate-pf-name"
+                name="pfName"
                 class="affiliates-form-input"
-                placeholder={register.fields.email.placeholder}
+                placeholder="Ex: Maria Clara Oliveira"
                 required
               />
             </div>
 
+            <div class="affiliates-form-row">
+              <div class="affiliates-form-group">
+                <label for="affiliate-pf-cpf" class="affiliates-form-label">CPF *</label>
+                <input
+                  type="text"
+                  id="affiliate-pf-cpf"
+                  name="pfCpf"
+                  class="affiliates-form-input"
+                  placeholder="000.000.000-00"
+                  maxlength="14"
+                  inputmode="numeric"
+                  required
+                />
+              </div>
+
+              <div class="affiliates-form-group">
+                <label for="affiliate-pf-birth" class="affiliates-form-label">Data de Nascimento *</label>
+                <input
+                  type="date"
+                  id="affiliate-pf-birth"
+                  name="birthDate"
+                  class="affiliates-form-input"
+                  required
+                />
+              </div>
+            </div>
+
             <div class="affiliates-form-group">
-              <label for="affiliate-phone" class="affiliates-form-label">{register.fields.phone.label} *</label>
+              <label for="affiliate-pf-pis" class="affiliates-form-label">PIS / NIT / NIS (opcional para RPA/INSS)</label>
               <input
-                type="tel"
-                id="affiliate-phone"
-                name="phone"
+                type="text"
+                id="affiliate-pf-pis"
+                name="pisNit"
                 class="affiliates-form-input"
-                placeholder={register.fields.phone.placeholder}
-                maxlength="15"
-                required
+                placeholder="000.00000.00-0"
+                maxlength="14"
+                inputmode="numeric"
               />
             </div>
           </div>
 
-          <div class="affiliates-form-row">
+          <!-- 2B. Bloco Pessoa Jurídica (CNPJ) -->
+          <div id="affiliate-pj-fields" class="affiliates-form-block" hidden>
+            <h3 class="affiliates-form-section-title">Dados da Empresa (PJ)</h3>
+            <div class="affiliates-form-row">
+              <div class="affiliates-form-group">
+                <label for="affiliate-pj-name" class="affiliates-form-label">Razão Social *</label>
+                <input
+                  type="text"
+                  id="affiliate-pj-name"
+                  name="pjName"
+                  class="affiliates-form-input"
+                  placeholder="Ex: Silva Consultoria Digital Ltda"
+                  disabled
+                />
+              </div>
+
+              <div class="affiliates-form-group">
+                <label for="affiliate-pj-trade" class="affiliates-form-label">Nome Fantasia</label>
+                <input
+                  type="text"
+                  id="affiliate-pj-trade"
+                  name="tradeName"
+                  class="affiliates-form-input"
+                  placeholder="Ex: Silva Digital"
+                  disabled
+                />
+              </div>
+            </div>
+
+            <div class="affiliates-form-row">
+              <div class="affiliates-form-group">
+                <label for="affiliate-pj-cnpj" class="affiliates-form-label">CNPJ *</label>
+                <input
+                  type="text"
+                  id="affiliate-pj-cnpj"
+                  name="pjCnpj"
+                  class="affiliates-form-input"
+                  placeholder="00.000.000/0000-00"
+                  maxlength="18"
+                  inputmode="numeric"
+                  disabled
+                />
+              </div>
+
+              <div class="affiliates-form-group">
+                <label for="affiliate-pj-regime" class="affiliates-form-label">Regime Tributário *</label>
+                <select id="affiliate-pj-regime" name="taxRegime" class="affiliates-form-select" disabled>
+                  <option value="">Selecione...</option>
+                  <option value="mei">MEI</option>
+                  <option value="simples_nacional">Simples Nacional</option>
+                  <option value="lucro_presumido">Lucro Presumido</option>
+                  <option value="lucro_real">Lucro Real</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="affiliates-form-row">
+              <div class="affiliates-form-group">
+                <label for="affiliate-pj-im" class="affiliates-form-label">Inscrição Municipal (CCM)</label>
+                <input
+                  type="text"
+                  id="affiliate-pj-im"
+                  name="municipalRegistration"
+                  class="affiliates-form-input"
+                  placeholder="Opcional ou Isento"
+                  maxlength="60"
+                  disabled
+                />
+              </div>
+
+              <div class="affiliates-form-group">
+                <label for="affiliate-pj-rep-name" class="affiliates-form-label">Nome do Responsável *</label>
+                <input
+                  type="text"
+                  id="affiliate-pj-rep-name"
+                  name="legalRepName"
+                  class="affiliates-form-input"
+                  placeholder="Nome completo do sócio/responsável"
+                  disabled
+                />
+              </div>
+            </div>
+
             <div class="affiliates-form-group">
-              <label for="affiliate-person-type" class="affiliates-form-label">{register.fields.personType.label}</label>
-              <select id="affiliate-person-type" name="personType" class="affiliates-form-select">
-                <option value="pf">{register.fields.personType.options.pf}</option>
-                <option value="pj">{register.fields.personType.options.pj}</option>
-              </select>
+              <label for="affiliate-pj-rep-cpf" class="affiliates-form-label">CPF do Responsável *</label>
+              <input
+                type="text"
+                id="affiliate-pj-rep-cpf"
+                name="legalRepCpf"
+                class="affiliates-form-input"
+                placeholder="000.000.000-00"
+                maxlength="14"
+                inputmode="numeric"
+                disabled
+              />
             </div>
           </div>
 
+          <!-- 3. Contato e Divulgação -->
+          <div class="affiliates-form-block">
+            <h3 class="affiliates-form-section-title">Contato e Divulgação</h3>
+            <div class="affiliates-form-row">
+              <div class="affiliates-form-group">
+                <label for="affiliate-email" class="affiliates-form-label">E-mail *</label>
+                <input
+                  type="email"
+                  id="affiliate-email"
+                  name="email"
+                  class="affiliates-form-input"
+                  placeholder={register.fields.email.placeholder}
+                  required
+                />
+              </div>
+
+              <div class="affiliates-form-group">
+                <label for="affiliate-phone" class="affiliates-form-label">WhatsApp de Contato *</label>
+                <input
+                  type="tel"
+                  id="affiliate-phone"
+                  name="phone"
+                  class="affiliates-form-input"
+                  placeholder={register.fields.phone.placeholder}
+                  maxlength="15"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="affiliates-form-row">
+              <div class="affiliates-form-group">
+                <label for="affiliate-channel" class="affiliates-form-label">Principal Canal de Divulgação *</label>
+                <select id="affiliate-channel" name="promotionChannel" class="affiliates-form-select" required>
+                  <option value="">Selecione...</option>
+                  <option value="consultoria">Indicação Direta / Consultoria</option>
+                  <option value="site_blog">Site / Blog / Portal</option>
+                  <option value="redes_sociais">Redes Sociais / YouTube</option>
+                  <option value="trafego_pago">Tráfego Pago / Anúncios</option>
+                  <option value="outro">Outro Canal</option>
+                </select>
+              </div>
+
+              <div class="affiliates-form-group">
+                <label for="affiliate-website" class="affiliates-form-label">Site ou Perfil Principal (opcional)</label>
+                <input
+                  type="url"
+                  id="affiliate-website"
+                  name="websiteUrl"
+                  class="affiliates-form-input"
+                  placeholder="https://seusite.com.br"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Endereço -->
+          <div class="affiliates-form-block">
+            <h3 id="affiliate-address-title" class="affiliates-form-section-title">Endereço Residencial</h3>
+            <div class="affiliates-form-row affiliates-form-row--cep">
+              <div class="affiliates-form-group">
+                <label for="affiliate-zip" class="affiliates-form-label">CEP *</label>
+                <input
+                  type="text"
+                  id="affiliate-zip"
+                  name="addressZip"
+                  class="affiliates-form-input"
+                  placeholder="00000-000"
+                  maxlength="9"
+                  inputmode="numeric"
+                  required
+                />
+              </div>
+
+              <div class="affiliates-form-group">
+                <label for="affiliate-street" class="affiliates-form-label">Logradouro *</label>
+                <input
+                  type="text"
+                  id="affiliate-street"
+                  name="addressStreet"
+                  class="affiliates-form-input"
+                  placeholder="Rua, Avenida, Alameda..."
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="affiliates-form-row">
+              <div class="affiliates-form-group">
+                <label for="affiliate-number" class="affiliates-form-label">Número *</label>
+                <input
+                  type="text"
+                  id="affiliate-number"
+                  name="addressNumber"
+                  class="affiliates-form-input"
+                  placeholder="Ex: 123 ou S/N"
+                  maxlength="30"
+                  required
+                />
+              </div>
+
+              <div class="affiliates-form-group">
+                <label for="affiliate-complement" class="affiliates-form-label">Complemento</label>
+                <input
+                  type="text"
+                  id="affiliate-complement"
+                  name="addressComplement"
+                  class="affiliates-form-input"
+                  placeholder="Sala, Bloco, Apto..."
+                  maxlength="100"
+                />
+              </div>
+            </div>
+
+            <div class="affiliates-form-row affiliates-form-row--3">
+              <div class="affiliates-form-group">
+                <label for="affiliate-neighborhood" class="affiliates-form-label">Bairro *</label>
+                <input
+                  type="text"
+                  id="affiliate-neighborhood"
+                  name="addressNeighborhood"
+                  class="affiliates-form-input"
+                  placeholder="Bairro"
+                  required
+                />
+              </div>
+
+              <div class="affiliates-form-group">
+                <label for="affiliate-city" class="affiliates-form-label">Cidade *</label>
+                <input
+                  type="text"
+                  id="affiliate-city"
+                  name="addressCity"
+                  class="affiliates-form-input"
+                  placeholder="Cidade"
+                  required
+                />
+              </div>
+
+              <div class="affiliates-form-group">
+                <label for="affiliate-state" class="affiliates-form-label">UF *</label>
+                <select id="affiliate-state" name="addressState" class="affiliates-form-select" required>
+                  <option value="">UF</option>
+                  {ufs.map((uf) => <option value={uf}>{uf}</option>)}
+                </select>
+              </div>
+            </div>
+          </div>
 
           <div class="affiliates-form-terms">
             <input type="checkbox" id="affiliate-terms" name="terms" required />
@@ -86,8 +352,6 @@ const { register } = afiliadosContent;
           </button>
         </form>
 
-
-
         <!-- Confirmação de cadastro e envio das credenciais -->
         <div id="affiliates-success-panel" class="affiliates-success-panel is-hidden" hidden style="display: none;">
           <div class="affiliates-success-badge-wrap">
@@ -99,7 +363,7 @@ const { register } = afiliadosContent;
 
           <h3 class="affiliates-success-title">{register.success.title}</h3>
           <p class="affiliates-success-subtitle">
-            Seu cadastro foi ativado. Confira seu e-mail para obter as credenciais de primeiro acesso.
+            Confira seu e-mail para obter as credenciais de primeiro acesso.
           </p>
 
           <div class="affiliates-rules-summary">
@@ -107,10 +371,8 @@ const { register } = afiliadosContent;
           </div>
 
           <a href="#guia-vendas" class="affiliates-tutorial-anchor-btn" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none; margin-top: 0.75rem; padding: 0.75rem 1.25rem; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; color: #1e293b; font-size: 0.9rem; font-weight: 600; transition: all 0.2s ease;">
-            <span>📖 Ver guia de apresentação e indicação</span>
+            <span>Ver guia de apresentação e indicação</span>
           </a>
-
-
         </div>
       </div>
     </div>
@@ -120,15 +382,22 @@ const { register } = afiliadosContent;
 <script>
   function initAffiliateRegister() {
     const form = document.getElementById("affiliate-register-form") as HTMLFormElement | null;
+    const personTypeSelect = document.getElementById("affiliate-person-type") as HTMLSelectElement | null;
+    const pfBlock = document.getElementById("affiliate-pf-fields") as HTMLDivElement | null;
+    const pjBlock = document.getElementById("affiliate-pj-fields") as HTMLDivElement | null;
+    const addressTitle = document.getElementById("affiliate-address-title") as HTMLHeadingElement | null;
     const phoneInput = document.getElementById("affiliate-phone") as HTMLInputElement | null;
+    const pfCpfInput = document.getElementById("affiliate-pf-cpf") as HTMLInputElement | null;
+    const pjRepCpfInput = document.getElementById("affiliate-pj-rep-cpf") as HTMLInputElement | null;
+    const pjCnpjInput = document.getElementById("affiliate-pj-cnpj") as HTMLInputElement | null;
+    const zipInput = document.getElementById("affiliate-zip") as HTMLInputElement | null;
     const alertBox = document.getElementById("affiliate-form-alert") as HTMLDivElement | null;
     const submitBtn = document.getElementById("btn-submit-affiliate") as HTMLButtonElement | null;
     const submitText = document.getElementById("btn-submit-text");
     const successPanel = document.getElementById("affiliates-success-panel") as HTMLDivElement | null;
 
-    if (!form || !phoneInput || !submitBtn || !successPanel) return;
+    if (!form || !personTypeSelect || !pfBlock || !pjBlock || !phoneInput || !submitBtn || !successPanel) return;
 
-    // Estado inicial garantido
     form.hidden = false;
     form.classList.remove("is-hidden");
     form.style.display = "flex";
@@ -136,32 +405,144 @@ const { register } = afiliadosContent;
     successPanel.classList.add("is-hidden");
     successPanel.style.display = "none";
 
-    // Máscara dinâmica de telefone celular / fixo (XX) XXXXX-XXXX
-    phoneInput.addEventListener("input", () => {
-      let v = phoneInput.value.replace(/\D/g, "");
-      if (v.length > 11) v = v.slice(0, 11);
-      if (v.length > 6) {
-        v = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
-      } else if (v.length > 2) {
-        v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
-      } else if (v.length > 0) {
-        v = `(${v}`;
+    const toggleBlock = (block: HTMLElement, active: boolean, requiredIds: string[]) => {
+      block.hidden = !active;
+      block.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select").forEach((el) => {
+        el.disabled = !active;
+        if (requiredIds.includes(el.id)) {
+          el.required = active;
+        }
+      });
+    };
+
+    const syncPersonType = () => {
+      const isPj = personTypeSelect.value === "pj";
+      toggleBlock(pfBlock, !isPj, ["affiliate-pf-name", "affiliate-pf-cpf", "affiliate-pf-birth"]);
+      toggleBlock(pjBlock, isPj, ["affiliate-pj-name", "affiliate-pj-cnpj", "affiliate-pj-regime", "affiliate-pj-rep-name", "affiliate-pj-rep-cpf"]);
+      if (addressTitle) {
+        addressTitle.textContent = isPj ? "Endereço da Sede" : "Endereço Residencial";
       }
+    };
+
+    personTypeSelect.addEventListener("change", syncPersonType);
+    syncPersonType();
+
+    const maskCpf = (raw: string) => {
+      const d = raw.replace(/\D/g, "").slice(0, 11);
+      if (d.length > 9) return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6, 9)}-${d.slice(9)}`;
+      if (d.length > 6) return `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6)}`;
+      if (d.length > 3) return `${d.slice(0, 3)}.${d.slice(3)}`;
+      return d;
+    };
+
+    const maskCnpj = (raw: string) => {
+      const d = raw.replace(/\D/g, "").slice(0, 14);
+      if (d.length > 12) return `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5, 8)}/${d.slice(8, 12)}-${d.slice(12)}`;
+      if (d.length > 8) return `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5, 8)}/${d.slice(8)}`;
+      if (d.length > 5) return `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5)}`;
+      if (d.length > 2) return `${d.slice(0, 2)}.${d.slice(2)}`;
+      return d;
+    };
+
+    pfCpfInput?.addEventListener("input", () => { pfCpfInput.value = maskCpf(pfCpfInput.value); });
+    pjRepCpfInput?.addEventListener("input", () => { pjRepCpfInput.value = maskCpf(pjRepCpfInput.value); });
+    pjCnpjInput?.addEventListener("input", () => { pjCnpjInput.value = maskCnpj(pjCnpjInput.value); });
+
+    phoneInput.addEventListener("input", () => {
+      let v = phoneInput.value.replace(/\D/g, "").slice(0, 11);
+      if (v.length > 6) v = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+      else if (v.length > 2) v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+      else if (v.length > 0) v = `(${v}`;
       phoneInput.value = v;
     });
+
+    zipInput?.addEventListener("input", async () => {
+      const d = zipInput.value.replace(/\D/g, "").slice(0, 8);
+      zipInput.value = d.length > 5 ? `${d.slice(0, 5)}-${d.slice(5)}` : d;
+      if (d.length === 8) {
+        try {
+          const res = await fetch(`https://viacep.com.br/ws/${d}/json/`);
+          const addr = await res.json();
+          if (addr && !addr.erro) {
+            const setIfEmpty = (id: string, val: string) => {
+              const el = document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null;
+              if (el && val) el.value = val;
+            };
+            setIfEmpty("affiliate-street", addr.logradouro || "");
+            setIfEmpty("affiliate-neighborhood", addr.bairro || "");
+            setIfEmpty("affiliate-city", addr.localidade || "");
+            setIfEmpty("affiliate-state", addr.uf || "");
+          }
+        } catch {
+          // Autopreenchimento opcional
+        }
+      }
+    });
+
+    const val = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null)?.value.trim() || "";
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (alertBox) alertBox.hidden = true;
 
-      const name = (document.getElementById("affiliate-name") as HTMLInputElement)?.value.trim();
-      const email = (document.getElementById("affiliate-email") as HTMLInputElement)?.value.trim();
+      const personType = personTypeSelect.value;
+      const isPj = personType === "pj";
+      const name = isPj ? val("affiliate-pj-name") : val("affiliate-pf-name");
+      const documentNumber = isPj ? val("affiliate-pj-cnpj") : val("affiliate-pf-cpf");
+      const email = val("affiliate-email");
       const phone = phoneInput.value.trim();
-      const personType = (document.getElementById("affiliate-person-type") as HTMLSelectElement)?.value;
+      const promotionChannel = val("affiliate-channel");
+      const websiteUrl = val("affiliate-website");
+      const addressZip = val("affiliate-zip");
+      const addressStreet = val("affiliate-street");
+      const addressNumber = val("affiliate-number");
+      const addressComplement = val("affiliate-complement");
+      const addressNeighborhood = val("affiliate-neighborhood");
+      const addressCity = val("affiliate-city");
+      const addressState = val("affiliate-state");
       const termsAccepted = (document.getElementById("affiliate-terms") as HTMLInputElement)?.checked;
 
-      if (!name || !email || !phone) {
+      const payload: Record<string, unknown> = {
+        personType,
+        name,
+        documentNumber,
+        email,
+        phone,
+        promotionChannel,
+        websiteUrl,
+        addressZip,
+        addressStreet,
+        addressNumber,
+        addressComplement,
+        addressNeighborhood,
+        addressCity,
+        addressState,
+        termsAccepted,
+      };
+
+      if (isPj) {
+        payload.tradeName = val("affiliate-pj-trade");
+        payload.taxRegime = val("affiliate-pj-regime");
+        payload.municipalRegistration = val("affiliate-pj-im");
+        payload.legalRepName = val("affiliate-pj-rep-name");
+        payload.legalRepCpf = val("affiliate-pj-rep-cpf");
+      } else {
+        payload.birthDate = val("affiliate-pf-birth");
+        payload.pisNit = val("affiliate-pf-pis");
+      }
+
+      if (!name || !documentNumber || !email || !phone || !promotionChannel || !addressZip || !addressStreet || !addressNumber || !addressNeighborhood || !addressCity || !addressState) {
         showAlert("Por favor, preencha todos os campos obrigatórios (*).");
+        return;
+      }
+
+      if (isPj && (!payload.taxRegime || !payload.legalRepName || !payload.legalRepCpf)) {
+        showAlert("Para Pessoa Jurídica, informe o regime tributário e os dados do responsável.");
+        return;
+      }
+
+      if (!isPj && !payload.birthDate) {
+        showAlert("Informe sua data de nascimento.");
         return;
       }
 
@@ -170,9 +551,8 @@ const { register } = afiliadosContent;
         return;
       }
 
-      // Estado de envio
       submitBtn.disabled = true;
-      if (submitText) submitText.textContent = "Enviando solicitação...";
+      if (submitText) submitText.textContent = "Enviando cadastro...";
 
       try {
         const csrfResponse = await fetch("/api/affiliate.php?action=csrf", { credentials: "same-origin" });
@@ -183,7 +563,7 @@ const { register } = afiliadosContent;
           method: "POST",
           credentials: "same-origin",
           headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfData.csrf },
-          body: JSON.stringify({ name, email, phone, personType, termsAccepted }),
+          body: JSON.stringify(payload),
         });
 
         const data = await response.json();
@@ -193,11 +573,11 @@ const { register } = afiliadosContent;
         } else {
           showAlert(data.error || "Não foi possível concluir o cadastro. Tente novamente.");
         }
-      } catch (err) {
+      } catch {
         showAlert("Não foi possível conectar ao servidor. Seus dados não foram cadastrados. Tente novamente.");
       } finally {
         submitBtn.disabled = false;
-        if (submitText) submitText.textContent = "Enviar solicitação de afiliação";
+        if (submitText) submitText.textContent = "Cadastrar-se no programa";
       }
     });
 
@@ -219,8 +599,6 @@ const { register } = afiliadosContent;
         successPanel.classList.remove("is-hidden");
         successPanel.style.display = "flex";
       }
-
-      // Rolagem suave até a confirmação
       document.getElementById("cadastro")?.scrollIntoView({ behavior: "smooth" });
     }
   }

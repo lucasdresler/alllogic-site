@@ -40,8 +40,8 @@ function ap_partners_handle_financial_v2(PDO $pdo, array $body): array {
         (($category === 'saas' || $category === 'hosting') && $cycle === 'one_time') ||
         (($category === 'website' || $category === 'custom') && $cycle !== 'one_time') ||
         $currency !== 'BRL' || $original <= 0 || $eligible <= 0 || $eligible > $original || $amount !== $eligible ||
-        !in_array($rate, [1500, 2000], true) ||
-        $rate !== ($category === 'custom' ? 1500 : 2000) ||
+        !in_array($rate, [1000, 1200, 1500], true) ||
+        $rate !== ($category === 'saas' ? 1500 : ($category === 'hosting' ? 1200 : 1000)) ||
         !preg_match('/^[a-f0-9]{64}$/', $sourceHash) || !preg_match('/^[a-f0-9]{64}$/', $installmentHash) ||
         $paidAt === '' || strtotime($paidAt) === false) {
         throw new InvalidArgumentException('Dados financeiros v2 inválidos.');

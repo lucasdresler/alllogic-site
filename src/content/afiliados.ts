@@ -162,7 +162,7 @@ export const afiliadosContent: AffiliatesContent = {
   meta: {
     title: "Programa de Afiliados | AllLogic Partners — Comissões Recorrentes",
     description:
-      "Seja afiliado oficial da AllLogic Online. Receba 20% recorrente em SaaS e hospedagem elegíveis, incluindo VPS e nuvem dedicada; 20% pontual em sites e 15% pontual em sistemas sob medida. Repasse via Pix após o fechamento mensal.",
+      "Seja afiliado oficial da AllLogic Online. Receba 15% recorrente em SaaS elegíveis, 12% recorrente em hospedagem, VPS e nuvem dedicada, e 10% pontual em sites e sistemas sob medida. Repasse via Pix após o fechamento mensal.",
   },
   hero: {
     badge: "AllLogic Partners",
@@ -189,73 +189,73 @@ export const afiliadosContent: AffiliatesContent = {
     badge: "Remuneração Transparente",
     title: "Comissões pensadas para o seu crescimento contínuo",
     description:
-      "Cada oferta tem uma regra transparente: 20% recorrente nas assinaturas SaaS e hospedagem elegíveis, incluindo VPS e nuvem dedicada; 20% pontual em sites e landing pages; e 15% pontual em sistemas sob medida e automações.",
+      "Cada oferta tem uma regra transparente: 15% recorrente nas assinaturas SaaS elegíveis; 12% recorrente em hospedagem, VPS e nuvem dedicada; e 10% pontual em sites, landing pages, sistemas sob medida e automações.",
     categoryA: {
       title: "Categoria A: Soluções SaaS Recorrentes (Família Agillex)",
-      subtitle: "20% recorrente em todos os seis produtos da Família Agillex: Agenda, Atende, Hub, Cobrança, Reputação e GED.",
-      rate: "20% Recorrente Mensal",
+      subtitle: "15% recorrente em todos os seis produtos da Família Agillex: Agenda, Atende, Hub, Cobrança, Reputação e GED.",
+      rate: "15% Recorrente Mensal",
       items: [
         {
           name: "Agillex Agenda Starter",
           type: "Agendamento Online (1 profissional)",
-          commission: "20% recorrente",
-          example: "R$ 9,98 / mês por cliente",
+          commission: "15% recorrente",
+          example: "R$ 7,49 / mês por cliente",
         },
         {
           name: "Agillex Agenda Pro",
           type: "Agendamento Online (Até 5 profissionais)",
-          commission: "20% recorrente",
-          example: "R$ 19,98 / mês por cliente",
+          commission: "15% recorrente",
+          example: "R$ 14,99 / mês por cliente",
         },
         {
           name: "Agillex Agenda Enterprise",
           type: "Agendamento Online (Até 10 profissionais)",
-          commission: "20% recorrente",
-          example: "R$ 33,98 / mês por cliente",
+          commission: "15% recorrente",
+          example: "R$ 25,49 / mês por cliente",
         },
         {
           name: "Agillex Atende Starter",
           type: "IA no WhatsApp (até 500 conversas)",
-          commission: "20% recorrente",
-          example: "R$ 19,98 / mês por cliente",
+          commission: "15% recorrente",
+          example: "R$ 14,99 / mês por cliente",
         },
         {
           name: "Agillex Atende Pro",
           type: "IA no WhatsApp (até 2.000 conversas)",
-          commission: "20% recorrente",
-          example: "R$ 35,98 / mês por cliente",
+          commission: "15% recorrente",
+          example: "R$ 26,99 / mês por cliente",
         },
         {
           name: "Agillex Hub Pro",
           type: "Plataforma Completa Unificada",
-          commission: "20% recorrente",
-          example: "R$ 49,98 / mês por cliente",
+          commission: "15% recorrente",
+          example: "R$ 37,49 / mês por cliente",
           highlight: true,
         },
         {
           name: "Agillex Hub Anual",
           type: "Plano Anual com Desconto",
-          commission: "20% do plano anual",
-          example: "R$ 479,76 / ano (equivale a R$ 39,98/mês)",
+          commission: "15% do plano anual",
+          example: "R$ 359,82 / ano (equivale a R$ 29,99/mês)",
           highlight: true,
         },
         {
           name: "Agillex Cobrança",
           type: "Régua de cobrança automatizada no WhatsApp com Pix via Asaas",
-          commission: "20% recorrente",
-          example: "20% sobre cada pagamento elegível efetivamente recebido e liquidado",
+          commission: "15% recorrente",
+          example: "15% sobre cada pagamento elegível efetivamente recebido e liquidado",
         },
         {
           name: "Agillex Reputação",
           type: "Gestão de avaliações no Google e respostas com IA",
-          commission: "20% recorrente",
-          example: "20% sobre cada pagamento elegível efetivamente recebido e liquidado",
+          commission: "15% recorrente",
+          example: "15% sobre cada pagamento elegível efetivamente recebido e liquidado",
         },
         {
           name: "Agillex GED",
           type: "Gestão eletrônica de documentos com OCR e IA",
-          commission: "20% recorrente",
-          example: "20% sobre cada pagamento elegível efetivamente recebido e liquidado",
+          commission: "15% recorrente",
+          example: "15% sobre cada pagamento elegível efetivamente recebido e liquidado",
         },
       ],
     },
@@ -266,26 +266,26 @@ export const afiliadosContent: AffiliatesContent = {
         {
           name: "Criação de Sites e Landing Pages",
           type: "Desenvolvimento web de alta conversão",
-          commission: "20% pontual",
-          example: "Exemplo ilustrativo: 20% sobre o valor elegível efetivamente recebido e liquidado pela AllLogic Online.",
+          commission: "10% pontual",
+          example: "Exemplo ilustrativo: 10% sobre o valor elegível efetivamente recebido e liquidado pela AllLogic Online.",
         },
         {
           name: "Hospedagem Gerenciada cPanel",
           type: "Servidores CloudLinux com SSL grátis",
-          commission: "20% recorrente mensal",
-          example: "Exemplo ilustrativo: 20% sobre cada mensalidade elegível efetivamente recebida e liquidada.",
+          commission: "12% recorrente mensal",
+          example: "Exemplo ilustrativo: 12% sobre cada mensalidade elegível efetivamente recebida e liquidada.",
         },
         {
           name: "Servidores VPS & Nuvem Dedicada",
           type: "Infraestrutura corporativa Linux/Docker gerenciada",
-          commission: "20% recorrente mensal",
-          example: "Exemplo ilustrativo: 20% sobre cada mensalidade elegível efetivamente recebida e liquidada.",
+          commission: "12% recorrente mensal",
+          example: "Exemplo ilustrativo: 12% sobre cada mensalidade elegível efetivamente recebida e liquidada.",
         },
         {
           name: "Sistemas sob Medida e Automação",
           type: "Aplicações e integrações empresariais",
-          commission: "15% pontual",
-          example: "Projeto de R$10.000 -> R$ 1.500 de comissão",
+          commission: "10% pontual",
+          example: "Projeto de R$10.000 -> R$ 1.000 de comissão",
         },
       ],
     },
@@ -295,17 +295,17 @@ export const afiliadosContent: AffiliatesContent = {
       tiers: [
         {
           clients: 5,
-          monthlyRevenue: "R$ 249,90 / mês",
+          monthlyRevenue: "R$ 187,43 / mês",
           description: "Simulação ilustrativa de comissão recorrente com 5 empresas ativas, sujeita a pagamentos recebidos, elegibilidade e regras dos Termos.",
         },
         {
           clients: 15,
-          monthlyRevenue: "R$ 749,70 / mês",
+          monthlyRevenue: "R$ 562,28 / mês",
           description: "Comissões apuradas mensalmente e repassadas conforme o calendário, o saldo mínimo e as condições cadastrais e fiscais dos Termos.",
         },
         {
           clients: 30,
-          monthlyRevenue: "R$ 1.499,40 / mês",
+          monthlyRevenue: "R$ 1.124,55 / mês",
           description: "Simulação ilustrativa anual, sujeita à permanência dos clientes, pagamentos efetivamente recebidos e regras dos Termos.",
         },
       ],
@@ -418,7 +418,7 @@ export const afiliadosContent: AffiliatesContent = {
           "Zero taxa abusiva de marketplace: a empresa é dona dos seus clientes e dados.",
         ],
         pitchScript: "Oi [Nome]! Se sua empresa organiza horários pelo WhatsApp, vale conhecer o Agillex Agenda da AllLogic Online. A ferramenta oferece uma página de agendamento e recursos de confirmação. Consulte as informações oficiais e fale diretamente com a equipe AllLogic Online: [link]",
-        commissionSummary: "20% sobre cada pagamento elegível efetivamente recebido e liquidado enquanto o plano permanecer ativo, conforme os Termos.",
+        commissionSummary: "15% sobre cada pagamento elegível efetivamente recebido e liquidado enquanto o plano permanecer ativo, conforme os Termos.",
         demoUrl: "https://agenda.agillex.com.br/salao-premium",
         demoLabel: "Ver Demonstrações ao Vivo",
         detailsUrl: "/agillex-agenda",
@@ -438,7 +438,7 @@ export const afiliadosContent: AffiliatesContent = {
           "Consumo da IA 100% incluso na mensalidade (sem surpresas de faturas em dólar).",
         ],
         pitchScript: "Oi [Nome]! Você costuma perder clientes que mandam mensagem no WhatsApp fora do horário de expediente ou no almoço? A AllLogic Online tem o Agillex Atende, um atendente com IA que conversa no WhatsApp da sua empresa 24 horas por dia, entende áudios e responde dúvidas na hora. Se quiser conhecer, te mostro como funciona: [link]",
-        commissionSummary: "20% sobre cada pagamento elegível efetivamente recebido e liquidado, conforme o plano e os Termos.",
+        commissionSummary: "15% sobre cada pagamento elegível efetivamente recebido e liquidado, conforme o plano e os Termos.",
         detailsUrl: "/agillex-atende",
       },
       {
@@ -456,7 +456,7 @@ export const afiliadosContent: AffiliatesContent = {
           "Relatórios e métricas de conversão e receita em tempo real.",
         ],
         pitchScript: "Oi [Nome]! A AllLogic Online oferece soluções para organizar atendimento, agenda e cobranças em um só ambiente. Se quiser conhecer os recursos e condições oficiais, fale diretamente com a equipe AllLogic Online: [link]",
-        commissionSummary: "20% sobre cada pagamento elegível efetivamente recebido e liquidado; no plano anual, aplica-se a regra específica de pagamento à vista ou parcelado dos Termos.",
+        commissionSummary: "15% sobre cada pagamento elegível efetivamente recebido e liquidado; no plano anual, aplica-se a regra específica de pagamento à vista ou parcelado dos Termos.",
         detailsUrl: "/agillex-hub",
       },
       {
@@ -474,7 +474,7 @@ export const afiliadosContent: AffiliatesContent = {
           "Histórico e painel de métricas de cobranças e pagamentos.",
         ],
         pitchScript: "Oi [Nome]! Você ainda precisa lembrar seus clientes manualmente sobre mensalidades e pagamentos? O Agillex Cobrança automatiza os avisos pelo WhatsApp e envia o Pix pronto para pagar. Assim você reduz atrasos e ganha tempo. Conheça: [link]",
-        commissionSummary: "20% recorrente sobre cada pagamento confirmado do plano SaaS enquanto a assinatura permanecer ativa.",
+        commissionSummary: "15% recorrente sobre cada pagamento confirmado do plano SaaS enquanto a assinatura permanecer ativa.",
         detailsUrl: "/agillex-cobranca",
       },
       {
@@ -492,7 +492,7 @@ export const afiliadosContent: AffiliatesContent = {
           "Apoio à presença e à reputação da empresa nas buscas locais.",
         ],
         pitchScript: "Oi [Nome]! As avaliações no Google influenciam a confiança de quem encontra sua empresa. O Agillex Reputação organiza os convites após o atendimento e ajuda sua equipe a responder avaliações com IA. Veja como funciona: [link]",
-        commissionSummary: "20% recorrente sobre cada pagamento confirmado do plano SaaS enquanto a assinatura permanecer ativa.",
+        commissionSummary: "15% recorrente sobre cada pagamento confirmado do plano SaaS enquanto a assinatura permanecer ativa.",
         detailsUrl: "/agillex-reputacao",
       },
       {
@@ -510,7 +510,7 @@ export const afiliadosContent: AffiliatesContent = {
           "Portal documental e assinatura eletrônica integrada.",
         ],
         pitchScript: "Oi [Nome]! Sua empresa ainda perde tempo procurando contratos, certidões e documentos em pastas e conversas? O Agillex GED organiza os arquivos, usa IA para localizar informações e avisa sobre vencimentos. Conheça: [link]",
-        commissionSummary: "20% recorrente sobre cada pagamento confirmado do plano SaaS enquanto a assinatura permanecer ativa.",
+        commissionSummary: "15% recorrente sobre cada pagamento confirmado do plano SaaS enquanto a assinatura permanecer ativa.",
         detailsUrl: "/agillex-ged",
       },
       {
@@ -528,7 +528,7 @@ export const afiliadosContent: AffiliatesContent = {
           "Suporte técnico humanizado e próximo fornecido pelos especialistas da AllLogic Online.",
         ],
         pitchScript: "Oi [Nome]! Sua empresa ainda usa e-mail @gmail gratuito ou seu site sofre com lentidão? A AllLogic Online oferece Hospedagem Gerenciada cPanel com recursos para sites e e-mails corporativos. Se quiser conhecer, consulte as informações oficiais e fale diretamente com a equipe da AllLogic: [link]",
-        commissionSummary: "20% sobre cada mensalidade elegível efetivamente recebida e liquidada enquanto a hospedagem permanecer ativa, conforme os Termos.",
+        commissionSummary: "12% sobre cada mensalidade elegível efetivamente recebida e liquidada enquanto a hospedagem permanecer ativa, conforme os Termos.",
         detailsUrl: "/dominios-e-hospedagem#hospedagem-sites",
       },
       {
@@ -546,7 +546,7 @@ export const afiliadosContent: AffiliatesContent = {
           "Escalabilidade sob demanda sem interrupção dos serviços.",
         ],
         pitchScript: "Oi [Nome]! Se sua empresa tem um software ou sistema web e precisa de um servidor na nuvem confiável, sem dor de cabeça de configuração e manutenção, a AllLogic Online cuida de toda a infraestrutura VPS com backups diários e monitoramento 24h. Vale a pena conversar com os engenheiros deles: [link]",
-        commissionSummary: "20% recorrente mensal sobre cada mensalidade elegível efetivamente recebida e liquidada, enquanto o serviço permanecer ativo, conforme os Termos.",
+        commissionSummary: "12% recorrente mensal sobre cada mensalidade elegível efetivamente recebida e liquidada, enquanto o serviço permanecer ativo, conforme os Termos.",
         detailsUrl: "/dominios-e-hospedagem",
       },
       {
@@ -581,7 +581,7 @@ export const afiliadosContent: AffiliatesContent = {
           "Sem vulnerabilidades de plugins pesados ou brechas de segurança.",
         ],
         pitchScript: "Oi [Nome]! Reparei no site da sua empresa e acho que dá para deixá-lo muito mais moderno e rápido no celular. A AllLogic Online desenvolve sites de altíssima performance que ajudam a passar muito mais credibilidade e converter visitantes em clientes. Quer ver alguns exemplos do portfólio deles? Dá uma olhada: [link]",
-        commissionSummary: "20% pontual sobre o valor elegível do projeto efetivamente recebido e liquidado pela AllLogic Online, conforme os Termos.",
+        commissionSummary: "10% pontual sobre o valor elegível do projeto efetivamente recebido e liquidado pela AllLogic Online, conforme os Termos.",
         detailsUrl: "/#portfolio",
       },
       {
@@ -599,7 +599,7 @@ export const afiliadosContent: AffiliatesContent = {
           "Código próprio, escalável e documentado.",
         ],
         pitchScript: "Oi [Nome]! Se sua equipe ainda perde horas preenchendo planilhas manuais ou se o software atual não atende o modelo do seu negócio, a AllLogic Online desenvolve sistemas sob medida e automações de processos. Eles fazem um diagnóstico técnico gratuito: [link]",
-        commissionSummary: "15% pontual sobre o valor elegível do projeto efetivamente recebido e liquidado pela AllLogic Online, conforme os Termos.",
+        commissionSummary: "10% pontual sobre o valor elegível do projeto efetivamente recebido e liquidado pela AllLogic Online, conforme os Termos.",
         detailsUrl: "/#diagnostico",
       },
     ],
@@ -687,7 +687,17 @@ export const afiliadosContent: AffiliatesContent = {
       {
         question: "Existe valor mínimo para saque?",
         answer:
-          "Durante a participação, o mínimo para repasse é de R$ 100,00 e o saldo elegível inferior acumula. No encerramento, o saldo positivo incontroverso abaixo do mínimo será liquidado em até 30 dias após a conciliação final, observadas as condições dos Termos.",
+          "Durante a participação, o mínimo para repasse é de R$ 100,00 e o saldo elegível inferior acumula. No encerramento, o saldo positivo incontroverso abaixo do mínimo será liquidado em até 30 dias após a conciliação final, sem direito a comissões sobre renovações futuras após a saída, observadas as condições dos Termos.",
+      },
+      {
+        question: "Como funciona o registro manual quando o cliente fecha fora do link?",
+        answer:
+          "Se o cliente for atendido de forma consultiva fora do link oficial, você deve registrar a indicação manualmente no Painel do Afiliado antes do envio de proposta ou contratação. A AllLogic Online valida a elegibilidade em até 2 dias úteis (não pode ser cliente ou lead ativo nos últimos 90 dias). Se aceito, o lead fica protegido por 60 dias corridos (prorrogável por até 30 dias com proposta formal) e prevalece sobre cliques posteriores, respeitando eventual Last-Click anterior ao registro.",
+      },
+      {
+        question: "Qual é a empresa responsável pelos pagamentos?",
+        answer:
+          "O programa é administrado por Wellington Lucas Lima Dresler - ME (AllLogic Online), CNPJ 08.784.339/0001-38, com sede na Rua Feitiço da Vila, 425, Bloco 6B, Apartamento 01, Chácara Santa Maria, São Paulo/SP, CEP 05879-000.",
       },
       {
         question: "Eu preciso prestar suporte técnico ao cliente que indicar?",
@@ -699,7 +709,7 @@ export const afiliadosContent: AffiliatesContent = {
   cta: {
     title: "Comece a lucrar com o ecossistema da AllLogic Online hoje mesmo.",
     description:
-      "Solicite sua participação gratuitamente. Após análise e ativação, você poderá divulgar seu link de afiliado e encaminhar interessados à AllLogic Online.",
+      "Solicite sua participação gratuitamente para divulgar seu link de afiliado e encaminhar interessados à AllLogic Online.",
     buttonLabel: "Cadastrar Gratuitamente",
     buttonHref: "#cadastro",
     note: "",

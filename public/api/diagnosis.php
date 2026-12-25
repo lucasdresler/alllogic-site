@@ -27,7 +27,7 @@ if (
     $company === '' ||
     $contactName === '' ||
     $phone === '' ||
-    mb_strlen($message) < 20
+    $message === ''
 ) {
     http_response_code(422);
     echo json_encode(['ok' => false]);
