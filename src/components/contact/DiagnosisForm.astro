@@ -14,7 +14,7 @@ const fieldMessages = JSON.stringify({
   company: { required: fields.company.requiredMessage },
   contactName: { required: fields.contactName.requiredMessage },
   phone: { required: fields.phone.requiredMessage, format: fields.phone.formatMessage },
-  message: { required: fields.message.requiredMessage, minLength: fields.message.minLengthMessage },
+  message: { required: fields.message.requiredMessage },
 });
 ---
 
@@ -93,7 +93,7 @@ const fieldMessages = JSON.stringify({
 </Section>
 
 <script>
-  import { isRequired, hasMinLength, isValidBrazilianPhone } from "../../utils/validation";
+  import { isRequired, isValidBrazilianPhone } from "../../utils/validation";
   import { submitDiagnosisRequest } from "../../services/diagnosisSubmission";
 
   type FieldName = "company" | "contactName" | "phone" | "message";
@@ -102,12 +102,9 @@ const fieldMessages = JSON.stringify({
   interface FieldMessages {
     required: string;
     format?: string;
-    minLength?: string;
   }
 
   type Messages = Record<FieldName, FieldMessages>;
-
-  const MESSAGE_MIN_LENGTH = 20;
 
   const form = document.querySelector("[data-diagnosis-form]");
   if (form instanceof HTMLFormElement) {
@@ -173,10 +170,6 @@ const fieldMessages = JSON.stringify({
       if (name === "message") {
         if (!isRequired(value)) {
           setFieldError(name, messages.message.required);
-          return false;
-        }
-        if (!hasMinLength(value, MESSAGE_MIN_LENGTH)) {
-          setFieldError(name, messages.message.minLength ?? null);
           return false;
         }
         setFieldError(name, null);

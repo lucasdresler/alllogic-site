@@ -1,0 +1,223 @@
+---
+import Section from "../layout/Section.astro";
+import Container from "../layout/Container.astro";
+import "./hosting-section.css";
+
+const vpsPlans = [
+  {
+    id: "vps-start",
+    name: "VPS Start",
+    description: "Para aplicações web, APIs, n8n e sites de alto tráfego.",
+    popular: false,
+    priceMonthly: "149,90",
+    priceYearly: "129,90",
+    vcpu: "2 vCPU",
+    ram: "4 GB RAM",
+    storage: "60 GB NVMe",
+    bandwidth: "2 TB/mês",
+    backup: "Semanal automático",
+    isolation: "VPS Linux Gerenciada",
+    security: "Firewall + SSL Cloudflare",
+    management: "Linux / Docker AllLogic",
+  },
+  {
+    id: "vps-pro",
+    name: "VPS Pro",
+    description: "Equilíbrio ideal para sistemas SaaS, ERPs e automações contínuas.",
+    popular: true,
+    priceMonthly: "249,90",
+    priceYearly: "219,90",
+    vcpu: "4 vCPU",
+    ram: "8 GB RAM",
+    storage: "120 GB NVMe",
+    bandwidth: "4 TB/mês",
+    backup: "Diário automatizado",
+    isolation: "VPS Linux Gerenciada",
+    security: "WAF + Firewall + SSL",
+    management: "Linux / Docker + Monitoramento 24h",
+  },
+  {
+    id: "cloud-business",
+    name: "Cloud Business",
+    description: "Recursos dedicados para operações críticas sem vizinhos ruidosos.",
+    popular: false,
+    priceMonthly: "449,90",
+    priceYearly: "389,90",
+    vcpu: "8 vCPU Dedicadas",
+    ram: "16 GB RAM",
+    storage: "240 GB NVMe",
+    bandwidth: "8 TB/mês",
+    backup: "Diário + Snapshot",
+    isolation: "Nuvem Dedicada Isolada",
+    security: "WAF + Mitigação DDoS",
+    management: "Engenharia AllLogic Prioritária",
+  },
+  {
+    id: "cloud-enterprise",
+    name: "Cloud Enterprise",
+    description: "Infraestrutura corporativa sob medida com alta disponibilidade.",
+    popular: false,
+    priceMonthly: "799,90",
+    priceYearly: "699,90",
+    vcpu: "16 vCPU Dedicadas",
+    ram: "32 GB RAM",
+    storage: "500 GB NVMe",
+    bandwidth: "Tráfego Ilimitado*",
+    backup: "Diário + Disaster Recovery",
+    isolation: "Nuvem Dedicada Exclusiva",
+    security: "WAF + DDoS + VPN Privada",
+    management: "Engenharia Dedicada + SLA",
+  },
+];
+
+const items = [
+  "Processamento",
+  "Memória RAM",
+  "Armazenamento",
+  "Tráfego mensal",
+  "Backups",
+  "Arquitetura",
+  "Segurança",
+  "Sustentação Técnica",
+];
+---
+
+<Section id="vps-cloud" spacing="lg">
+  <div id="vps-e-cloud" style="scroll-margin-top: 110px;"></div>
+  <Container>
+    <div class="hosting-section__content" data-scroll-reveal="fade">
+      <p class="hosting-section__eyebrow">Servidores VPS &amp; Nuvem Dedicada</p>
+      <h2>Poder computacional dedicado com gestão técnica completa.</h2>
+      <p class="hosting-section__description">
+        Para sistemas web, APIs, bancos de dados, automações n8n e aplicações corporativas que exigem recursos garantidos, Linux/Docker gerenciado, backups automáticos e monitoramento contínuo.
+      </p>
+
+      <!-- Seletor de Ciclos de Faturamento VPS/Cloud -->
+      <div class="hosting-cycle-bar">
+        <div class="hosting-cycle-selector" role="radiogroup" aria-label="Ciclo de Faturamento VPS e Cloud">
+          <button type="button" class="hosting-cycle-btn vps-cycle-btn is-active" data-cycle="monthly">
+            Mensal
+          </button>
+          <button type="button" class="hosting-cycle-btn vps-cycle-btn" data-cycle="yearly">
+            <span>Anual</span>
+            <span class="hosting-cycle-badge">ATÉ 14% OFF</span>
+          </button>
+        </div>
+        <div class="hosting-cycle-note">
+          <span class="hosting-cycle-note-icon">🛡️</span>
+          <span>Provisionamento gerenciado com <strong>monitoramento 24/7 e backup automatizado</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hosting-section__comparison" data-scroll-reveal="up">
+      <div class="hosting-section__labels">
+        <div class="hosting-section__labels-header">
+          <h3>Especificações</h3>
+          <p>Infraestrutura Linux/Docker gerenciada em nuvem.</p>
+          <div class="hosting-labels-price-placeholder">
+            <span>Investimento</span>
+          </div>
+        </div>
+        {
+          items.map((item) => (
+            <div class="hosting-section__label">{item}</div>
+          ))
+        }
+        <div class="hosting-section__labels-action">
+          <span>Contratação</span>
+        </div>
+      </div>
+
+      {
+        vpsPlans.map((plan) => (
+          <article class={`hosting-section__card ${plan.popular ? "hosting-section__card--popular" : ""}`} data-scroll-reveal="up">
+            <div class="hosting-section__card-header">
+              <div class="hosting-card-title-wrap">
+                <h3 class="hosting-card-title">{plan.name}</h3>
+                {plan.popular && <span class="hosting-popular-badge">Mais Escolhido</span>}
+              </div>
+              <p class="hosting-card-desc">{plan.description}</p>
+
+              <div class="hosting-card-price-area">
+                <div class="hosting-card-price">
+                  <span class="hosting-card-currency">R$</span>
+                  <span
+                    class="hosting-card-amount js-vps-price"
+                    data-monthly={plan.priceMonthly}
+                    data-yearly={plan.priceYearly}
+                  >
+                    {plan.priceMonthly}
+                  </span>
+                  <span class="hosting-card-period">/mês</span>
+                </div>
+                <span class="hosting-card-cycle-note js-vps-subnote">no plano mensal</span>
+              </div>
+            </div>
+
+            <div class="hosting-section__values">
+              <div>{plan.vcpu}</div>
+              <div>{plan.ram}</div>
+              <div>{plan.storage}</div>
+              <div>{plan.bandwidth}</div>
+              <div style="font-size: 0.825rem;">{plan.backup}</div>
+              <div style="font-size: 0.825rem;">{plan.isolation}</div>
+              <div style="font-size: 0.825rem;">{plan.security}</div>
+              <div style="font-size: 0.825rem; color: var(--color-success); font-weight: 700;">{plan.management}</div>
+            </div>
+
+            <div class="hosting-section__card-action">
+              <a
+                href={`https://hub.agillex.com.br/checkout?modulo=vps&plano=${plan.id}&ciclo=monthly`}
+                class="hosting-card__btn js-vps-plan-btn"
+                data-plan-id={plan.id}
+                data-plan-name={plan.name}
+              >
+                Contratar Plano
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </Container>
+</Section>
+
+<script>
+  function initVpsCloudPricing(): void {
+    const cycleBtns = document.querySelectorAll<HTMLButtonElement>(".vps-cycle-btn");
+    const priceEls = document.querySelectorAll<HTMLElement>(".js-vps-price");
+    const subnoteEls = document.querySelectorAll<HTMLElement>(".js-vps-subnote");
+    const planBtns = document.querySelectorAll<HTMLAnchorElement>(".js-vps-plan-btn");
+
+    function updateVpsCycle(cycle: "monthly" | "yearly"): void {
+      cycleBtns.forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.cycle === cycle);
+      });
+
+      priceEls.forEach((el) => {
+        const nextPrice = cycle === "yearly" ? el.dataset.yearly : el.dataset.monthly;
+        if (nextPrice) el.textContent = nextPrice;
+      });
+
+      subnoteEls.forEach((el) => {
+        el.textContent = cycle === "yearly" ? "no plano anual (cobrado anualmente)" : "no plano mensal";
+      });
+
+      planBtns.forEach((btn) => {
+        const planId = btn.dataset.planId || "vps-pro";
+        btn.href = `https://hub.agillex.com.br/checkout?modulo=vps&plano=${planId}&ciclo=${cycle}`;
+      });
+    }
+
+    cycleBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cycle = btn.dataset.cycle === "yearly" ? "yearly" : "monthly";
+        updateVpsCycle(cycle);
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", initVpsCloudPricing);
+  document.addEventListener("astro:page-load", initVpsCloudPricing);
+</script>

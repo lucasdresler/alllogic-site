@@ -70,7 +70,6 @@ export const contatoContent: ContatoContent = {
       message: {
         label: "Mensagem",
         requiredMessage: "Conte um pouco sobre o desafio ou o que gostaria de melhorar.",
-        minLengthMessage: "Conte um pouco mais — isso nos ajuda a entender melhor o cenário.",
         hint: "Descreva livremente: um problema, uma ideia, algo que gostaria de melhorar.",
       },
     },
@@ -78,8 +77,7 @@ export const contatoContent: ContatoContent = {
       "Os dados enviados neste formulário são usados apenas para entender o cenário da sua empresa e responder ao seu contato.",
     submitLabel: "Vamos conversar",
     sendingLabel: "Enviando…",
-    successMessage:
-      "Mensagem enviada. Obrigado por compartilhar o cenário da sua empresa. Em breve entraremos em contato pelos dados informados.",
+    successMessage: "Mensagem enviada, em breve entraremos em contato.",
     errorMessage: "Não foi possível enviar sua mensagem agora. Tente novamente em instantes.",
   },
   closing:

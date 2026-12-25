@@ -196,7 +196,7 @@ const items = [
 
             <div class="hosting-section__card-action">
               <a
-                href={`https://hub.alllogiconline.com.br/checkout?modulo=hospedagem&plano=${plan.id}&ciclo=monthly`}
+                href={`https://hub.agillex.com.br/checkout?modulo=hospedagem&plano=${plan.id}&ciclo=monthly`}
                 class="hosting-card__btn js-hosting-plan-btn"
                 data-plan-id={plan.id}
                 data-plan={plan.name}
@@ -254,7 +254,7 @@ const items = [
 
       planBtns.forEach((btn) => {
         const planId = btn.getAttribute("data-plan-id") || "profissional";
-        let checkoutUrl = `https://hub.alllogiconline.com.br/checkout?modulo=hospedagem&plano=${planId}&ciclo=${currentCycle}`;
+        let checkoutUrl = `https://hub.agillex.com.br/checkout?modulo=hospedagem&plano=${planId}&ciclo=${currentCycle}`;
         if (domain && domain.trim() !== "") {
           checkoutUrl += `&dominio=${encodeURIComponent(domain.trim())}`;
         }
