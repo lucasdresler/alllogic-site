@@ -168,7 +168,7 @@ const items = [
 
             <div class="hosting-section__card-action">
               <a
-                href={`https://hub.agillex.com.br/checkout?modulo=vps&plano=${plan.id}&ciclo=monthly`}
+                href={`/checkout/?modulo=vps&plano=${plan.id}&ciclo=monthly`}
                 class="hosting-card__btn js-vps-plan-btn"
                 data-plan-id={plan.id}
                 data-plan-name={plan.name}
@@ -206,7 +206,7 @@ const items = [
 
       planBtns.forEach((btn) => {
         const planId = btn.dataset.planId || "vps-pro";
-        btn.href = `https://hub.agillex.com.br/checkout?modulo=vps&plano=${planId}&ciclo=${cycle}`;
+        btn.href = `/checkout/?modulo=vps&plano=${planId}&ciclo=${cycle}`;
       });
     }
 

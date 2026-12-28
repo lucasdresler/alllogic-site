@@ -1,0 +1,831 @@
+---
+import Container from "../layout/Container.astro";
+import { ALLLOGIC_MODULES, ALLLOGIC_PLANS } from "../../content/checkout";
+import "./alllogic-checkout.css";
+
+const serializedModules = JSON.stringify(ALLLOGIC_MODULES);
+const serializedPlans = JSON.stringify(ALLLOGIC_PLANS);
+---
+
+<section class="al-checkout" data-al-checkout data-modules={serializedModules} data-plans={serializedPlans}>
+  <Container>
+    <div class="al-checkout__header">
+      <span class="al-checkout__eyebrow">Checkout Oficial AllLogic Online</span>
+      <h1 class="al-checkout__title" id="al-checkout-title">
+        Contratação Segura de Hospedagem cPanel
+      </h1>
+      <p class="al-checkout__subtitle" id="al-checkout-subtitle">
+        Ativação automatizada em servidores CloudLinux NVMe com SSL grátis e gestão técnica de DNS inclusa.
+      </p>
+    </div>
+
+    <div class="al-checkout__modules" role="tablist" aria-label="Serviços AllLogic Online">
+      {ALLLOGIC_MODULES.map((mod) => (
+        <button
+          type="button"
+          class="al-checkout__module-btn js-al-module-btn"
+          data-module={mod.id}
+        >
+          {mod.label}
+        </button>
+      ))}
+    </div>
+
+    <div id="al-checkout-options-bar" class="al-checkout__options-bar">
+      <div class="al-checkout__cycle-group" id="al-cycle-group">
+        <button type="button" class="al-checkout__cycle-btn is-active js-al-cycle-btn" data-cycle="monthly">
+          Mensal
+        </button>
+        <button type="button" class="al-checkout__cycle-btn js-al-cycle-btn" data-cycle="yearly">
+          <span>Anual</span>
+          <span class="al-checkout__cycle-badge">-20% OFF</span>
+        </button>
+      </div>
+      <span class="al-checkout__domain-bonus" id="al-domain-bonus" hidden>
+        🎁 1º ano de Domínio .com.br grátis incluso
+      </span>
+      <span class="al-checkout__domain-bonus" id="al-domain-yearly-badge" hidden>
+        🔒 Cobrança Anual — Registro Oficial por 12 meses
+      </span>
+    </div>
+
+    <!-- Tela de Projetos sob Medida (Sites / Sistemas) -->
+    <div class="al-checkout__card al-checkout__sites-box" id="al-sites-panel" hidden>
+      <h2 class="al-checkout__card-title">Projetos Web e Sistemas Sob Medida</h2>
+      <p style="color: var(--color-text-muted); line-height: 1.65;">
+        Sites institucionais, landing pages de alta conversão, portais e sistemas web personalizados passam por um diagnóstico técnico gratuito para levantamento de escopo, prazo e investimento antes da contratação oficial.
+      </p>
+      <div class="al-checkout__sites-actions">
+        <a href="/contato/" class="al-checkout__btn-primary">
+          Solicitar Diagnóstico Gratuito →
+        </a>
+        <a
+          href="https://wa.me/5511966381915?text=Ol%C3%A1!%20Gostaria%20de%20contratar%20a%20cria%C3%A7%C3%A3o%20de%20um%20site%20ou%20sistema%20sob%20medida%20com%20a%20AllLogic%20Online."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="al-checkout__btn-secondary"
+        >
+          Falar no WhatsApp Oficial
+        </a>
+      </div>
+    </div>
+
+    <!-- Tela de Sucesso -->
+    <div class="al-checkout__card al-checkout__result" id="al-success-panel" hidden>
+      <h2 id="al-success-title" style="font-size: 1.5rem; font-weight: 800; color: var(--color-primary); margin-bottom: 0.5rem;"></h2>
+      <p id="al-success-message" style="color: var(--color-text-muted); margin-bottom: 1.25rem; line-height: 1.6;"></p>
+
+      <div class="al-checkout__cpanel-box" id="al-cpanel-box" hidden>
+        <div style="font-weight: 700; color: var(--color-primary); margin-bottom: 0.6rem;">
+          Dados de Acesso da Sua Hospedagem
+        </div>
+        <div class="al-checkout__cpanel-row">
+          <span>Domínio:</span>
+          <strong id="al-cpanel-domain"></strong>
+        </div>
+        <div class="al-checkout__cpanel-row">
+          <span>Painel cPanel:</span>
+          <a id="al-cpanel-url" href="#" target="_blank" rel="noopener noreferrer" style="font-weight: 700;"></a>
+        </div>
+        <div class="al-checkout__cpanel-row">
+          <span>Usuário:</span>
+          <code id="al-cpanel-user" style="font-weight: 700;"></code>
+        </div>
+        <div class="al-checkout__cpanel-row">
+          <span>Senha:</span>
+          <span id="al-cpanel-pass" style="font-weight: 600;"></span>
+        </div>
+        <div style="margin-top: 0.65rem; font-size: 0.78rem; color: var(--color-text-muted);">
+          Nameservers (DNS): <code>ns1.alllogiconline.com.br</code> / <code>ns2.alllogiconline.com.br</code>
+        </div>
+      </div>
+
+      <div style="margin: 1rem auto; max-width: 420px; text-align: left;" class="al-checkout__total-box">
+        <div class="al-checkout__total-row">
+          <span>Serviço / Plano:</span>
+          <strong id="al-success-plan"></strong>
+        </div>
+        <div class="al-checkout__total-row" style="margin-bottom: 0;">
+          <span>Status:</span>
+          <strong id="al-success-status"></strong>
+        </div>
+      </div>
+
+      <div id="al-external-pay-wrap" style="margin: 1.25rem 0;" hidden>
+        <a id="al-external-pay-link" href="#" target="_blank" rel="noopener noreferrer" class="al-checkout__btn-primary">
+          Abrir Cobrança Segura Asaas
+        </a>
+      </div>
+
+      <div style="margin-top: 1.25rem;">
+        <a href="/dominios-e-hospedagem/" class="al-checkout__btn-secondary">
+          Voltar para Domínios e Hospedagem
+        </a>
+      </div>
+    </div>
+
+    <!-- Tela PIX -->
+    <div class="al-checkout__card al-checkout__result" id="al-pix-panel" hidden>
+      <span class="al-checkout__eyebrow">Pagamento Instantâneo PIX</span>
+      <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--color-primary); margin-bottom: 0.45rem;">
+        Pague via PIX para ativação imediata
+      </h2>
+      <p style="color: var(--color-text-muted); font-size: 0.92rem; margin-bottom: 1rem;">
+        Escaneie o QR Code no aplicativo do seu banco ou utilize o código Copia e Cola abaixo.
+      </p>
+      <div id="al-pix-qr-wrap" style="display: inline-block; padding: 0.75rem; background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-md);">
+        <img id="al-pix-qr-img" src="" alt="QR Code PIX" width="200" height="200" />
+      </div>
+      <div class="al-checkout__pix-box">
+        <input id="al-pix-copy-input" type="text" readonly class="al-checkout__pix-input" />
+        <button type="button" id="al-pix-copy-btn" class="al-checkout__btn-primary" style="padding: 0.5rem 0.9rem; font-size: 0.82rem;">
+          Copiar
+        </button>
+      </div>
+      <p style="color: var(--color-success); font-size: 0.88rem; font-weight: 600;">
+        Aguardando confirmação bancária... (atualização automática)
+      </p>
+    </div>
+
+    <!-- Formulário Principal + Resumo -->
+    <div class="al-checkout__grid" id="al-main-grid">
+      <div class="al-checkout__card">
+        <h2 class="al-checkout__card-title">Dados Cadastrais e Pagamento</h2>
+        <form id="al-checkout-form" class="al-checkout__form">
+          <div>
+            <label class="al-checkout__label" for="al-person-type">Tipo de Cadastro *</label>
+            <select id="al-person-type" class="al-checkout__input">
+              <option value="pj">Pessoa Jurídica (CNPJ)</option>
+              <option value="pf">Pessoa Física (CPF)</option>
+            </select>
+          </div>
+
+          <div id="al-company-wrap">
+            <label class="al-checkout__label" for="al-company-name">Razão Social *</label>
+            <input id="al-company-name" type="text" class="al-checkout__input" placeholder="Ex: Empresa Exemplo Ltda" required />
+          </div>
+
+          <div id="al-domain-wrap">
+            <label class="al-checkout__label" id="al-domain-label" for="al-domain-input">Domínio Principal *</label>
+            <input id="al-domain-input" type="text" class="al-checkout__input" placeholder="Ex: suaempresa.com.br" required />
+            <p class="al-checkout__hint" id="al-domain-hint">
+              Informe o domínio que será configurado neste serviço.
+            </p>
+          </div>
+
+          <div class="al-checkout__row">
+            <div>
+              <label class="al-checkout__label" id="al-name-label" for="al-name">Nome do Responsável *</label>
+              <input id="al-name" type="text" class="al-checkout__input" placeholder="Nome completo" required />
+            </div>
+            <div>
+              <label class="al-checkout__label" id="al-doc-label" for="al-doc">CNPJ *</label>
+              <input id="al-doc" type="text" class="al-checkout__input" placeholder="00.000.000/0000-00" required />
+            </div>
+          </div>
+
+          <div class="al-checkout__row">
+            <div>
+              <label class="al-checkout__label" for="al-postal-code">CEP *</label>
+              <input id="al-postal-code" type="text" inputmode="numeric" maxlength="9" class="al-checkout__input" placeholder="00000-000" required />
+            </div>
+            <div>
+              <label class="al-checkout__label" for="al-address">Logradouro *</label>
+              <input id="al-address" type="text" class="al-checkout__input" placeholder="Rua, Avenida..." required />
+            </div>
+          </div>
+
+          <div class="al-checkout__row">
+            <div>
+              <label class="al-checkout__label" for="al-address-number">Número *</label>
+              <input id="al-address-number" type="text" class="al-checkout__input" placeholder="Ex: 123 ou S/N" required />
+            </div>
+            <div>
+              <label class="al-checkout__label" for="al-complement">Complemento</label>
+              <input id="al-complement" type="text" class="al-checkout__input" placeholder="Sala, Bloco, Apto..." />
+            </div>
+          </div>
+
+          <div class="al-checkout__row">
+            <div>
+              <label class="al-checkout__label" for="al-neighborhood">Bairro *</label>
+              <input id="al-neighborhood" type="text" class="al-checkout__input" placeholder="Bairro" required />
+            </div>
+            <div>
+              <label class="al-checkout__label" for="al-city">Cidade / UF *</label>
+              <div style="display: grid; grid-template-columns: 1fr 76px; gap: 8px;">
+                <input id="al-city" type="text" class="al-checkout__input" placeholder="Cidade" required />
+                <input id="al-state" type="text" maxlength="2" class="al-checkout__input" placeholder="UF" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="al-checkout__row">
+            <div>
+              <label class="al-checkout__label" for="al-email">E-mail de Acesso *</label>
+              <input id="al-email" type="email" class="al-checkout__input" placeholder="seu@email.com" required />
+            </div>
+            <div>
+              <label class="al-checkout__label" for="al-phone">WhatsApp com DDD *</label>
+              <input id="al-phone" type="tel" class="al-checkout__input" placeholder="(11) 90000-0000" required />
+            </div>
+          </div>
+
+          <div>
+            <label class="al-checkout__label">Forma de Pagamento</label>
+            <div class="al-checkout__methods">
+              <button type="button" class="al-checkout__method-btn is-active js-al-method-btn" data-method="CREDIT_CARD">Crédito</button>
+              <button type="button" class="al-checkout__method-btn js-al-method-btn" data-method="DEBIT_CARD">Débito</button>
+              <button type="button" class="al-checkout__method-btn js-al-method-btn" data-method="PIX">PIX</button>
+              <button type="button" class="al-checkout__method-btn js-al-method-btn" data-method="BOLETO">Boleto</button>
+            </div>
+
+            <div id="al-card-fields" style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <div>
+                <label class="al-checkout__label" for="al-card-number">Número do Cartão de Crédito *</label>
+                <input id="al-card-number" type="text" class="al-checkout__input" placeholder="0000 0000 0000 0000" required />
+              </div>
+              <div>
+                <label class="al-checkout__label" for="al-card-holder">Nome impresso no Cartão *</label>
+                <input id="al-card-holder" type="text" class="al-checkout__input" placeholder="NOME COMO NO CARTÃO" required />
+              </div>
+              <div class="al-checkout__row">
+                <div>
+                  <label class="al-checkout__label" for="al-card-expiry">Validade (MM/AA) *</label>
+                  <input id="al-card-expiry" type="text" maxlength="5" class="al-checkout__input" placeholder="12/28" required />
+                </div>
+                <div>
+                  <label class="al-checkout__label" for="al-card-ccv">Código CVV *</label>
+                  <input id="al-card-ccv" type="password" maxlength="4" class="al-checkout__input" placeholder="123" required />
+                </div>
+              </div>
+            </div>
+
+            <div id="al-debit-note" class="al-checkout__method-note" hidden>
+              Cartão de Débito (3DS): geraremos o link oficial do Asaas com autenticação bancária 3DS para concluir no débito.
+            </div>
+            <div id="al-pix-note" class="al-checkout__method-note" hidden>
+              PIX Instantâneo: QR Code dinâmico e código Copia e Cola gerados na hora para ativação automática.
+            </div>
+            <div id="al-boleto-note" class="al-checkout__method-note" hidden>
+              Boleto Bancário: gerado com vencimento em 3 dias e QR Code PIX impresso para compensação rápida.
+            </div>
+          </div>
+
+          <div id="al-checkout-error" class="al-checkout__error" role="alert" hidden></div>
+
+          <button type="submit" id="al-checkout-submit" class="al-checkout__submit">
+            Confirmar Contratação
+          </button>
+
+          <div id="al-hosting-guarantee" class="al-checkout__guarantee" hidden>
+            <strong>Garantia Incondicional de 7 Dias:</strong> cancelamento integral da hospedagem em até 7 dias.
+            <br />
+            * O registro de domínio possui taxa pública definitiva no Registro.br/ICANN em seu CPF/CNPJ e não é reembolsável.
+          </div>
+        </form>
+      </div>
+
+      <div class="al-checkout__card">
+        <h2 class="al-checkout__card-title">Resumo do Serviço</h2>
+        <div id="al-plans-list" class="al-checkout__plans-list"></div>
+
+        <div class="al-checkout__features">
+          <div class="al-checkout__features-title">Recursos inclusos:</div>
+          <ul id="al-features-list" class="al-checkout__features-list"></ul>
+        </div>
+
+        <div class="al-checkout__total-box">
+          <div class="al-checkout__total-row">
+            <span>Ciclo de Cobrança:</span>
+            <strong id="al-summary-cycle">Mensal</strong>
+          </div>
+          <div class="al-checkout__total-final">
+            <strong>Total:</strong>
+            <div style="text-align: right;">
+              <span id="al-summary-total" class="al-checkout__total-value">R$ 0,00</span>
+              <span id="al-summary-period" style="display: block; font-size: 0.78rem; color: var(--color-text-muted);"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<script>
+  const CHECKOUT_API_BASE = "https://hub.agillex.com.br";
+
+  function readCookie(name: string): string {
+    const prefix = `${name}=`;
+    const match = document.cookie.split("; ").find((part) => part.startsWith(prefix));
+    return match ? decodeURIComponent(match.slice(prefix.length)) : "";
+  }
+
+  function formatBrl(value: number): string {
+    return `R$ ${value.toFixed(2).replace(".", ",")}`;
+  }
+
+  function initAllLogicCheckout(): void {
+    const root = document.querySelector<HTMLElement>("[data-al-checkout]");
+    if (!root || root.dataset.initialized === "true") return;
+    root.dataset.initialized = "true";
+
+    const modules = JSON.parse(root.dataset.modules || "[]") as Array<{
+      id: "dominio" | "hospedagem" | "vps" | "sites";
+      label: string;
+      title: string;
+      subtitle: string;
+    }>;
+    const plans = JSON.parse(root.dataset.plans || "[]") as Array<{
+      id: string;
+      name: string;
+      module: "dominio" | "hospedagem" | "vps";
+      badge?: string;
+      tagline: string;
+      priceMonthly: number;
+      priceYearlyMonthly: number;
+      annualTotal: number;
+      freeDomain?: boolean;
+      features: string[];
+    }>;
+
+    const params = new URLSearchParams(window.location.search);
+    const paramModule = (params.get("modulo") || "hospedagem").toLowerCase();
+    const validModule = modules.some((m) => m.id === paramModule)
+      ? (paramModule as "dominio" | "hospedagem" | "vps" | "sites")
+      : "hospedagem";
+
+    let selectedModule: "dominio" | "hospedagem" | "vps" | "sites" = validModule;
+    let selectedCycle: "monthly" | "yearly" =
+      selectedModule === "dominio" || params.get("ciclo") === "yearly" ? "yearly" : "monthly";
+    let selectedPlanId = params.get("plano") || "";
+    let billingMethod: "CREDIT_CARD" | "DEBIT_CARD" | "PIX" | "BOLETO" = "CREDIT_CARD";
+    let pixPollTimer: ReturnType<typeof setInterval> | null = null;
+
+    const titleEl = document.getElementById("al-checkout-title")!;
+    const subtitleEl = document.getElementById("al-checkout-subtitle")!;
+    const optionsBarEl = document.getElementById("al-checkout-options-bar")!;
+    const cycleGroupEl = document.getElementById("al-cycle-group")!;
+    const domainBonusEl = document.getElementById("al-domain-bonus")!;
+    const domainYearlyBadgeEl = document.getElementById("al-domain-yearly-badge")!;
+    const sitesPanelEl = document.getElementById("al-sites-panel")!;
+    const mainGridEl = document.getElementById("al-main-grid")!;
+    const successPanelEl = document.getElementById("al-success-panel")!;
+    const pixPanelEl = document.getElementById("al-pix-panel")!;
+
+    const moduleBtns = root.querySelectorAll<HTMLButtonElement>(".js-al-module-btn");
+    const cycleBtns = root.querySelectorAll<HTMLButtonElement>(".js-al-cycle-btn");
+    const methodBtns = root.querySelectorAll<HTMLButtonElement>(".js-al-method-btn");
+
+    const personTypeEl = document.getElementById("al-person-type") as HTMLSelectElement;
+    const companyWrapEl = document.getElementById("al-company-wrap")!;
+    const companyNameEl = document.getElementById("al-company-name") as HTMLInputElement;
+    const domainWrapEl = document.getElementById("al-domain-wrap")!;
+    const domainLabelEl = document.getElementById("al-domain-label")!;
+    const domainHintEl = document.getElementById("al-domain-hint")!;
+    const domainInputEl = document.getElementById("al-domain-input") as HTMLInputElement;
+    const nameLabelEl = document.getElementById("al-name-label")!;
+    const nameEl = document.getElementById("al-name") as HTMLInputElement;
+    const docLabelEl = document.getElementById("al-doc-label")!;
+    const docEl = document.getElementById("al-doc") as HTMLInputElement;
+    const postalCodeEl = document.getElementById("al-postal-code") as HTMLInputElement;
+    const addressEl = document.getElementById("al-address") as HTMLInputElement;
+    const addressNumberEl = document.getElementById("al-address-number") as HTMLInputElement;
+    const complementEl = document.getElementById("al-complement") as HTMLInputElement;
+    const neighborhoodEl = document.getElementById("al-neighborhood") as HTMLInputElement;
+    const cityEl = document.getElementById("al-city") as HTMLInputElement;
+    const stateEl = document.getElementById("al-state") as HTMLInputElement;
+    const emailEl = document.getElementById("al-email") as HTMLInputElement;
+    const phoneEl = document.getElementById("al-phone") as HTMLInputElement;
+
+    const cardFieldsEl = document.getElementById("al-card-fields")!;
+    const cardNumberEl = document.getElementById("al-card-number") as HTMLInputElement;
+    const cardHolderEl = document.getElementById("al-card-holder") as HTMLInputElement;
+    const cardExpiryEl = document.getElementById("al-card-expiry") as HTMLInputElement;
+    const cardCcvEl = document.getElementById("al-card-ccv") as HTMLInputElement;
+    const debitNoteEl = document.getElementById("al-debit-note")!;
+    const pixNoteEl = document.getElementById("al-pix-note")!;
+    const boletoNoteEl = document.getElementById("al-boleto-note")!;
+    const errorEl = document.getElementById("al-checkout-error")!;
+    const submitBtnEl = document.getElementById("al-checkout-submit") as HTMLButtonElement;
+    const guaranteeEl = document.getElementById("al-hosting-guarantee")!;
+
+    const plansListEl = document.getElementById("al-plans-list")!;
+    const featuresListEl = document.getElementById("al-features-list")!;
+    const summaryCycleEl = document.getElementById("al-summary-cycle")!;
+    const summaryTotalEl = document.getElementById("al-summary-total")!;
+    const summaryPeriodEl = document.getElementById("al-summary-period")!;
+
+    const initialDomain = params.get("dominio") || window.sessionStorage.getItem("selectedDomain") || "";
+    if (initialDomain) {
+      domainInputEl.value = initialDomain.trim().toLowerCase();
+    }
+
+    function getCurrentPlan() {
+      const modulePlans = plans.filter((p) => p.module === selectedModule);
+      return (
+        modulePlans.find((p) => p.id === selectedPlanId) ||
+        modulePlans[0] ||
+        plans[0]
+      );
+    }
+
+    function getPlanTotal(plan: typeof plans[number]): number {
+      if (plan.module === "dominio") return plan.annualTotal;
+      return selectedCycle === "yearly" ? plan.annualTotal : plan.priceMonthly;
+    }
+
+    function render(): void {
+      const modMeta = modules.find((m) => m.id === selectedModule) || modules[0];
+      titleEl.textContent = modMeta.title;
+      subtitleEl.textContent = modMeta.subtitle;
+
+      moduleBtns.forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.module === selectedModule);
+      });
+
+      if (selectedModule === "sites") {
+        optionsBarEl.hidden = true;
+        mainGridEl.hidden = true;
+        sitesPanelEl.hidden = false;
+        return;
+      }
+
+      sitesPanelEl.hidden = true;
+      mainGridEl.hidden = false;
+      optionsBarEl.hidden = false;
+
+      const currentPlan = getCurrentPlan();
+      selectedPlanId = currentPlan.id;
+      const isDomain = selectedModule === "dominio";
+      const isYearly = isDomain || selectedCycle === "yearly";
+
+      cycleGroupEl.hidden = isDomain;
+      domainYearlyBadgeEl.hidden = !isDomain;
+      domainBonusEl.hidden = !(selectedModule === "hospedagem" && isYearly && currentPlan.freeDomain);
+      guaranteeEl.hidden = selectedModule !== "hospedagem";
+
+      cycleBtns.forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.cycle === selectedCycle);
+      });
+
+      domainWrapEl.hidden = selectedModule === "vps";
+      domainInputEl.required = selectedModule === "hospedagem" || selectedModule === "dominio";
+      if (isDomain) {
+        domainLabelEl.textContent = "Domínio Desejado *";
+        domainHintEl.textContent = "O registro oficial será feito sob o CPF/CNPJ informado com gestão de DNS AllLogic Online.";
+      } else {
+        domainLabelEl.textContent = "Domínio Principal do Site *";
+        domainHintEl.textContent = isYearly && currentPlan.freeDomain
+          ? "1º ano do registro deste domínio .com.br incluso gratuitamente no plano anual!"
+          : "Informe o domínio que será configurado neste plano cPanel.";
+      }
+
+      // Plan cards
+      plansListEl.textContent = "";
+      const modulePlans = plans.filter((p) => p.module === selectedModule);
+      modulePlans.forEach((plan) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `al-checkout__plan-card ${plan.id === currentPlan.id ? "is-selected" : ""}`;
+
+        const left = document.createElement("div");
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "al-checkout__plan-name";
+        nameSpan.textContent = plan.name;
+        left.appendChild(nameSpan);
+        if (plan.badge) {
+          const badge = document.createElement("span");
+          badge.className = "al-checkout__plan-badge";
+          badge.textContent = plan.badge;
+          left.appendChild(badge);
+        }
+        const tag = document.createElement("span");
+        tag.className = "al-checkout__plan-tagline";
+        tag.textContent = plan.tagline;
+        left.appendChild(tag);
+
+        const right = document.createElement("div");
+        right.className = "al-checkout__plan-price";
+        const amountSpan = document.createElement("span");
+        amountSpan.className = "al-checkout__plan-amount";
+        amountSpan.textContent = plan.module === "dominio"
+          ? formatBrl(plan.annualTotal)
+          : formatBrl(isYearly ? plan.priceYearlyMonthly : plan.priceMonthly);
+        const periodSpan = document.createElement("span");
+        periodSpan.className = "al-checkout__plan-period";
+        periodSpan.textContent = plan.module === "dominio" ? "/ano" : "/mês";
+        right.appendChild(amountSpan);
+        right.appendChild(periodSpan);
+
+        btn.appendChild(left);
+        btn.appendChild(right);
+        btn.addEventListener("click", () => {
+          selectedPlanId = plan.id;
+          render();
+        });
+        plansListEl.appendChild(btn);
+      });
+
+      featuresListEl.textContent = "";
+      currentPlan.features.forEach((feat) => {
+        const li = document.createElement("li");
+        li.textContent = feat;
+        featuresListEl.appendChild(li);
+      });
+
+      const total = getPlanTotal(currentPlan);
+      summaryCycleEl.textContent = isDomain
+        ? "Anual (12 meses)"
+        : isYearly
+          ? "Anual (-20% OFF)"
+          : "Mensal";
+      summaryTotalEl.textContent = formatBrl(total);
+      summaryPeriodEl.textContent = isYearly ? "cobrado anualmente" : "cobrado mensalmente";
+
+      submitBtnEl.textContent = billingMethod === "PIX"
+        ? `Gerar PIX de ${formatBrl(total)}`
+        : `Confirmar Contratação (${formatBrl(total)})`;
+    }
+
+    function updatePersonType(): void {
+      const isPj = personTypeEl.value === "pj";
+      companyWrapEl.hidden = !isPj;
+      companyNameEl.required = isPj;
+      nameLabelEl.textContent = isPj ? "Nome do Responsável *" : "Seu Nome Completo *";
+      docLabelEl.textContent = isPj ? "CNPJ *" : "CPF *";
+      docEl.placeholder = isPj ? "00.000.000/0000-00" : "000.000.000-00";
+    }
+
+    function updatePaymentMethod(): void {
+      methodBtns.forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.method === billingMethod);
+      });
+      const isCard = billingMethod === "CREDIT_CARD";
+      cardFieldsEl.hidden = !isCard;
+      cardFieldsEl.style.display = isCard ? "flex" : "none";
+      cardNumberEl.required = isCard;
+      cardHolderEl.required = isCard;
+      cardExpiryEl.required = isCard;
+      cardCcvEl.required = isCard;
+      debitNoteEl.hidden = billingMethod !== "DEBIT_CARD";
+      pixNoteEl.hidden = billingMethod !== "PIX";
+      boletoNoteEl.hidden = billingMethod !== "BOLETO";
+      render();
+    }
+
+    function showSuccessPanel(data: {
+      status: string;
+      plan?: string;
+      message?: string;
+      invoiceUrl?: string;
+      bankSlipUrl?: string;
+      provisioning?: {
+        domain: string;
+        cpanelUrl: string;
+        username: string;
+        password?: string;
+      } | null;
+    }): void {
+      mainGridEl.hidden = true;
+      optionsBarEl.hidden = true;
+      pixPanelEl.hidden = true;
+      successPanelEl.hidden = false;
+
+      document.getElementById("al-success-title")!.textContent =
+        data.status === "pending"
+          ? "Aguardando confirmação do pagamento"
+          : "Contratação Confirmada!";
+      document.getElementById("al-success-message")!.textContent = data.message || "";
+      document.getElementById("al-success-plan")!.textContent = data.plan || getCurrentPlan().name;
+      document.getElementById("al-success-status")!.textContent =
+        data.status === "pending" ? "PAGAMENTO EM PROCESSAMENTO" : "ATIVO";
+
+      const extWrap = document.getElementById("al-external-pay-wrap")!;
+      const extLink = document.getElementById("al-external-pay-link") as HTMLAnchorElement;
+      const payUrl = data.bankSlipUrl || data.invoiceUrl;
+      if (data.status === "pending" && payUrl) {
+        extWrap.hidden = false;
+        extLink.href = payUrl;
+        extLink.textContent = data.bankSlipUrl ? "Abrir Boleto Bancário" : "Abrir Checkout Seguro Asaas (Débito)";
+      } else {
+        extWrap.hidden = true;
+      }
+
+      const cpanelBox = document.getElementById("al-cpanel-box")!;
+      if (data.provisioning) {
+        cpanelBox.hidden = false;
+        document.getElementById("al-cpanel-domain")!.textContent = data.provisioning.domain;
+        const cpanelUrlEl = document.getElementById("al-cpanel-url") as HTMLAnchorElement;
+        cpanelUrlEl.href = data.provisioning.cpanelUrl;
+        cpanelUrlEl.textContent = data.provisioning.cpanelUrl;
+        document.getElementById("al-cpanel-user")!.textContent = data.provisioning.username;
+        document.getElementById("al-cpanel-pass")!.textContent = data.provisioning.password || "Enviada via WhatsApp";
+      } else {
+        cpanelBox.hidden = true;
+      }
+    }
+
+    moduleBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedModule = btn.dataset.module as typeof selectedModule;
+        selectedPlanId = "";
+        if (selectedModule === "dominio") {
+          selectedCycle = "yearly";
+        }
+        render();
+      });
+    });
+
+    cycleBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedCycle = btn.dataset.cycle === "yearly" ? "yearly" : "monthly";
+        render();
+      });
+    });
+
+    methodBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        billingMethod = btn.dataset.method as typeof billingMethod;
+        updatePaymentMethod();
+      });
+    });
+
+    personTypeEl.addEventListener("change", updatePersonType);
+
+    domainInputEl.addEventListener("change", () => {
+      if (selectedModule !== "dominio") return;
+      const val = domainInputEl.value.trim().toLowerCase();
+      if (val.endsWith(".com.br")) selectedPlanId = "dominio-com-br";
+      else if (val.endsWith(".net.br")) selectedPlanId = "dominio-net-br";
+      else if (val.endsWith(".com")) selectedPlanId = "dominio-com";
+      render();
+    });
+
+    postalCodeEl.addEventListener("input", async () => {
+      const digits = postalCodeEl.value.replace(/\D/g, "").slice(0, 8);
+      postalCodeEl.value = digits.replace(/^(\d{5})(\d)/, "$1-$2");
+      if (digits.length === 8) {
+        try {
+          const r = await fetch(`https://viacep.com.br/ws/${digits}/json/`);
+          const d = await r.json();
+          if (!d.erro) {
+            if (!addressEl.value) addressEl.value = d.logradouro || "";
+            if (!neighborhoodEl.value) neighborhoodEl.value = d.bairro || "";
+            if (!cityEl.value) cityEl.value = d.localidade || "";
+            if (!stateEl.value) stateEl.value = d.uf || "";
+          }
+        } catch {
+          // preenchimento manual permanece disponível
+        }
+      }
+    });
+
+    document.getElementById("al-pix-copy-btn")?.addEventListener("click", () => {
+      const input = document.getElementById("al-pix-copy-input") as HTMLInputElement;
+      if (!input?.value) return;
+      navigator.clipboard.writeText(input.value);
+      const btn = document.getElementById("al-pix-copy-btn")!;
+      btn.textContent = "Copiado!";
+      setTimeout(() => {
+        btn.textContent = "Copiar";
+      }, 2500);
+    });
+
+    const formEl = document.getElementById("al-checkout-form") as HTMLFormElement;
+    formEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorEl.hidden = true;
+      submitBtnEl.disabled = true;
+      submitBtnEl.textContent = "Processando...";
+
+      try {
+        const currentPlan = getCurrentPlan();
+        const domainVal = domainInputEl.value.trim().toLowerCase();
+        if ((selectedModule === "hospedagem" || selectedModule === "dominio") && !domainVal) {
+          throw new Error(
+            selectedModule === "dominio"
+              ? "Informe o domínio que deseja registrar."
+              : "Informe o domínio principal do site."
+          );
+        }
+
+        let creditCard: Record<string, string> | undefined;
+        if (billingMethod === "CREDIT_CARD") {
+          const parts = cardExpiryEl.value.split("/");
+          if (parts.length !== 2) {
+            throw new Error("Informe a validade do cartão no formato MM/AA.");
+          }
+          const expiryMonth = parts[0].trim();
+          const expiryYear = parts[1].trim().length === 2 ? `20${parts[1].trim()}` : parts[1].trim();
+          creditCard = {
+            holderName: cardHolderEl.value.trim().toUpperCase(),
+            number: cardNumberEl.value.trim(),
+            expiryMonth,
+            expiryYear,
+            ccv: cardCcvEl.value.trim(),
+          };
+        }
+
+        const refCode = (params.get("ref") || readCookie("alllogic_partner_ref_client")).trim().toUpperCase();
+        const refAt = params.get("ref_at") || readCookie("alllogic_partner_ref_client_clicked_at");
+        const refProof = params.get("ref_proof") || readCookie("alllogic_partner_ref_client_click_proof");
+
+        const payload = {
+          name: nameEl.value.trim(),
+          email: emailEl.value.trim().toLowerCase(),
+          phone: phoneEl.value.trim(),
+          cpfCnpj: docEl.value.trim(),
+          companyName: personTypeEl.value === "pj" ? companyNameEl.value.trim() : nameEl.value.trim(),
+          personType: personTypeEl.value,
+          postalCode: postalCodeEl.value.trim(),
+          address: addressEl.value.trim(),
+          addressNumber: addressNumberEl.value.trim(),
+          complement: complementEl.value.trim(),
+          neighborhood: neighborhoodEl.value.trim(),
+          city: cityEl.value.trim(),
+          state: stateEl.value.trim().toUpperCase(),
+          planId: currentPlan.id,
+          cycle: selectedModule === "dominio" ? "yearly" : selectedCycle,
+          billingMethod,
+          isTrial: false,
+          domain: domainVal,
+          creditCard,
+          affiliateCode: refCode || undefined,
+          affiliateClickedAt: refAt || undefined,
+          affiliateClickProof: refProof || undefined,
+        };
+
+        const res = await fetch(`${CHECKOUT_API_BASE}/api/checkout`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || "Não foi possível processar a contratação.");
+        }
+
+        if (data.billingMethod === "PIX" && data.copyPaste) {
+          mainGridEl.hidden = true;
+          optionsBarEl.hidden = true;
+          pixPanelEl.hidden = false;
+          const qrImg = document.getElementById("al-pix-qr-img") as HTMLImageElement;
+          const qrWrap = document.getElementById("al-pix-qr-wrap")!;
+          if (data.qrCodeBase64) {
+            qrWrap.hidden = false;
+            qrImg.src = `data:image/png;base64,${data.qrCodeBase64}`;
+          } else {
+            qrWrap.hidden = true;
+          }
+          (document.getElementById("al-pix-copy-input") as HTMLInputElement).value = data.copyPaste;
+
+          let paidPolls = 0;
+          if (pixPollTimer) clearInterval(pixPollTimer);
+          pixPollTimer = setInterval(async () => {
+            try {
+              const tokenQuery = data.statusToken ? `&statusToken=${encodeURIComponent(data.statusToken)}` : "";
+              const statusUrl = `${CHECKOUT_API_BASE}/api/checkout/status?paymentId=${encodeURIComponent(data.paymentId)}&domain=${encodeURIComponent(domainVal)}&planId=${encodeURIComponent(currentPlan.id)}${tokenQuery}`;
+              const pollRes = await fetch(statusUrl);
+              const pollData = await pollRes.json();
+              if (pollData.isPaid) {
+                if (selectedModule === "hospedagem" && !pollData.provisioning && paidPolls < 20) {
+                  paidPolls += 1;
+                  return;
+                }
+                if (pixPollTimer) clearInterval(pixPollTimer);
+                showSuccessPanel({
+                  status: "active",
+                  plan: currentPlan.name,
+                  provisioning: pollData.provisioning,
+                  message: pollData.provisioning
+                    ? "Pagamento PIX confirmado! Sua hospedagem cPanel foi provisionada."
+                    : selectedModule === "hospedagem"
+                      ? "Pagamento PIX confirmado! Seu painel cPanel está sendo finalizado e os acessos serão enviados por WhatsApp."
+                      : "Pagamento PIX confirmado! Nossa equipe técnica já iniciou o atendimento do seu pedido.",
+                });
+              }
+            } catch (pollErr) {
+              console.error("Erro ao consultar status PIX:", pollErr);
+            }
+          }, 3000);
+        } else {
+          showSuccessPanel(data);
+        }
+      } catch (err) {
+        errorEl.textContent = err instanceof Error ? err.message : "Falha na conexão com o servidor de pagamentos.";
+        errorEl.hidden = false;
+      } finally {
+        submitBtnEl.disabled = false;
+        render();
+      }
+    });
+
+    updatePersonType();
+    updatePaymentMethod();
+  }
+
+  initAllLogicCheckout();
+  document.addEventListener("astro:page-load", initAllLogicCheckout);
+</script>

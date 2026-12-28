@@ -14,6 +14,7 @@ export default defineConfig({
         !page.includes('/agilex-atende') &&
         !page.includes('/agillex-atendimento') &&
         !page.includes('/painel-afiliado') &&
+        !page.includes('/checkout') &&
         !page.includes('/404'),
     }),
   ],
