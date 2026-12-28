@@ -28,7 +28,7 @@ export const termosContent = {
         "O presente instrumento regula a prestação de serviços de tecnologia da informação e soluções digitais, compreendendo uma ou mais das seguintes modalidades contratadas:",
       ],
       items: [
-        "Software como Serviço (SaaS / Família Agillex): licenciamento de uso de plataformas em nuvem, incluindo Agillex Hub, Agillex Agenda, Agillex Atende, Agillex Cobrança, Agillex Reputação e Agillex GED;",
+        "Software como Serviço (SaaS / Família Agillex): licenciamento de uso de plataformas em nuvem, incluindo Agillex Hub, Agillex Destrava, Agillex Agenda, Agillex Atende, Agillex Cobrança, Agillex Reputação e Agillex GED;",
         "Engenharia e Desenvolvimento sob Medida: concepção, arquitetura, desenvolvimento e implantação de softwares, portais web, automações e integrações de APIs personalizadas;",
         "Hospedagem Gerenciada e Sustentação: infraestrutura em nuvem, monitoramento de disponibilidade, rotinas de backup e manutenção técnica contínua;",
         "Programa de Parceiros e Afiliados: credenciamento de pessoas físicas e jurídicas para indicação e comercialização comissionada das soluções AllLogic Online.",
@@ -41,6 +41,7 @@ export const termosContent = {
       ],
       items: [
         "Agillex Hub: plataforma unificada de gestão operacional, centralizando atendimento com IA no WhatsApp, agendamento de horários, CRM em funil Kanban e checkout de cobrança via Agillex Pay/Asaas;",
+        "Agillex Destrava: combo especializado que reúne Agillex Atende Pro, Agillex Agenda Pro, CRM Kanban e Agillex Reputação Pro para captação e conversão local;",
         "Agillex Agenda: sistema de agendamento online 24/7 com página pública exclusiva da empresa, sincronização em tempo real com Google Calendar e lembretes automáticos via WhatsApp;",
         "Agillex Atende: atendente virtual inteligente com IA humanizada no WhatsApp Oficial, suporte a áudio e texto, resposta contextual baseada em documentos homologados (arquitetura RAG — sem alucinações) e transbordo humano em 1 clique;",
         "Agillex Cobrança: sistema de notificação ativa e régua de cobrança automática no WhatsApp integrado ao gateway Asaas, com emissão de Pix Copia e Cola e recuperação amigável de inadimplência;",
@@ -98,7 +99,7 @@ export const termosContent = {
       ],
       items: [
         "Adesão Gratuita e Sem Vínculo Empregatício: a afiliação é 100% gratuita, de natureza estritamente comercial autônoma, sem exclusividade e sem qualquer vínculo trabalhista ou de subordinação;",
-        "Comissões por Categoria: 15% recorrente sobre cada pagamento confirmado das assinaturas SaaS dos seis produtos da Família Agillex (Agillex Agenda, Agillex Atende, Agillex Hub, Agillex Cobrança, Agillex Reputação e Agillex GED), enquanto a assinatura permanecer ativa; 12% recorrente sobre pagamentos confirmados de hospedagem gerenciada cPanel, servidores VPS e nuvem dedicada gerenciada, efetivamente recebidos e liquidados enquanto o serviço permanecer ativo; e 10% pontual sobre contratos de criação e desenvolvimento de sites, landing pages, sistemas sob medida e automações de processos. Registro e renovação de domínios e ofertas não contempladas expressamente não geram comissão até homologação comercial específica;",
+        "Comissões por Categoria: 15% recorrente sobre cada pagamento confirmado das assinaturas SaaS dos produtos da Família Agillex (Agillex Agenda, Agillex Atende, Agillex Hub, Agillex Destrava, Agillex Cobrança, Agillex Reputação e Agillex GED), enquanto a assinatura permanecer ativa; 12% recorrente sobre pagamentos confirmados de hospedagem gerenciada cPanel, servidores VPS e nuvem dedicada gerenciada, efetivamente recebidos e liquidados enquanto o serviço permanecer ativo; e 10% pontual sobre contratos de criação e desenvolvimento de sites, landing pages, sistemas sob medida e automações de processos. Registro e renovação de domínios e ofertas não contempladas expressamente não geram comissão até homologação comercial específica;",
         "Atribuição e Teste Gratuito: as indicações são rastreadas por link personalizado durante 60 (sessenta) dias, segundo o critério de último clique válido (Last-Click). O cliente que iniciar o teste gratuito de 14 dias permanece vinculado ao parceiro, mas a comissão SaaS somente é apurada após a confirmação do primeiro pagamento;",
         "Fechamento e Liquidação via Pix: o ciclo de comissões fecha no último dia útil de cada mês. O pagamento é realizado no dia 10 do mês seguinte ou no primeiro dia útil subsequente, via Pix na chave cadastrada pelo parceiro. O saldo mínimo para repasse é de R$ 100,00; valores inferiores acumulam automaticamente para os ciclos seguintes, sem expiração;",
         "Código de Conduta e Proteção da Marca: é terminantemente proibida a prática de SPAM (disparos em massa não solicitados), auto-indicação fraudulenta ou a compra de anúncios patrocinados em mecanismos de busca (como Google Ads) com correspondência exata dos nomes institucionais 'AllLogic Online', 'Agillex Hub', 'Agillex Agenda' ou 'Agillex Atende'. O descumprimento comprovado enseja o cancelamento sumário da afiliação e a retenção de comissões originadas de conduta ilícita.",
@@ -110,7 +111,7 @@ export const termosContent = {
         "Agências, software houses e consultorias habilitadas pelo portal alllogiconline.com.br/parceiros/ podem revender as soluções SaaS da Família Agillex sob modelo White Label, mediante acesso ao Painel SaaS & MRR e personalização de marca:",
       ],
       items: [
-        "Descontos Progressivos no Atacado: 22% (vinte e dois por cento) de desconto sobre a tabela oficial para carteiras de 1 a 9 clientes ativos e 30% (trinta por cento) de desconto para carteiras com 10 ou mais clientes ativos;",
+        "Descontos Progressivos no Atacado: 20% (vinte por cento) de desconto sobre a tabela oficial para carteiras de 1 a 9 clientes ativos, 25% (vinte e cinco por cento) para carteiras de 10 a 19 clientes ativos e 30% (trinta por cento) de desconto para carteiras com 20 ou mais clientes ativos;",
         "Autonomia Comercial e Suporte N1: o Parceiro White Label define o preço cobrado de seus próprios clientes, realiza o faturamento direto à sua carteira e presta o atendimento de primeiro nível (N1), contando com a infraestrutura e sustentação técnica da AllLogic Online;",
         "Marca e Domínio Próprio: o Parceiro é integralmente responsável pela titularidade e licitude do nome comercial, logotipo e domínio customizado (CNAME) configurados em seu painel, isentando a AllLogic Online de reclamações de propriedade intelectual de terceiros.",
       ],

@@ -192,7 +192,7 @@ export const afiliadosContent: AffiliatesContent = {
       "Cada oferta tem uma regra transparente: 15% recorrente nas assinaturas SaaS elegíveis; 12% recorrente em hospedagem, VPS e nuvem dedicada; e 10% pontual em sites, landing pages, sistemas sob medida e automações.",
     categoryA: {
       title: "Categoria A: Soluções SaaS Recorrentes (Família Agillex)",
-      subtitle: "15% recorrente em todos os seis produtos da Família Agillex: Agenda, Atende, Hub, Cobrança, Reputação e GED.",
+      subtitle: "15% recorrente em todas as soluções da Família Agillex: Agenda, Atende, Hub, Destrava, Cobrança, Reputação e GED.",
       rate: "15% Recorrente Mensal",
       items: [
         {
@@ -237,6 +237,13 @@ export const afiliadosContent: AffiliatesContent = {
           type: "Plano Anual com Desconto",
           commission: "15% do plano anual",
           example: "R$ 359,82 / ano (equivale a R$ 29,99/mês)",
+          highlight: true,
+        },
+        {
+          name: "Agillex Destrava (Combo)",
+          type: "Atende Pro + Agenda Pro + CRM + Reputação Pro",
+          commission: "15% recorrente",
+          example: "R$ 37,49 / mês por cliente",
           highlight: true,
         },
         {
@@ -458,6 +465,24 @@ export const afiliadosContent: AffiliatesContent = {
         pitchScript: "Oi [Nome]! A AllLogic Online oferece soluções para organizar atendimento, agenda e cobranças em um só ambiente. Se quiser conhecer os recursos e condições oficiais, fale diretamente com a equipe AllLogic Online: [link]",
         commissionSummary: "15% sobre cada pagamento elegível efetivamente recebido e liquidado; no plano anual, aplica-se a regra específica de pagamento à vista ou parcelado dos Termos.",
         detailsUrl: "/agillex-hub",
+      },
+      {
+        id: "agillex-destrava",
+        name: "Agillex Destrava (Combo)",
+        badge: "Captação, Agenda & 5★ Google",
+        category: "saas",
+        tagline: "Combo focado em conversão local unindo Agillex Atende Pro, Agillex Agenda Pro, CRM Kanban e Agillex Reputação Pro.",
+        targetAudience: "Marmorarias, oficinas, clínicas, empresas de serviços sob medida e negócios locais que vendem pelo WhatsApp e dependem da nota no Google.",
+        painSolved: "Evita perda de orçamentos por demora no WhatsApp, faltas em visitas técnicas e falta de fluxo contínuo de avaliações 5 estrelas.",
+        keyBenefits: [
+          "Agillex Atende Pro 24/7 (texto e áudio) + CRM Kanban integrado.",
+          "Agillex Agenda Pro (até 5 profissionais) sincronizado ao Google Calendar.",
+          "Agillex Reputação Pro com filtro protetor e direcionamento para Google Maps.",
+          "Economia mensal real frente à contratação avulsa dos módulos.",
+        ],
+        pitchScript: "Oi [Nome]! A AllLogic Online criou o Agillex Destrava, um combo específico que junta Atendimento IA 24/7 no WhatsApp, Agenda online e Acelerador de avaliações 5 estrelas no Google. Vale conhecer: [link]",
+        commissionSummary: "15% recorrente sobre cada pagamento confirmado do combo SaaS enquanto a assinatura permanecer ativa.",
+        detailsUrl: "/agillex-destrava",
       },
       {
         id: "agillex-cobranca",
