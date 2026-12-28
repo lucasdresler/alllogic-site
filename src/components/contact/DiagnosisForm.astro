@@ -106,8 +106,28 @@ const fieldMessages = JSON.stringify({
 
   type Messages = Record<FieldName, FieldMessages>;
 
-  const form = document.querySelector("[data-diagnosis-form]");
-  if (form instanceof HTMLFormElement) {
+  const SUBJECT_TEMPLATES: Record<string, string> = {
+    "sites-e-sistemas":
+      "Olá! Gostaria de solicitar um diagnóstico técnico gratuito para o desenvolvimento de um site ou sistema web sob medida para a minha empresa.",
+    "ia-e-automacoes":
+      "Olá! Gostaria de solicitar um diagnóstico técnico gratuito sobre Inteligência Artificial e automações de processos para a minha empresa.",
+    hospedagem:
+      "Olá! Gostaria de falar sobre planos de Hospedagem Gerenciada cPanel para o site da minha empresa.",
+    vps:
+      "Olá! Gostaria de solicitar uma orientação técnica sobre Servidores VPS e Nuvem Dedicada para a minha operação.",
+    dominio:
+      "Olá! Gostaria de auxílio para registrar ou migrar o domínio da minha empresa.",
+    "agillex-destrava":
+      "Olá! Gostaria de solicitar um diagnóstico técnico do combo Agillex Destrava para a minha empresa.",
+  };
+
+  function initDiagnosisForm(): void {
+    const form = document.querySelector("[data-diagnosis-form]");
+    if (!(form instanceof HTMLFormElement) || form.dataset.initialized === "true") {
+      return;
+    }
+    form.dataset.initialized = "true";
+
     // Capturado em uma nova const para preservar a tipagem HTMLFormElement
     // dentro das funções aninhadas abaixo (o TypeScript não estende o
     // estreitamento de tipo de `form` para dentro de function declarations).
@@ -123,6 +143,41 @@ const fieldMessages = JSON.stringify({
         fields[name] = el;
       }
     });
+
+    const params = new URLSearchParams(window.location.search);
+    const subjectParam = (params.get("assunto") || "").trim();
+    const subjectKey = subjectParam.toLowerCase();
+    const customMsgParam = (params.get("mensagem") || "").trim();
+    const domainParam = (params.get("dominio") || "").trim();
+    const companyParam = (params.get("empresa") || "").trim();
+    const nameParam = (params.get("nome") || "").trim();
+    const phoneParam = (params.get("tel") || "").trim();
+
+    if (companyParam && fields.company && !fields.company.value.trim()) {
+      fields.company.value = companyParam.slice(0, 160);
+    }
+    if (nameParam && fields.contactName && !fields.contactName.value.trim()) {
+      fields.contactName.value = nameParam.slice(0, 160);
+    }
+    if (phoneParam && fields.phone && !fields.phone.value.trim()) {
+      fields.phone.value = phoneParam.slice(0, 40);
+    }
+    if (fields.message && !fields.message.value.trim()) {
+      let resolvedMessage = "";
+      if (customMsgParam) {
+        resolvedMessage = customMsgParam.slice(0, 1500);
+      } else if (subjectKey && SUBJECT_TEMPLATES[subjectKey]) {
+        resolvedMessage = SUBJECT_TEMPLATES[subjectKey];
+      } else if (subjectParam) {
+        resolvedMessage = `Olá! Gostaria de solicitar um diagnóstico técnico gratuito sobre: ${subjectParam.slice(0, 200)}.`;
+      }
+      if (resolvedMessage && domainParam) {
+        resolvedMessage += `\n\nDomínio de referência: ${domainParam.slice(0, 120)}`;
+      }
+      if (resolvedMessage) {
+        fields.message.value = resolvedMessage;
+      }
+    }
 
     const statusEl = formEl.querySelector<HTMLElement>("[data-diagnosis-status]");
     const submitButton = formEl.querySelector<HTMLButtonElement>("[data-diagnosis-submit]");
@@ -239,4 +294,7 @@ const fieldMessages = JSON.stringify({
       }
     });
   }
+
+  initDiagnosisForm();
+  document.addEventListener("astro:page-load", initDiagnosisForm);
 </script>

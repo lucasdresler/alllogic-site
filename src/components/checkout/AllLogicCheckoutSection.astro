@@ -56,7 +56,11 @@ const serializedPlans = JSON.stringify(ALLLOGIC_PLANS);
         Sites institucionais, landing pages de alta conversão, portais e sistemas web personalizados passam por um diagnóstico técnico gratuito para levantamento de escopo, prazo e investimento antes da contratação oficial.
       </p>
       <div class="al-checkout__sites-actions">
-        <a href="/contato/" class="al-checkout__btn-primary">
+        <a
+          id="al-sites-diagnosis-link"
+          href="/contato/?assunto=sites-e-sistemas"
+          class="al-checkout__btn-primary"
+        >
           Solicitar Diagnóstico Gratuito →
         </a>
         <a
@@ -410,6 +414,7 @@ const serializedPlans = JSON.stringify(ALLLOGIC_PLANS);
     const errorEl = document.getElementById("al-checkout-error")!;
     const submitBtnEl = document.getElementById("al-checkout-submit") as HTMLButtonElement;
     const guaranteeEl = document.getElementById("al-hosting-guarantee")!;
+    const sitesDiagnosisLinkEl = document.getElementById("al-sites-diagnosis-link") as HTMLAnchorElement | null;
 
     const plansListEl = document.getElementById("al-plans-list")!;
     const featuresListEl = document.getElementById("al-features-list")!;
@@ -449,6 +454,18 @@ const serializedPlans = JSON.stringify(ALLLOGIC_PLANS);
         optionsBarEl.hidden = true;
         mainGridEl.hidden = true;
         sitesPanelEl.hidden = false;
+        if (sitesDiagnosisLinkEl) {
+          const contactParams = new URLSearchParams({ assunto: "sites-e-sistemas" });
+          const typedCompany = companyNameEl.value.trim();
+          const typedName = nameEl.value.trim();
+          const typedPhone = phoneEl.value.trim();
+          const typedDomain = domainInputEl.value.trim().toLowerCase();
+          if (typedCompany) contactParams.set("empresa", typedCompany);
+          if (typedName) contactParams.set("nome", typedName);
+          if (typedPhone) contactParams.set("tel", typedPhone);
+          if (typedDomain) contactParams.set("dominio", typedDomain);
+          sitesDiagnosisLinkEl.href = `/contato/?${contactParams.toString()}`;
+        }
         return;
       }
 
