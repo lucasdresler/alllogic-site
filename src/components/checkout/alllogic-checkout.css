@@ -3,6 +3,10 @@
   padding: 2.5rem 0 4rem;
 }
 
+.al-checkout [hidden] {
+  display: none !important;
+}
+
 .al-checkout__header {
   text-align: center;
   max-width: 780px;
