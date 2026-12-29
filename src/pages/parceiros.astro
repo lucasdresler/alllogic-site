@@ -12,7 +12,7 @@ const partnerSchema = [
     name: "Parceiros & Agências White Label — AllLogic Online",
     serviceType: "Programa de Revenda White Label SaaS",
     description:
-      "Revenda os 6 produtos da Família Agillex com a sua própria marca, logotipo, cor e Painel SaaS & MRR exclusivo, com descontos de 22% a 30% sobre a tabela oficial.",
+      "Revenda os 6 produtos da Família Agillex com a sua própria marca, logotipo, cor e Painel SaaS & MRR exclusivo, com descontos de 20%, 25% e 30% sobre a tabela oficial.",
     provider: {
       "@type": "Organization",
       name: "AllLogic Online",
@@ -30,11 +30,23 @@ const partnerSchema = [
 ];
 
 const productsExample = [
-  { name: "Agillex Agenda Starter", official: "R$ 49,90", tier1: "R$ 38,92", tier2: "R$ 34,93" },
-  { name: "Agillex Agenda Pro", official: "R$ 99,90", tier1: "R$ 77,92", tier2: "R$ 69,93" },
-  { name: "Agillex Atende Starter", official: "R$ 99,90", tier1: "R$ 77,92", tier2: "R$ 69,93" },
-  { name: "Agillex Atende Pro", official: "R$ 179,90", tier1: "R$ 140,32", tier2: "R$ 125,93" },
-  { name: "Agillex Hub Pro (Combo)", official: "R$ 249,90", tier1: "R$ 194,92", tier2: "R$ 174,93" },
+  { name: "Agillex Agenda Starter", official: "R$ 49,90", tier1: "R$ 39,92", tier2: "R$ 37,43", tier3: "R$ 34,93" },
+  { name: "Agillex Agenda Pro", official: "R$ 99,90", tier1: "R$ 79,92", tier2: "R$ 74,93", tier3: "R$ 69,93" },
+  { name: "Agillex Agenda Enterprise", official: "R$ 169,90", tier1: "R$ 135,92", tier2: "R$ 127,43", tier3: "R$ 118,93" },
+  { name: "Agillex Atende Starter", official: "R$ 99,90", tier1: "R$ 79,92", tier2: "R$ 74,93", tier3: "R$ 69,93" },
+  { name: "Agillex Atende Pro", official: "R$ 179,90", tier1: "R$ 143,92", tier2: "R$ 134,93", tier3: "R$ 125,93" },
+  { name: "Agillex Atende Combo", official: "R$ 249,90", tier1: "R$ 199,92", tier2: "R$ 187,43", tier3: "R$ 174,93" },
+  { name: "Agillex Cobrança Start", official: "R$ 49,90", tier1: "R$ 39,92", tier2: "R$ 37,43", tier3: "R$ 34,93" },
+  { name: "Agillex Cobrança Pro", official: "R$ 89,90", tier1: "R$ 71,92", tier2: "R$ 67,43", tier3: "R$ 62,93" },
+  { name: "Agillex Cobrança Escala", official: "R$ 149,90", tier1: "R$ 119,92", tier2: "R$ 112,43", tier3: "R$ 104,93" },
+  { name: "Agillex Reputação Start", official: "R$ 49,90", tier1: "R$ 39,92", tier2: "R$ 37,43", tier3: "R$ 34,93" },
+  { name: "Agillex Reputação Pro", official: "R$ 89,90", tier1: "R$ 71,92", tier2: "R$ 67,43", tier3: "R$ 62,93" },
+  { name: "Agillex Reputação Escala", official: "R$ 149,90", tier1: "R$ 119,92", tier2: "R$ 112,43", tier3: "R$ 104,93" },
+  { name: "Agillex GED Start", official: "R$ 49,90", tier1: "R$ 39,92", tier2: "R$ 37,43", tier3: "R$ 34,93" },
+  { name: "Agillex GED Pro", official: "R$ 89,90", tier1: "R$ 71,92", tier2: "R$ 67,43", tier3: "R$ 62,93" },
+  { name: "Agillex GED Escala", official: "R$ 149,90", tier1: "R$ 119,92", tier2: "R$ 112,43", tier3: "R$ 104,93" },
+  { name: "Agillex Destrava (Combo)", official: "R$ 249,90", tier1: "R$ 199,92", tier2: "R$ 187,43", tier3: "R$ 174,93" },
+  { name: "Agillex Hub Pro (Combo)", official: "R$ 249,90", tier1: "R$ 199,92", tier2: "R$ 187,43", tier3: "R$ 174,93" },
 ];
 
 const ufs = [
@@ -46,7 +58,7 @@ const ufs = [
 
 <MainLayout
   title="Parceiros & Agências White Label | AllLogic Online"
-  description="Revenda os 6 produtos da Família Agillex com a sua marca e Painel SaaS & MRR exclusivo, com 22% a 30% de desconto no atacado."
+  description="Revenda os 6 produtos da Família Agillex com a sua marca e Painel SaaS & MRR exclusivo, com 20%, 25% e 30% de desconto no atacado."
   schema={partnerSchema}
 >
   <Section spacing="lg">
@@ -59,7 +71,7 @@ const ufs = [
           Sua própria plataforma SaaS com a sua marca, sem desenvolver do zero.
         </h1>
         <p style="font-size: 1.08rem; line-height: 1.65; color: #475569; margin-bottom: 28px;">
-          Com o programa <strong>Parceiros White Label AllLogic</strong>, agências, consultorias e integradores disponibilizam os 6 produtos da Família Agillex com <strong>marca própria</strong>, gerenciam toda a carteira no <strong>Painel SaaS &amp; MRR</strong> e operam com descontos progressivos de <strong>22% a 30%</strong> sobre a tabela oficial.
+          Com o programa <strong>Parceiros White Label AllLogic</strong>, agências, consultorias e integradores disponibilizam os 6 produtos da Família Agillex com <strong>marca própria</strong>, gerenciam toda a carteira no <strong>Painel SaaS &amp; MRR</strong> e operam com descontos progressivos de <strong>20%, 25% e 30%</strong> sobre a tabela oficial.
         </p>
         <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
           <a href="#aplicacao-parceiro" style="padding: 13px 24px; border-radius: 10px; background: #2563EB; color: #fff; font-weight: 700; text-decoration: none;">
@@ -91,8 +103,9 @@ const ufs = [
           <div style="font-size: 0.78rem; font-weight: 700; color: #2563EB; text-transform: uppercase; margin-bottom: 8px;">Modelo Revenda / Agência</div>
           <h2 style="font-size: 1.25rem; font-weight: 700; color: #0F172A; margin-bottom: 10px;">Parceiro White Label</h2>
           <ul style="color: #1E293B; font-size: 0.92rem; line-height: 1.7; padding-left: 18px; margin: 0;">
-            <li><strong>22% de desconto</strong> (1 a 9 clientes ativos)</li>
-            <li><strong>30% de desconto</strong> (10+ clientes ativos)</li>
+            <li><strong>20% de desconto</strong> (1 a 9 clientes ativos)</li>
+            <li><strong>25% de desconto</strong> (10 a 19 clientes ativos)</li>
+            <li><strong>30% de desconto</strong> (20+ clientes ativos)</li>
             <li><strong>Painel SaaS &amp; MRR</strong> exclusivo para sua carteira</li>
             <li><strong>Marca própria</strong> (nome, logo, cor e CNAME) + você define seu preço final</li>
           </ul>
@@ -113,8 +126,9 @@ const ufs = [
               <tr style="background: #F8FAFC; border-bottom: 2px solid #E2E8F0; color: #475569; font-size: 0.8rem; text-transform: uppercase;">
                 <th style="padding: 12px 14px;">Produto / Plano</th>
                 <th style="padding: 12px 14px;">Tabela Oficial</th>
-                <th style="padding: 12px 14px; color: #2563EB;">1 a 9 clientes (22% OFF)</th>
-                <th style="padding: 12px 14px; color: #059669;">10+ clientes (30% OFF)</th>
+                <th style="padding: 12px 14px; color: #2563EB;">1 a 9 clientes (20% OFF)</th>
+                <th style="padding: 12px 14px; color: #7C3AED;">10 a 19 clientes (25% OFF)</th>
+                <th style="padding: 12px 14px; color: #059669;">20+ clientes (30% OFF)</th>
               </tr>
             </thead>
             <tbody>
@@ -124,13 +138,17 @@ const ufs = [
                     <td style="padding: 12px 14px; font-weight: 600; color: #0F172A;">{item.name}</td>
                     <td style="padding: 12px 14px; color: #64748B;">{item.official}/mês</td>
                     <td style="padding: 12px 14px; font-weight: 700; color: #2563EB;">{item.tier1}/mês</td>
-                    <td style="padding: 12px 14px; font-weight: 700; color: #059669;">{item.tier2}/mês</td>
+                    <td style="padding: 12px 14px; font-weight: 700; color: #7C3AED;">{item.tier2}/mês</td>
+                    <td style="padding: 12px 14px; font-weight: 700; color: #059669;">{item.tier3}/mês</td>
                   </tr>
                 ))
               }
             </tbody>
           </table>
         </div>
+        <p style="color: #64748B; font-size: 0.84rem; margin: 16px 0 0; line-height: 1.55;">
+          Nota: o modelo White Label aplica-se exclusivamente aos produtos SaaS da Família Agillex listados acima. Hospedagem cPanel, Servidores VPS &amp; Nuvem Dedicada, Sites e Sistemas sob Medida permanecem disponíveis apenas pelo <a href="/afiliados/" style="color: #2563EB; font-weight: 600; text-decoration: none;">Programa de Afiliados</a>.
+        </p>
       </div>
     </Container>
   </Section>
@@ -225,8 +243,9 @@ const ufs = [
               <div class="affiliates-form-group">
                 <label for="partner-clients" class="affiliates-form-label">Carteira Estimada *</label>
                 <select id="partner-clients" class="affiliates-form-select" required>
-                  <option value="1 a 9 clientes (22% OFF)">1 a 9 clientes (22% OFF)</option>
-                  <option value="10+ clientes (30% OFF)">10+ clientes (30% OFF)</option>
+                  <option value="1 a 9 clientes (20% OFF)">1 a 9 clientes (20% OFF)</option>
+                  <option value="10 a 19 clientes (25% OFF)">10 a 19 clientes (25% OFF)</option>
+                  <option value="20+ clientes (30% OFF)">20+ clientes (30% OFF)</option>
                 </select>
               </div>
             </div>
@@ -287,8 +306,10 @@ const ufs = [
             </div>
           </div>
 
-          <button type="submit" class="affiliates-register-btn">
-            <span>Enviar Solicitação de Parceria White Label</span>
+          <div id="partner-form-feedback" hidden style="margin-bottom: 14px; padding: 14px 16px; border-radius: 10px; font-size: 0.92rem; line-height: 1.55;"></div>
+
+          <button type="submit" id="partner-submit-btn" class="affiliates-register-btn">
+            <span id="partner-submit-text">Enviar Solicitação de Parceria White Label</span>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
@@ -363,30 +384,97 @@ const ufs = [
   });
 
   const form = document.getElementById("partner-apply-form") as HTMLFormElement | null;
+  const feedbackEl = document.getElementById("partner-form-feedback") as HTMLDivElement | null;
+  const submitBtn = document.getElementById("partner-submit-btn") as HTMLButtonElement | null;
+  const submitText = document.getElementById("partner-submit-text") as HTMLSpanElement | null;
+
   if (form) {
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const val = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null)?.value.trim() || "";
+      const payload = {
+        companyName: val("partner-pj-name"),
+        tradeName: val("partner-pj-trade"),
+        cnpj: val("partner-pj-cnpj"),
+        taxRegime: val("partner-pj-regime"),
+        municipalRegistration: val("partner-pj-im"),
+        legalRepName: val("partner-pj-rep-name"),
+        legalRepCpf: val("partner-pj-rep-cpf"),
+        email: val("partner-email"),
+        phone: val("partner-phone"),
+        model: val("partner-model"),
+        estimatedClients: val("partner-clients"),
+        websiteUrl: val("partner-website"),
+        desiredDomain: val("partner-domain"),
+        postalCode: val("partner-zip"),
+        address: val("partner-street"),
+        addressNumber: val("partner-number"),
+        complement: val("partner-complement"),
+        neighborhood: val("partner-neighborhood"),
+        city: val("partner-city"),
+        state: val("partner-state"),
+      };
+
       const msg = [
         "Olá! Solicito habilitação como Parceiro White Label da AllLogic Online.",
         "",
-        `Razão Social: ${val("partner-pj-name")}`,
-        val("partner-pj-trade") ? `Nome Fantasia: ${val("partner-pj-trade")}` : "",
-        `CNPJ: ${val("partner-pj-cnpj")}`,
-        `Regime Tributário: ${val("partner-pj-regime")}`,
-        val("partner-pj-im") ? `Inscrição Municipal: ${val("partner-pj-im")}` : "",
-        `Responsável: ${val("partner-pj-rep-name")} (CPF: ${val("partner-pj-rep-cpf")})`,
-        `E-mail: ${val("partner-email")}`,
-        `WhatsApp: ${val("partner-phone")}`,
-        `Modelo de Atuação: ${val("partner-model")}`,
-        `Carteira Estimada: ${val("partner-clients")}`,
-        val("partner-website") ? `Site: ${val("partner-website")}` : "",
-        val("partner-domain") ? `Domínio Painel: ${val("partner-domain")}` : "",
-        `Endereço: ${val("partner-street")}, ${val("partner-number")}${val("partner-complement") ? ` - ${val("partner-complement")}` : ""} - ${val("partner-neighborhood")}, ${val("partner-city")}/${val("partner-state")} (CEP ${val("partner-zip")})`,
+        `Razão Social: ${payload.companyName}`,
+        payload.tradeName ? `Nome Fantasia: ${payload.tradeName}` : "",
+        `CNPJ: ${payload.cnpj}`,
+        `Regime Tributário: ${payload.taxRegime}`,
+        payload.municipalRegistration ? `Inscrição Municipal: ${payload.municipalRegistration}` : "",
+        `Responsável: ${payload.legalRepName} (CPF: ${payload.legalRepCpf})`,
+        `E-mail: ${payload.email}`,
+        `WhatsApp: ${payload.phone}`,
+        `Modelo de Atuação: ${payload.model}`,
+        `Carteira Estimada: ${payload.estimatedClients}`,
+        payload.websiteUrl ? `Site: ${payload.websiteUrl}` : "",
+        payload.desiredDomain ? `Domínio Painel: ${payload.desiredDomain}` : "",
+        `Endereço: ${payload.address}, ${payload.addressNumber}${payload.complement ? ` - ${payload.complement}` : ""} - ${payload.neighborhood}, ${payload.city}/${payload.state} (CEP ${payload.postalCode})`,
       ]
         .filter(Boolean)
         .join("\n");
-      window.open(`https://wa.me/5511966381915?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+
+      const waUrl = `https://wa.me/5511966381915?text=${encodeURIComponent(msg)}`;
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitText) submitText.textContent = "Habilitando conta e enviando...";
+      if (feedbackEl) feedbackEl.hidden = true;
+
+      try {
+        const res = await fetch("/api/partner-apply.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok || !data?.ok) {
+          throw new Error(data?.error || "Não foi possível concluir a solicitação.");
+        }
+
+        if (feedbackEl) {
+          feedbackEl.hidden = false;
+          feedbackEl.style.background = "#ECFDF5";
+          feedbackEl.style.border = "1px solid #A7F3D0";
+          feedbackEl.style.color = "#065F46";
+          feedbackEl.innerHTML = data.accountCreated
+            ? `<strong>Conta de Parceiro White Label habilitada!</strong><br/>Enviamos seu acesso e senha provisória para <strong>${payload.email}</strong> (e notificamos <strong>contato@alllogiconline.com.br</strong>). <a href="${data.loginUrl || 'https://hub.agillex.com.br/login'}" style="color:#047857;font-weight:700;text-decoration:underline;">Acessar Painel SaaS &amp; MRR</a>`
+            : `<strong>Solicitação enviada para contato@alllogiconline.com.br!</strong><br/>Nossa equipe entrará em contato em breve.`;
+        }
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+        form.reset();
+      } catch (err: any) {
+        if (feedbackEl) {
+          feedbackEl.hidden = false;
+          feedbackEl.style.background = "#FEF2F2";
+          feedbackEl.style.border = "1px solid #FECACA";
+          feedbackEl.style.color = "#991B1B";
+          feedbackEl.textContent = err?.message || "Erro ao enviar solicitação.";
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitText) submitText.textContent = "Enviar Solicitação de Parceria White Label";
+      }
     });
   }
 </script>

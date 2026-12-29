@@ -185,6 +185,12 @@ export const homeContent: HomeContent = {
         linkText: "Conhecer Agillex Hub",
       },
       {
+        title: "Agillex Destrava (Combo Captação & Reputação)",
+        description: "Combo específico com Agillex Atende Pro 24/7, Agillex Agenda Pro, CRM Kanban e Agillex Reputação Pro para negócios locais.",
+        href: "/agillex-destrava/",
+        linkText: "Conhecer Agillex Destrava",
+      },
+      {
         title: "Agillex Cobrança Inteligente",
         description: "Régua inteligente de cobrança e notificação ativa no WhatsApp integrada ao Asaas, com Pix Copia e Cola, aviso preventivo e recuperação amigável de inadimplência.",
         href: "/agillex-cobranca/",

@@ -22,6 +22,7 @@ export const navigationContent: NavigationContent = {
       label: "Família Agillex",
       children: [
         { label: "Agillex Hub", href: "/agillex-hub/" },
+        { label: "Agillex Destrava (Combo)", href: "/agillex-destrava/" },
         { label: "Agillex Agenda", href: "/agillex-agenda/" },
         { label: "Agillex Atende", href: "/agillex-atende/" },
         { label: "Agillex Cobrança", href: "/agillex-cobranca/" },
@@ -39,6 +40,7 @@ export const navigationContent: NavigationContent = {
       label: "Família Agillex",
       children: [
         { label: "Agillex Hub", href: "/agillex-hub/" },
+        { label: "Agillex Destrava (Combo)", href: "/agillex-destrava/" },
         { label: "Agillex Agenda", href: "/agillex-agenda/" },
         { label: "Agillex Atende", href: "/agillex-atende/" },
         { label: "Agillex Cobrança", href: "/agillex-cobranca/" },

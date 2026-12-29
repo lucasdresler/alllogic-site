@@ -1,0 +1,97 @@
+---
+import Section from "../layout/Section.astro";
+import Container from "../layout/Container.astro";
+import { agillexDestravaContent } from "../../content/agillex-destrava";
+import "../agillex/agillex-faq-section.css";
+
+const { faq } = agillexDestravaContent;
+---
+
+<Section id="duvidas-destrava" background="default" spacing="lg">
+  <Container>
+    <div class="agillex-faq" data-scroll-reveal="up">
+      <div class="agillex-faq__header">
+        <span class="agillex-faq__eyebrow">{faq.eyebrow}</span>
+        <h2 class="agillex-faq__title">{faq.title}</h2>
+        <p class="agillex-faq__description">{faq.description}</p>
+      </div>
+
+      <div class="agillex-faq__accordion">
+        {
+          faq.items.map((item, idx) => (
+            <div class="agillex-faq__item" data-destrava-faq-item>
+              <button
+                type="button"
+                class="agillex-faq__trigger"
+                aria-expanded="false"
+                aria-controls={`destrava-faq-answer-${idx}`}
+                id={`destrava-faq-trigger-${idx}`}
+              >
+                <span class="agillex-faq__question-text">{item.question}</span>
+                <span class="agillex-faq__icon" aria-hidden="true">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </span>
+              </button>
+              <div
+                class="agillex-faq__answer"
+                id={`destrava-faq-answer-${idx}`}
+                role="region"
+                aria-labelledby={`destrava-faq-trigger-${idx}`}
+                hidden
+              >
+                <p class="agillex-faq__answer-text">{item.answer}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="agillex-faq__support">
+        <p class="agillex-faq__support-text">{faq.support.text}</p>
+        <a
+          href={faq.support.cta.href}
+          class="agillex-faq__support-link btn-interactive"
+          target={faq.support.cta.target}
+          rel={faq.support.cta.rel}
+        >
+          {faq.support.cta.label}
+        </a>
+      </div>
+    </div>
+  </Container>
+</Section>
+
+<script>
+  function initDestravaFaqAccordion(): void {
+    const items = document.querySelectorAll("[data-destrava-faq-item]");
+    items.forEach((item) => {
+      const trigger = item.querySelector(".agillex-faq__trigger");
+      const answer = item.querySelector(".agillex-faq__answer") as HTMLElement | null;
+      if (!trigger || !answer) return;
+
+      trigger.addEventListener("click", () => {
+        const isExpanded = trigger.getAttribute("aria-expanded") === "true";
+        trigger.setAttribute("aria-expanded", String(!isExpanded));
+        answer.hidden = isExpanded;
+        item.classList.toggle("is-open", !isExpanded);
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initDestravaFaqAccordion);
+  } else {
+    initDestravaFaqAccordion();
+  }
+</script>

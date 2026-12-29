@@ -1,0 +1,149 @@
+---
+import Section from "../layout/Section.astro";
+import Container from "../layout/Container.astro";
+import { agillexDestravaContent } from "../../content/agillex-destrava";
+
+const { pillars } = agillexDestravaContent;
+---
+
+<Section id="pilares-destrava" background="default" spacing="lg">
+  <Container size="xl">
+    <div class="destrava-pillars" data-scroll-reveal="up">
+      <div class="destrava-pillars__header">
+        <span class="destrava-pillars__eyebrow">{pillars.eyebrow}</span>
+        <h2 class="destrava-pillars__title">{pillars.title}</h2>
+        <p class="destrava-pillars__description">{pillars.description}</p>
+      </div>
+
+      <div class="destrava-pillars__grid">
+        {
+          pillars.items.map((item) => (
+            <article class="destrava-pillar-card card-interactive" data-scroll-reveal="up">
+              <span class="destrava-pillar-card__badge">{item.badge}</span>
+              <h3 class="destrava-pillar-card__title">{item.title}</h3>
+              <p class="destrava-pillar-card__tagline">{item.tagline}</p>
+              <p class="destrava-pillar-card__desc">{item.description}</p>
+              <ul class="destrava-pillar-card__list">
+                {item.highlights.map((hl) => (
+                  <li>
+                    <span class="destrava-check" aria-hidden="true">✓</span>
+                    <span>{hl}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </Container>
+</Section>
+
+<style>
+  .destrava-pillars__header {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .destrava-pillars__eyebrow {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-primary, #1f6fff);
+    margin-bottom: 0.6rem;
+  }
+
+  .destrava-pillars__title {
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+    color: #0f172a;
+    margin: 0 0 0.75rem;
+  }
+
+  .destrava-pillars__description {
+    color: #475569;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .destrava-pillars__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+  }
+
+  .destrava-pillar-card {
+    background: #ffffff;
+    border: 1px solid #dde3ee;
+    border-radius: 18px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .destrava-pillar-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(31, 111, 255, 0.35);
+    box-shadow: 0 18px 36px rgba(15, 23, 42, 0.07);
+  }
+
+  .destrava-pillar-card__badge {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: rgba(31, 111, 255, 0.09);
+    color: #1d4ed8;
+    margin-bottom: 12px;
+  }
+
+  .destrava-pillar-card__title {
+    margin: 0 0 6px;
+    font-size: 1.25rem;
+    color: #0f172a;
+  }
+
+  .destrava-pillar-card__tagline {
+    margin: 0 0 10px;
+    font-weight: 600;
+    color: #0f766e;
+    font-size: 0.94rem;
+  }
+
+  .destrava-pillar-card__desc {
+    margin: 0 0 16px;
+    color: #475569;
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .destrava-pillar-card__list {
+    list-style: none;
+    padding: 0;
+    margin: auto 0 0;
+    display: grid;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #1e293b;
+  }
+
+  .destrava-pillar-card__list li {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .destrava-check {
+    color: #059669;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+</style>
