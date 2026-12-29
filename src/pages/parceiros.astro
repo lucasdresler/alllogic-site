@@ -306,6 +306,11 @@ const ufs = [
             </div>
           </div>
 
+          <div class="affiliates-form-terms">
+            <input type="checkbox" id="partner-terms" name="terms" required />
+            <label for="partner-terms">Ao se cadastrar, você concorda com os termos e regras operacionais do programa Parceiros White Label AllLogic Online. <a href="/termos-de-parceiros/" target="_blank" rel="noopener noreferrer">Leia os Termos e Condições do Programa de Parceiros</a>.</label>
+          </div>
+
           <div id="partner-form-feedback" hidden style="margin-bottom: 14px; padding: 14px 16px; border-radius: 10px; font-size: 0.92rem; line-height: 1.55;"></div>
 
           <button type="submit" id="partner-submit-btn" class="affiliates-register-btn">
@@ -387,10 +392,22 @@ const ufs = [
   const feedbackEl = document.getElementById("partner-form-feedback") as HTMLDivElement | null;
   const submitBtn = document.getElementById("partner-submit-btn") as HTMLButtonElement | null;
   const submitText = document.getElementById("partner-submit-text") as HTMLSpanElement | null;
+  const termsEl = document.getElementById("partner-terms") as HTMLInputElement | null;
 
   if (form) {
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!termsEl?.checked) {
+        if (feedbackEl) {
+          feedbackEl.hidden = false;
+          feedbackEl.style.background = "#FEF2F2";
+          feedbackEl.style.border = "1px solid #FECACA";
+          feedbackEl.style.color = "#991B1B";
+          feedbackEl.textContent = "Você precisa concordar com os Termos e Condições do Programa de Parceiros para concluir o cadastro.";
+        }
+        termsEl?.focus();
+        return;
+      }
       const val = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLSelectElement | null)?.value.trim() || "";
       const payload = {
         companyName: val("partner-pj-name"),
@@ -413,6 +430,7 @@ const ufs = [
         neighborhood: val("partner-neighborhood"),
         city: val("partner-city"),
         state: val("partner-state"),
+        termsAccepted: Boolean(termsEl?.checked),
       };
 
       const msg = [

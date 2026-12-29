@@ -46,6 +46,11 @@ try {
     $neighborhood = trim((string)($body['neighborhood'] ?? ''));
     $city = trim((string)($body['city'] ?? ''));
     $state = strtoupper(trim((string)($body['state'] ?? '')));
+    $termsAccepted = !empty($body['termsAccepted']);
+
+    if (!$termsAccepted) {
+        ap_json(['ok' => false, 'error' => 'É necessário aceitar os Termos e Condições do Programa de Parceiros para prosseguir.'], 400);
+    }
 
     if ($companyName === '' || strlen($cnpj) !== 14 || $legalRepName === '' || strlen($legalRepCpf) !== 11 || !filter_var($email, FILTER_VALIDATE_EMAIL) || $phone === '') {
         ap_json(['ok' => false, 'error' => 'Preencha todos os campos obrigatórios (Razão Social, CNPJ válido, Responsável, CPF válido, E-mail e WhatsApp).'], 400);
