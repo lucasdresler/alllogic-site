@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/MainLayout.astro
 title: "Termos e Regras Operacionais — Programa de Afiliados AllLogic Online"
-description: "Termos e Regras Operacionais oficiais do Programa de Afiliados AllLogic Online. Versão 1.1, atualizada em 20/12/2026."
+description: "Termos e Regras Operacionais oficiais do Programa de Afiliados AllLogic Online. Versão 1.2, atualizada em 31/12/2026."
 canonical: "https://alllogiconline.com.br/termos-de-afiliados/"
 ---
 
@@ -9,9 +9,9 @@ canonical: "https://alllogiconline.com.br/termos-de-afiliados/"
 
 ## PROGRAMA DE AFILIADOS ALLLOGIC ONLINE
 
-**Versão:** 1.1
+**Versão:** 1.2
 
-**Data de atualização:** 22/12/2026  
+**Data de atualização:** 31/12/2026  
 **Responsável:** Wellington Lucas Lima Dresler - ME (AllLogic Online)  
 **CNPJ:** 08.784.339/0001-38  
 **Endereço:** Rua Feitiço da Vila, 425, Bloco 6B, Apartamento 01, Chácara Santa Maria, São Paulo/SP, CEP 05879-000  
@@ -125,10 +125,7 @@ Para os efeitos deste documento:
 
 7.7. O afiliado poderá solicitar esclarecimentos sobre conversões recusadas, respeitados os limites de segurança e confidencialidade.
 
-7.8. **Registro manual de indicações (fora do link):** quando o cliente iniciar negociação consultiva sem utilizar o link de afiliado, o afiliado deverá registrar a indicação manualmente no Painel do Afiliado **antes** do envio de proposta comercial ou contratação, informando os dados do prospecto (PJ ou PF) e do contato autorizado. A AllLogic Online analisará a elegibilidade em até **2 (dois) dias úteis** e emitirá protocolo:
-- Não são elegíveis empresas ou pessoas que já sejam clientes ativos, leads ativos no CRM ou oportunidades documentadas nos **90 (noventa) dias** anteriores;
-- O lead manual aceito fica protegido por **60 (sessenta) dias corridos** a partir da confirmação (prorrogável por até **30 dias** caso haja proposta formal enviada dentro da janela);
-- Havendo clique válido de outro afiliado anterior ao registro manual, prevalece a atribuição anterior (Last-Click); após o protocolo aceito, cliques posteriores de outros afiliados não substituem a proteção manual.
+7.8. **Rastreamento exclusivo por link oficial:** todas as indicações deverão ser originadas por meio do link individualizado do afiliado disponibilizado no Painel do Afiliado, não havendo registro manual de indicações fora do mecanismo oficial de rastreamento.
 
 ### 8. APURAÇÃO E PAGAMENTO DAS COMISSÕES
 
@@ -250,7 +247,7 @@ XII. Transferir ou comercializar contas de afiliados sem autorização.
 
 14.4. O encerramento não elimina obrigações financeiras já constituídas nem direitos relativos a comissões válidas anteriormente aprovadas.
 
-14.5. Valores legítimos pendentes deverão ser tratados conforme as condições de pagamento e a legislação aplicável.
+14.5. Valores legítimos pendentes deverão ser tratados conforme as condições de pagamento e a legislação aplicável. No encerramento ou desligamento da participação, o saldo positivo incontroverso, mesmo que inferior ao valor mínimo de R$ 100,00 (cem reais), será liquidado em até **30 (trinta) dias** após a conciliação final, observadas as condições cadastrais, fiscais e bancárias aplicáveis.
 
 14.6. Após o encerramento ou desligamento da participação no programa, o afiliado **não terá direito** a comissões sobre novas indicações nem sobre **renovações ou mensalidades futuras** de clientes anteriormente indicados, permanecendo resguardadas apenas as comissões válidas já constituídas e aprovadas até a data do encerramento, nos termos do item 14.4.
 
@@ -355,4 +352,4 @@ A aceitação eletrônica deverá ser registrada pelo sistema, contendo:
 
 Documento oficial do Programa de Afiliados AllLogic Online.
 
-**Versão 1.0 — 01 de junho de 2026.**
+**Versão 1.2 — 31 de dezembro de 2026.**

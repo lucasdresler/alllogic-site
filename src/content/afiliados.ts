@@ -715,11 +715,6 @@ export const afiliadosContent: AffiliatesContent = {
           "Durante a participação, o mínimo para repasse é de R$ 100,00 e o saldo elegível inferior acumula. No encerramento, o saldo positivo incontroverso abaixo do mínimo será liquidado em até 30 dias após a conciliação final, sem direito a comissões sobre renovações futuras após a saída, observadas as condições dos Termos.",
       },
       {
-        question: "Como funciona o registro manual quando o cliente fecha fora do link?",
-        answer:
-          "Se o cliente for atendido de forma consultiva fora do link oficial, você deve registrar a indicação manualmente no Painel do Afiliado antes do envio de proposta ou contratação. A AllLogic Online valida a elegibilidade em até 2 dias úteis (não pode ser cliente ou lead ativo nos últimos 90 dias). Se aceito, o lead fica protegido por 60 dias corridos (prorrogável por até 30 dias com proposta formal) e prevalece sobre cliques posteriores, respeitando eventual Last-Click anterior ao registro.",
-      },
-      {
         question: "Qual é a empresa responsável pelos pagamentos?",
         answer:
           "O programa é administrado por Wellington Lucas Lima Dresler - ME (AllLogic Online), CNPJ 08.784.339/0001-38, com sede na Rua Feitiço da Vila, 425, Bloco 6B, Apartamento 01, Chácara Santa Maria, São Paulo/SP, CEP 05879-000.",
